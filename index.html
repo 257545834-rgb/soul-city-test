@@ -693,23 +693,23 @@
     .poster-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 16;
       border-radius: 24px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
       background-color: #0f172a;
-      animation: posterReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: posterReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       cursor: zoom-in;
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
     }
 
-    /* 底层 5 图水平无缝滑动轨道（只有背景图片滑动，前景信息层全程固定不动） */
+    /* 底层 5 图水平无缝滑动轨道（JS 显式写入像素宽高与位移，彻底解决 iOS 微信高度塌陷不显示） */
     .bg-slider-viewport {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -718,7 +718,7 @@
 
     .bg-slider-track {
       display: flex;
-      width: 500%;
+      flex-wrap: nowrap;
       height: 100%;
       transform: translate3d(0, 0, 0);
       transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
@@ -730,9 +730,7 @@
     }
 
     .bg-slide-item {
-      flex: 0 0 20%;
-      width: 20%;
-      height: 100%;
+      flex: 0 0 auto;
       object-fit: cover;
       object-position: center;
       display: block;
@@ -740,38 +738,32 @@
       -webkit-user-drag: none;
     }
 
-    /* 进结果页自动合成的高清 PNG 透明长按层：视觉完全透明不遮挡固定前景与背景滑动，长按可直接保存完整高清合成海报 */
-    .live-poster-img {
+    /* 固定 420×747（9:16 黄金设计稿尺寸）等比缩放容器，确保所有手机与电脑比例与图二 100% 一致 */
+    .poster-design-scaler {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 6;
-      opacity: 0.001;
+      top: 0;
+      left: 0;
+      width: 420px;
+      height: 747px;
+      transform-origin: top left;
+      z-index: 4;
       pointer-events: none;
-      -webkit-user-drag: none;
-      -webkit-touch-callout: default;
     }
 
-    .live-poster-img.ready {
-      pointer-events: auto;
-    }
-
-    /* 轮播左右轻提示箭头 */
+    /* 轮播左右轻提示箭头（定位于中段纯净风景画幅，绝不遮挡 SOUL PALETTE 色票卡） */
     .carousel-arrow {
       position: absolute;
-      top: 50%;
+      top: 44%;
       transform: translateY(-50%);
       z-index: 9;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       background: rgba(9, 11, 16, 0.38);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
       font-size: 18px;
       line-height: 1;
       display: flex;
@@ -779,7 +771,7 @@
       justify-content: center;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.2s ease, opacity 0.25s ease;
-      opacity: 0.72;
+      opacity: 0.78;
     }
 
     .carousel-arrow:hover {
@@ -856,8 +848,8 @@
     }
 
     @keyframes posterReveal {
-      from { opacity: 0; filter: blur(12px); transform: scale(0.97); }
-      to { opacity: 1; filter: blur(0); transform: scale(1); }
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     /* 底层：真实城市摄影 */
@@ -889,19 +881,20 @@
     /* 电影质感极细胶片内框 */
     .poster-frame-line {
       position: absolute;
-      inset: 10px;
-      border-radius: 16px;
+      inset: 12px;
+      border-radius: 18px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       pointer-events: none;
       z-index: 3;
     }
 
-    /* 顶层：信息排版 */
+    /* 顶层：信息排版（严格按 420×747 黄金设计稿尺寸排版，经 .poster-design-scaler 等比缩放） */
     .poster-overlay {
       position: relative;
       z-index: 4;
-      height: 100%;
-      padding: 22px 20px 18px;
+      width: 420px;
+      height: 747px;
+      padding: 26px 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -911,36 +904,42 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
+      white-space: nowrap;
     }
 
     .poster-kicker {
-      font-size: 10.5px;
-      letter-spacing: 2px;
-      color: rgba(255, 255, 255, 0.8);
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      color: rgba(255, 255, 255, 0.82);
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .persona-badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.26);
       color: #fff;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .poster-city {
-      font-size: 32px;
+      font-size: 36px;
       font-weight: 800;
       line-height: 1.18;
       letter-spacing: 0.5px;
       color: #fff;
       text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      white-space: nowrap;
     }
 
     /* 灵魂色块条 */
@@ -987,26 +986,27 @@
     }
 
     .kw-pill {
-      font-size: 11px;
-      padding: 4px 10px;
+      font-size: 12px;
+      padding: 4px 11px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       color: #fff;
+      white-space: nowrap;
     }
 
     .poster-bottom-group {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     /* 底部潘通灵魂色票卡片 (Pantone Soul Palette Card) */
     .pantone-card {
-      border-radius: 14px;
-      padding: 10px 12px;
+      border-radius: 15px;
+      padding: 12px 14px;
       background: rgba(9, 11, 16, 0.64);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -1017,29 +1017,31 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     .pantone-brand {
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 1.6px;
       color: rgba(255, 255, 255, 0.68);
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .pantone-name {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: #fff;
+      white-space: nowrap;
     }
 
     .pantone-strip {
       display: flex;
-      height: 18px;
+      height: 20px;
       border-radius: 6px;
       overflow: hidden;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
@@ -1076,27 +1078,28 @@
     }
 
     .pantone-hex {
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.3px;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .pantone-cname {
-      font-size: 9.5px;
-      color: rgba(255, 255, 255, 0.64);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.66);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .poster-quote {
-      font-size: 13.5px;
-      line-height: 1.56;
+      font-size: 14.5px;
+      line-height: 1.58;
       font-weight: 500;
       color: #fff;
-      padding: 10px 13px;
+      padding: 12px 15px;
       background: rgba(9, 11, 16, 0.56);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -1105,15 +1108,18 @@
     }
 
     .poster-hidden-line {
-      font-size: 12px;
+      font-size: 12.5px;
       line-height: 1.5;
-      color: rgba(255, 255, 255, 0.92);
-      padding: 8px 12px;
+      color: rgba(255, 255, 255, 0.94);
+      padding: 9px 14px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* 底部二维码占位与品牌条 */
@@ -1122,26 +1128,35 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .poster-brand-text strong {
       display: block;
-      font-size: 12px;
+      font-size: 13.5px;
       letter-spacing: 0.8px;
       color: #fff;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .poster-brand-text span {
-      font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.65);
+      display: block;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.4;
+    }
+
+    .poster-brand-text .poster-sub-note {
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.38);
+      margin-top: 2px;
+      letter-spacing: 0.2px;
     }
 
     .qr-placeholder {
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       flex-shrink: 0;
       border-radius: 9px;
       background: rgba(255, 255, 255, 0.96);
@@ -1444,8 +1459,6 @@
 
     .lightbox-stage {
       position: relative;
-      width: min(92vw, calc(82vh * 9 / 16));
-      aspect-ratio: 9 / 16;
       border-radius: 24px;
       overflow: hidden;
       background-color: #0f172a;
@@ -1469,14 +1482,16 @@
       align-items: center;
       gap: 10px;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.76);
-      padding: 6px 14px;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 6px 10px 6px 14px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.56);
+      background: rgba(15, 23, 42, 0.58);
       border: 1px solid rgba(255, 255, 255, 0.14);
       transform: translateY(10px);
       opacity: 0;
       transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, opacity 0.35s ease 0.08s;
+      max-width: 94vw;
+      white-space: nowrap;
     }
 
     .fullscreen-lightbox.open .lightbox-hud {
@@ -1488,6 +1503,79 @@
       font-weight: 700;
       color: #fff;
       font-variant-numeric: tabular-nums;
+    }
+
+    .lightbox-save-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .lightbox-save-btn:hover,
+    .lightbox-save-btn:active {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* ========= 高清合成原图长按保存弹窗（微信/手机端专用，0 等待直出已合成 PNG） ========= */
+    .save-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(5, 8, 15, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .save-sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .save-sheet-card {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .save-sheet-img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.7);
+      background: #0f172a;
+      -webkit-touch-callout: default;
+    }
+
+    .save-sheet-tip {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.84);
+      text-align: center;
+    }
+
+    .save-sheet-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .toast {
@@ -1663,54 +1751,55 @@
     <!-- 5. 结果页（9:16 真实城市摄影 + 虚拟人物立绘三层海报 + 深度解析） -->
     <section id="result-view" class="hidden">
       <div class="result-wrapper">
-        <!-- 9:16 人景合一电影感背影海报（前景全程固定不动，仅底层 5 张背景图丝滑滑动 + 点击缓动全屏放大） -->
+        <!-- 9:16 人景合一电影感背影海报（前景 420×747 黄金设计稿等比缩放且全程固定，仅底层 5 图背景轨道显式像素滑动） -->
         <div class="poster-stage" id="result-poster">
           <!-- 仅背景层滑动的 5 图长轨 -->
           <div class="bg-slider-viewport">
             <div class="bg-slider-track" id="poster-bg-track"></div>
           </div>
 
-          <!-- 全程固定不动的前景渐层、电影内框与所有信息/色票/金句/二维码 -->
+          <!-- 全程固定不动的前景渐层 -->
           <div class="poster-vignette" id="poster-vignette"></div>
-          <div class="poster-frame-line" id="poster-frame-line"></div>
 
-          <div class="poster-overlay" id="poster-fixed-overlay">
-            <div>
-              <div class="poster-top-meta">
-                <span class="poster-kicker" id="res-kicker">YOUR SOUL CITY · NO.01</span>
-                <span class="persona-badge" id="res-persona-title"></span>
-              </div>
-              <div class="poster-city" id="res-city"></div>
-              <div class="poster-keywords" id="res-keywords"></div>
-            </div>
-
-            <div class="poster-bottom-group">
-              <!-- 底部潘通灵魂色票卡（全程固定，毛玻璃实时折射背后滑动风景） -->
-              <div class="pantone-card" id="res-pantone-card">
-                <div class="pantone-head">
-                  <span class="pantone-brand">SOUL PALETTE · 灵魂色票</span>
-                  <span class="pantone-name" id="res-color"></span>
+          <!-- 严格按 420×747 比例等比缩放的固定前景设计稿（与图二比例 100% 统一） -->
+          <div class="poster-design-scaler" id="poster-design-scaler">
+            <div class="poster-frame-line" id="poster-frame-line"></div>
+            <div class="poster-overlay" id="poster-fixed-overlay">
+              <div>
+                <div class="poster-top-meta">
+                  <span class="poster-kicker" id="res-kicker">YOUR SOUL CITY · NO.01</span>
+                  <span class="persona-badge" id="res-persona-title"></span>
                 </div>
-                <div class="pantone-strip" id="res-pantone-strip"></div>
-                <div class="pantone-codes" id="res-pantone-codes"></div>
+                <div class="poster-city" id="res-city"></div>
+                <div class="poster-keywords" id="res-keywords"></div>
               </div>
 
-              <div class="poster-quote" id="res-quote"></div>
-              <div class="poster-hidden-line" id="res-hidden"></div>
-              <div class="poster-footer-bar">
-                <div class="poster-brand-text">
-                  <strong>灵魂色彩 · 城市测试</strong>
-                  <span id="poster-qr-caption">扫码解锁你的灵魂城市与专属海报</span>
+              <div class="poster-bottom-group">
+                <!-- 底部潘通灵魂色票卡（全程固定，毛玻璃实时折射背后滑动风景） -->
+                <div class="pantone-card" id="res-pantone-card">
+                  <div class="pantone-head">
+                    <span class="pantone-brand">SOUL PALETTE · 灵魂色票</span>
+                    <span class="pantone-name" id="res-color"></span>
+                  </div>
+                  <div class="pantone-strip" id="res-pantone-strip"></div>
+                  <div class="pantone-codes" id="res-pantone-codes"></div>
                 </div>
-                <div class="qr-placeholder" aria-label="专属二维码">
-                  <img id="poster-qr-img" src="./assets/qr-code.png" alt="扫码解锁专属海报" draggable="false" />
+
+                <div class="poster-quote" id="res-quote"></div>
+                <div class="poster-hidden-line" id="res-hidden"></div>
+                <div class="poster-footer-bar">
+                  <div class="poster-brand-text">
+                    <strong>灵魂色彩 · 城市测试</strong>
+                    <span id="poster-qr-caption">扫码解锁你的灵魂城市与专属海报</span>
+                    <span class="poster-sub-note">SOUL CITY &amp; COLOR TEST · 仅供趣味探索与自我参考</span>
+                  </div>
+                  <div class="qr-placeholder" aria-label="专属二维码">
+                    <img id="poster-qr-img" src="./assets/qr-code.png" alt="扫码解锁专属海报" draggable="false" />
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-
-          <!-- 后台自动合成的透明高清 PNG 长按保存层（不影响前景固定与背景滑动） -->
-          <img class="live-poster-img" id="live-poster-img" src="" alt="你的专属灵魂城市海报" draggable="false" />
 
           <button type="button" class="carousel-arrow prev" id="carousel-prev-btn" aria-label="上一张背景" onclick="event.stopPropagation(); stepSlide(-1)">‹</button>
           <button type="button" class="carousel-arrow next" id="carousel-next-btn" aria-label="下一张背景" onclick="event.stopPropagation(); stepSlide(1)">›</button>
@@ -1744,8 +1833,8 @@
             </div>
           </div>
 
-          <button class="btn-primary btn-sheen btn-save-poster" id="save-poster-btn" onclick="downloadCurrentPoster()">
-            下载当前高清海报
+          <button class="btn-primary btn-sheen btn-save-poster" id="save-poster-btn" onclick="openSaveImageSheet()">
+            保存 / 下载当前高清海报
           </button>
 
           <div class="btn-row">
@@ -1794,20 +1883,34 @@
     </div>
   </div>
 
-  <!-- 9:16 全屏缓动放大查看层（背景高斯模糊，同样前景固定、仅背景图片左右滑动，再次轻点退出） -->
+  <!-- 9:16 全屏缓动放大查看层（背景高斯模糊，同样前景 420×747 等比固定、仅背景图片左右滑动，再次轻点退出） -->
   <div id="fullscreen-lightbox" class="fullscreen-lightbox" role="dialog" aria-modal="true" aria-label="全屏查看专属城市海报">
     <div class="lightbox-stage" id="lightbox-stage">
       <div class="bg-slider-viewport">
         <div class="bg-slider-track" id="lightbox-bg-track"></div>
       </div>
       <div class="poster-vignette" id="lightbox-vignette"></div>
-      <div class="poster-frame-line" id="lightbox-frame-line"></div>
-      <div class="poster-overlay" id="lightbox-fixed-overlay"></div>
-      <img id="lightbox-poster-img" class="live-poster-img" src="" alt="全屏专属 9:16 灵魂城市海报" draggable="false" />
+      <div class="poster-design-scaler" id="lightbox-design-scaler">
+        <div class="poster-frame-line" id="lightbox-frame-line"></div>
+        <div class="poster-overlay" id="lightbox-fixed-overlay"></div>
+      </div>
     </div>
     <div class="lightbox-hud">
       <span class="lightbox-counter" id="lightbox-counter">1 / 5</span>
-      <span>· 左右滑动换背景 · 轻点任意处退出 · 长按保存相册</span>
+      <span>· 左右滑动换背景 · 轻点退出</span>
+      <button type="button" class="lightbox-save-btn" onclick="event.stopPropagation(); openSaveImageSheet()">保存原图</button>
+    </div>
+  </div>
+
+  <!-- 高清合成原图长按保存弹窗（微信/手机端专用，直出后台已自动预合成的 9:16 PNG） -->
+  <div id="save-sheet-backdrop" class="save-sheet-backdrop" onclick="if(event.target===this) closeSaveImageSheet()">
+    <div class="save-sheet-card">
+      <img id="save-sheet-img" class="save-sheet-img" src="" alt="你的专属 9:16 高清城市海报" />
+      <p class="save-sheet-tip">手机/微信内可直接<strong>长按上方海报</strong>保存到相册</p>
+      <div class="save-sheet-actions">
+        <button type="button" class="btn-primary" id="save-sheet-dl-btn" style="padding:12px 14px;font-size:14px;" onclick="downloadCurrentPoster()">直接下载 PNG</button>
+        <button type="button" class="btn-secondary" style="padding:12px 14px;font-size:14px;" onclick="closeSaveImageSheet()">关闭</button>
+      </div>
     </div>
   </div>
 
@@ -2958,17 +3061,14 @@
 
       currentResultSummary = `我刚测出骨子里住着【${data.name}】· 专属人格【${data.personaTitle}】（隐藏底色：${secPct}% 的【${secData.name}】）——${data.quote} 你也来测测看？`;
 
-      const liveImg = document.getElementById("live-poster-img");
-      liveImg.classList.remove("ready");
-      liveImg.removeAttribute("src");
-
       showView("result-view");
 
-      // 立即自动合成第 1 张（随机选出）高清海报，并后台静默预合成其余 4 张
+      // 确保结果容器可见后立刻锁定 9:16 设计稿缩放比例与背景轨道像素尺寸
+      layoutPosterStages();
+
+      // 立即后台静默自动合成第 1 张（随机选出）高清海报，并预合成其余 4 张供随时秒存
       ensurePosterSynthesized(0, myToken).then(url => {
-        if (myToken !== posterRenderToken || currentSlideIndex !== 0 || !url) return;
-        applyRenderedPosterToViews(url);
-        // 后台静默依次预合成其余 4 张，让左右滑动切图 0 延迟
+        if (myToken !== posterRenderToken || !url) return;
         preRenderRemainingSlides(myToken);
       });
 
@@ -2980,31 +3080,84 @@
       }, 220);
     }
 
-    /* ========= 5 图背景独立滑动 & 固定前景 & 全屏缓动放大（含背景高斯模糊） ========= */
+    /* ========= 9:16 固定设计稿等比缩放 + 显式像素背景轨道（彻底修复 iOS 微信不显示图片与比例失调） ========= */
+    const DESIGN_W = 420;
+    const DESIGN_H = 747;
+
+    function layoutPosterStages() {
+      const count = activeSlideImages.length || 5;
+
+      // 1. 主海报容器与 420×747 设计稿等比缩放
+      const mainStage = document.getElementById("result-poster");
+      const mainScaler = document.getElementById("poster-design-scaler");
+      const mainTrack = document.getElementById("poster-bg-track");
+      if (mainStage && mainScaler && mainTrack) {
+        const w = Math.round(mainStage.clientWidth || Math.min(window.innerWidth - 40, 440));
+        const h = Math.round((w * DESIGN_H) / DESIGN_W);
+        mainStage.style.height = `${h}px`;
+        mainStage.dataset.slideW = String(w);
+        mainScaler.style.transform = `scale(${w / DESIGN_W})`;
+        mainTrack.style.width = `${w * count}px`;
+        mainTrack.style.height = `${h}px`;
+        mainTrack.querySelectorAll(".bg-slide-item").forEach(img => {
+          img.style.width = `${w}px`;
+          img.style.height = `${h}px`;
+        });
+      }
+
+      // 2. 全屏放大容器与 420×747 设计稿等比缩放
+      const lbStage = document.getElementById("lightbox-stage");
+      const lbScaler = document.getElementById("lightbox-design-scaler");
+      const lbTrack = document.getElementById("lightbox-bg-track");
+      if (lbStage && lbScaler && lbTrack) {
+        const vw = window.innerWidth || 390;
+        const vh = window.innerHeight || 844;
+        const maxH = Math.round(vh * 0.80);
+        const maxW = Math.round(vw * 0.92);
+        const lbW = Math.min(maxW, Math.round((maxH * DESIGN_W) / DESIGN_H));
+        const lbH = Math.round((lbW * DESIGN_H) / DESIGN_W);
+        lbStage.style.width = `${lbW}px`;
+        lbStage.style.height = `${lbH}px`;
+        lbStage.dataset.slideW = String(lbW);
+        lbScaler.style.transform = `scale(${lbW / DESIGN_W})`;
+        lbTrack.style.width = `${lbW * count}px`;
+        lbTrack.style.height = `${lbH}px`;
+        lbTrack.querySelectorAll(".bg-slide-item").forEach(img => {
+          img.style.width = `${lbW}px`;
+          img.style.height = `${lbH}px`;
+        });
+      }
+
+      syncBgTracksPosition(0);
+    }
+
     function renderBgTracks(images) {
       const html = images
-        .map(src => `<img class="bg-slide-item" src="${src}" alt="" draggable="false" />`)
+        .map(src => `<img class="bg-slide-item" src="${src}" alt="" loading="eager" decoding="async" draggable="false" />`)
         .join("");
       const mainTrack = document.getElementById("poster-bg-track");
       const lbTrack = document.getElementById("lightbox-bg-track");
       if (mainTrack) mainTrack.innerHTML = html;
       if (lbTrack) lbTrack.innerHTML = html;
+      layoutPosterStages();
     }
 
     function syncBgTracksPosition(dragOffsetPx = 0, activeTrackEl = null) {
-      const basePct = -(currentSlideIndex * 20);
-      const tracks = [
-        document.getElementById("poster-bg-track"),
-        document.getElementById("lightbox-bg-track")
-      ].filter(Boolean);
+      const mainStage = document.getElementById("result-poster");
+      const mainTrack = document.getElementById("poster-bg-track");
+      if (mainStage && mainTrack) {
+        const w = Number(mainStage.dataset.slideW) || Math.round(mainStage.clientWidth) || 350;
+        const x = -currentSlideIndex * w + (activeTrackEl === mainTrack ? dragOffsetPx : 0);
+        mainTrack.style.transform = `translate3d(${x}px, 0, 0)`;
+      }
 
-      tracks.forEach(tr => {
-        if (activeTrackEl && tr === activeTrackEl && dragOffsetPx !== 0) {
-          tr.style.transform = `translate3d(calc(${basePct}% + ${dragOffsetPx}px), 0, 0)`;
-        } else {
-          tr.style.transform = `translate3d(${basePct}%, 0, 0)`;
-        }
-      });
+      const lbStage = document.getElementById("lightbox-stage");
+      const lbTrack = document.getElementById("lightbox-bg-track");
+      if (lbStage && lbTrack) {
+        const w = Number(lbStage.dataset.slideW) || Math.round(lbStage.clientWidth) || 350;
+        const x = -currentSlideIndex * w + (activeTrackEl === lbTrack ? dragOffsetPx : 0);
+        lbTrack.style.transform = `translate3d(${x}px, 0, 0)`;
+      }
     }
 
     function syncLightboxForeground() {
@@ -3057,17 +3210,6 @@
       renderCarouselDots();
     }
 
-    function applyRenderedPosterToViews(url) {
-      const liveImg = document.getElementById("live-poster-img");
-      liveImg.src = url;
-      liveImg.classList.add("ready");
-      const lbImg = document.getElementById("lightbox-poster-img");
-      if (lbImg) {
-        lbImg.src = url;
-        lbImg.classList.add("ready");
-      }
-    }
-
     async function preRenderRemainingSlides(token) {
       for (let i = 1; i < activeSlideImages.length; i++) {
         if (token !== posterRenderToken) return;
@@ -3094,56 +3236,55 @@
       // 仅移动最底层的 5 图背景轨道，前景 UI 全程纹丝不动
       syncBgTracksPosition(0);
 
-      const liveImg = document.getElementById("live-poster-img");
-      const lbImg = document.getElementById("lightbox-poster-img");
-      const cached = posterCache[idx];
-
-      if (cached) {
-        applyRenderedPosterToViews(cached);
-      } else {
-        liveImg.classList.remove("ready");
-        if (lbImg) lbImg.classList.remove("ready");
-        const url = await ensurePosterSynthesized(idx, myToken);
-        if (myToken === posterRenderToken && currentSlideIndex === idx && url) {
-          applyRenderedPosterToViews(url);
-        }
+      if (!posterCache[idx]) {
+        ensurePosterSynthesized(idx, myToken);
       }
     }
 
     async function openPosterFullscreen() {
       if (!currentResultPayload) return;
       syncLightboxForeground();
-      syncBgTracksPosition(0);
-
-      const myToken = posterRenderToken;
-      const lb = document.getElementById("fullscreen-lightbox");
-      const lbImg = document.getElementById("lightbox-poster-img");
-      const cached = posterCache[currentSlideIndex];
-      if (cached) {
-        lbImg.src = cached;
-        lbImg.classList.add("ready");
-      } else {
-        lbImg.classList.remove("ready");
-        ensurePosterSynthesized(currentSlideIndex, myToken).then(url => {
-          if (myToken === posterRenderToken && url && currentSlideIndex >= 0) {
-            lbImg.src = url;
-            lbImg.classList.add("ready");
-          }
-        });
-      }
+      layoutPosterStages();
 
       document.getElementById("lightbox-counter").textContent = `${currentSlideIndex + 1} / ${activeSlideImages.length}`;
       isLightboxOpen = true;
       document.body.classList.add("lightbox-open");
-      lb.classList.add("open");
+      document.getElementById("fullscreen-lightbox").classList.add("open");
     }
 
     function closePosterFullscreen() {
       if (!isLightboxOpen) return;
       isLightboxOpen = false;
-      const lb = document.getElementById("fullscreen-lightbox");
-      lb.classList.remove("open");
+      document.getElementById("fullscreen-lightbox").classList.remove("open");
       document.body.classList.remove("lightbox-open");
+    }
+
+    async function openSaveImageSheet() {
+      if (!currentResultPayload) return;
+      const myToken = posterRenderToken;
+      const backdrop = document.getElementById("save-sheet-backdrop");
+      const imgEl = document.getElementById("save-sheet-img");
+      const dlBtn = document.getElementById("save-sheet-dl-btn");
+      if (currentResultPayload.data.theme) {
+        dlBtn.style.background = currentResultPayload.data.theme.btnGradient;
+        dlBtn.style.boxShadow = currentResultPayload.data.theme.btnShadow;
+      }
+
+      let url = posterCache[currentSlideIndex];
+      if (!url) {
+        showToastMsg("正在生成高清原图…");
+        url = await ensurePosterSynthesized(currentSlideIndex, myToken);
+      }
+      if (!url || myToken !== posterRenderToken) {
+        showToastMsg("海报合成失败，请稍后重试");
+        return;
+      }
+      imgEl.src = url;
+      backdrop.classList.add("open");
+    }
+
+    function closeSaveImageSheet() {
+      document.getElementById("save-sheet-backdrop").classList.remove("open");
     }
 
     /* ========= 统一触摸 & 鼠标左右滑动 + 防误触轻点控制器（仅驱动底层背景轨道） ========= */
@@ -3264,13 +3405,25 @@
       bindSwipeAndTap(lightbox, lightboxBgTrack, {
         onTap: () => closePosterFullscreen(),
         onPrev: () => stepSlide(-1),
-        onNext: () => stepSlide(1)
+        onNext: () => stepSlide(1),
+        isIgnoredTarget: target => !!target.closest(".lightbox-save-btn")
+      });
+
+      window.addEventListener("resize", () => {
+        if (currentResultPayload) layoutPosterStages();
       });
 
       document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (document.getElementById("save-sheet-backdrop").classList.contains("open")) {
+            closeSaveImageSheet();
+          } else if (isLightboxOpen) {
+            closePosterFullscreen();
+          }
+          return;
+        }
         if (!isLightboxOpen) return;
-        if (e.key === "Escape") closePosterFullscreen();
-        else if (e.key === "ArrowLeft") stepSlide(-1);
+        if (e.key === "ArrowLeft") stepSlide(-1);
         else if (e.key === "ArrowRight") stepSlide(1);
       });
     }
