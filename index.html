@@ -1154,28 +1154,6 @@
       letter-spacing: 0.2px;
     }
 
-    .qr-placeholder {
-      width: 56px;
-      height: 56px;
-      flex-shrink: 0;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.96);
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-    }
-
-    .qr-placeholder img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      border-radius: 5px;
-    }
-
     /* 详细解析毛玻璃卡片（海报下方，随结果主题色动态呼应） */
     .detail-card {
       padding: 24px 20px;
@@ -1790,11 +1768,7 @@
                 <div class="poster-footer-bar">
                   <div class="poster-brand-text">
                     <strong>灵魂色彩 · 城市测试</strong>
-                    <span id="poster-qr-caption">扫码解锁你的灵魂城市与专属海报</span>
                     <span class="poster-sub-note">SOUL CITY &amp; COLOR TEST · 仅供趣味探索与自我参考</span>
-                  </div>
-                  <div class="qr-placeholder" aria-label="专属二维码">
-                    <img id="poster-qr-img" src="./assets/qr-code.png" alt="扫码解锁专属海报" draggable="false" />
                   </div>
                 </div>
               </div>
@@ -2625,6 +2599,7 @@
     }
 
     /* ========= 全局状态 ========= */
+    let isAdvancing = false;
     let currentIndex = 0;
     let answers = new Array(rawQuestions.length).fill(null);
     let lastChapterShown = 0;
@@ -2636,15 +2611,13 @@
     let posterCache = {};
     let posterRenderToken = 0;
     let isLightboxOpen = false;
+    let lightboxOpenedAt = 0;
     let splashFinished = false;
     let splashTimers = [];
     const preloadedImages = {};
 
     /* ========= 2.1 标准启动流程与后台素材静默预加载（仅预加载各城首图与二维码，避免浪费流量） ========= */
     function preloadAssetsSilently() {
-      const qrImg = new Image();
-      qrImg.src = "./assets/qr-code.png";
-      preloadedImages["./assets/qr-code.png"] = qrImg;
       Object.keys(cityData).forEach(k => {
         const firstSrc = cityData[k].bgImages[0];
         const img = new Image();
@@ -2823,6 +2796,7 @@
     }
 
     function startTest() {
+      isAdvancing = false;
       initQuestions();
       currentIndex = 0;
       answers = new Array(rawQuestions.length).fill(null);
@@ -2851,6 +2825,7 @@
     }
 
     function enterChapter() {
+      isAdvancing = false;
       renderQuestion(false);
       showView("quiz-view");
     }
@@ -2908,6 +2883,8 @@
     }
 
     function selectOption(key, btnEl, ev) {
+      if (isAdvancing) return;
+      isAdvancing = true;
       answers[currentIndex] = key;
       document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
       btnEl.classList.add("selected");
@@ -2919,12 +2896,14 @@
           if (nextChapter > lastChapterShown) {
             currentIndex++;
             checkChapterAndRender(false);
+            isAdvancing = false;
           } else {
             const stage = document.getElementById("question-stage");
             stage.classList.add("slide-out-left");
             setTimeout(() => {
               currentIndex++;
               checkChapterAndRender(true);
+              isAdvancing = false;
             }, 170);
           }
         } else {
@@ -2936,6 +2915,7 @@
     }
 
     function prevQuestion() {
+      if (isAdvancing) return;
       if (currentIndex > 0) {
         currentIndex--;
         const ch = chapters.find(item => item.id === shuffledQuestions[currentIndex].c);
@@ -2963,6 +2943,25 @@
       }, 520);
     }
 
+    // 最大余额法：保证 4 维占比整数且严格加和为 100
+    function computeExactPercentages(scores, keys) {
+      const rawSum = keys.reduce((acc, k) => acc + (scores[k] || 0), 0);
+      const out = {};
+      if (rawSum === 0) {
+        const base = Math.floor(100 / keys.length);
+        const rem = 100 - base * keys.length;
+        keys.forEach((k, i) => { out[k] = base + (i < rem ? 1 : 0); });
+        return out;
+      }
+      const raw = keys.map(k => ({ k, v: ((scores[k] || 0) / rawSum) * 100 }));
+      let used = 0;
+      raw.forEach(r => { out[r.k] = Math.floor(r.v); used += out[r.k]; });
+      raw.slice().sort((a, b) => (b.v - Math.floor(b.v)) - (a.v - Math.floor(a.v)))
+        .slice(0, 100 - used)
+        .forEach(r => { out[r.k] += 1; });
+      return out;
+    }
+
     function renderResult() {
       const scores = { A: 0, B: 0, C: 0, D: 0 };
       answers.forEach(k => { if (k) scores[k]++; });
@@ -2984,7 +2983,8 @@
       const data = cityData[primaryId];
       const secData = cityData[secondaryId];
       const total = rawQuestions.length;
-      const secPct = Math.round((scores[sorted[1]] / total) * 100);
+      const pctMap = computeExactPercentages(scores, sorted);
+      const secPct = pctMap[sorted[1]];
 
       currentResultPayload = { primaryId, secondaryId, data, secData, secPct, scores, sorted };
       // 每次进入结果页随机打乱该城市 5 张电影实景图顺序，并立即自动合成真实高清海报
@@ -3044,7 +3044,7 @@
       const barsContainer = document.getElementById("bars-container");
       barsContainer.innerHTML = "";
       sorted.forEach(k => {
-        const pct = Math.round((scores[k] / total) * 100);
+        const pct = pctMap[k];
         const row = document.createElement("div");
         row.className = "bar-row";
         row.innerHTML = `
@@ -3248,6 +3248,7 @@
 
       document.getElementById("lightbox-counter").textContent = `${currentSlideIndex + 1} / ${activeSlideImages.length}`;
       isLightboxOpen = true;
+      lightboxOpenedAt = Date.now();
       document.body.classList.add("lightbox-open");
       document.getElementById("fullscreen-lightbox").classList.add("open");
     }
@@ -3296,6 +3297,7 @@
       let dragging = false;
       let pointerDown = false;
       let isHorizontal = null;
+      let lastTouchTime = 0;
 
       function start(x, y, target) {
         if (isIgnoredTarget && isIgnoredTarget(target)) return false;
@@ -3314,8 +3316,8 @@
         const dx = curX - startX;
         const dy = curY - startY;
 
-        if (isHorizontal === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
-          isHorizontal = Math.abs(dx) > Math.abs(dy);
+        if (isHorizontal === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+          isHorizontal = Math.abs(dx) > Math.abs(dy) * 1.15;
         }
 
         if (isHorizontal) {
@@ -3344,7 +3346,9 @@
           else onPrev();
         } else {
           syncBgTracksPosition(0);
-          if (dist < 10) {
+          if (!dragging && dist < 24) {
+            onTap();
+          } else if (dragging && dist < 24) {
             onTap();
           }
         }
@@ -3355,6 +3359,7 @@
       // 触摸事件（移动端丝滑跟手）
       containerEl.addEventListener("touchstart", e => {
         if (e.touches.length !== 1) return;
+        lastTouchTime = Date.now();
         start(e.touches[0].clientX, e.touches[0].clientY, e.target);
       }, { passive: true });
 
@@ -3363,7 +3368,7 @@
         move(e.touches[0].clientX, e.touches[0].clientY, () => e.preventDefault());
       }, { passive: false });
 
-      containerEl.addEventListener("touchend", () => end(), { passive: true });
+      containerEl.addEventListener("touchend", () => { lastTouchTime = Date.now(); end(); }, { passive: true });
       containerEl.addEventListener("touchcancel", () => {
         pointerDown = false;
         dragging = false;
@@ -3374,6 +3379,7 @@
       // 鼠标事件（桌面端拖拽与点击）
       containerEl.addEventListener("mousedown", e => {
         if (e.button !== 0) return;
+        if (Date.now() - lastTouchTime < 600) return;
         if (start(e.clientX, e.clientY, e.target)) {
           e.preventDefault();
         }
@@ -3403,7 +3409,7 @@
       const lightbox = document.getElementById("fullscreen-lightbox");
       const lightboxBgTrack = document.getElementById("lightbox-bg-track");
       bindSwipeAndTap(lightbox, lightboxBgTrack, {
-        onTap: () => closePosterFullscreen(),
+        onTap: () => { if (Date.now() - lightboxOpenedAt > 450) closePosterFullscreen(); },
         onPrev: () => stepSlide(-1),
         onNext: () => stepSlide(1),
         isIgnoredTarget: target => !!target.closest(".lightbox-save-btn")
@@ -3479,10 +3485,7 @@
         const ctx = canvas.getContext("2d");
 
         // 1. 底层：人景合一电影感背影摄影 (object-fit: cover) + 真实二维码图
-        const [bgImg, qrImg] = await Promise.all([
-          loadImageSafe(bgSrc),
-          loadImageSafe("./assets/qr-code.png").catch(() => null)
-        ]);
+        const bgImg = await loadImageSafe(bgSrc);
         if (token !== posterRenderToken) return "";
 
         const bgRatio = bgImg.width / bgImg.height;
@@ -3574,7 +3577,7 @@
         ctx.font = `500 27px ${fontStack}`;
         const quoteLines = wrapCanvasText(ctx, data.quote, boxW - 56);
         const quoteBoxH = quoteLines.length * 40 + 38;
-        const footerTopY = H - 166;
+        const footerTopY = H - 128;
         const hiddenH = 60;
         const hiddenY = footerTopY - hiddenH - 20;
         const quoteY = hiddenY - quoteBoxH - 16;
@@ -3682,25 +3685,9 @@
         ctx.fillStyle = "#ffffff";
         ctx.font = `700 25px ${fontStack}`;
         ctx.fillText("灵魂色彩 · 城市测试", pad, footerTopY + 46);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
-        ctx.font = `400 20px ${fontStack}`;
-        ctx.fillText("扫码解锁你的灵魂城市与专属海报", pad, footerTopY + 80);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.38)";
-        ctx.font = `400 16px ${fontStack}`;
-        ctx.fillText("SOUL CITY & COLOR TEST · 仅供趣味探索与自我参考", pad, footerTopY + 114);
-
-        // 右下角真实可扫二维码区
-        const qrSize = 112;
-        const qrX = W - pad - qrSize;
-        const qrY = footerTopY + 18;
-        drawRoundedRect(ctx, qrX, qrY, qrSize, qrSize, 14);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
-        ctx.fill();
-
-        if (qrImg) {
-          const qrPad = 8;
-          ctx.drawImage(qrImg, qrX + qrPad, qrY + qrPad, qrSize - qrPad * 2, qrSize - qrPad * 2);
-        }
+        ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
+        ctx.font = `400 18px ${fontStack}`;
+        ctx.fillText("SOUL CITY & COLOR TEST · 仅供趣味探索与自我参考", pad, footerTopY + 80);
 
         const dataUrl = canvas.toDataURL("image/png");
         if (token === posterRenderToken) {
