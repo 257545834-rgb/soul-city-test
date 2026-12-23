@@ -271,6 +271,12 @@
       overflow: hidden;
     }
 
+    body.quiz-mode .app-container {
+      justify-content: flex-start;
+      padding-top: max(18px, env(safe-area-inset-top));
+      padding-bottom: 24px;
+    }
+
     body.lightbox-open .app-container {
       filter: blur(20px);
       -webkit-filter: blur(20px);
@@ -537,75 +543,83 @@
       animation: fadeUpSoft 0.6s ease 0.2s both;
     }
 
-    /* ========= 题目页 & 左滑切题 + 涟漪反馈 ========= */
+    /* ========= 题目页 & 零跳动稳定布局 + 轻柔淡入切题 ========= */
+    #quiz-view {
+      overflow-anchor: none;
+    }
+
     .question-stage {
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.16s ease;
+      will-change: opacity;
     }
 
     .question-stage.slide-out-left {
       opacity: 0;
-      transform: translateX(-22px);
     }
 
     .question-stage.slide-in-right {
-      animation: slideInRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeInStable 0.2s ease forwards;
     }
 
-    @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(22px); }
-      to { opacity: 1; transform: translateX(0); }
+    @keyframes fadeInStable {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .q-chapter-tag {
       font-size: 12px;
+      line-height: 1.4;
       color: #a5b4fc;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: block;
     }
 
     .question-text {
-      font-size: 19px;
-      line-height: 1.55;
+      font-size: 18px;
+      line-height: 1.5;
       font-weight: 600;
-      margin-bottom: 24px;
+      min-height: 81px;
+      margin-bottom: 16px;
       color: #f8fafc;
     }
 
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .option-btn {
       position: relative;
       overflow: hidden;
       width: 100%;
+      min-height: 92px;
       text-align: left;
-      padding: 15px 16px;
+      padding: 12px 15px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.11);
       color: #e2e8f0;
-      font-size: 14.5px;
-      line-height: 1.55;
+      font-size: 14px;
+      line-height: 1.5;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: background 0.18s ease, border-color 0.18s ease;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
+      touch-action: manipulation;
     }
 
-    .option-btn:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.28);
-      transform: translateX(3px);
+    @media (hover: hover) and (pointer: fine) {
+      .option-btn:hover {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.28);
+      }
     }
 
     .option-btn.selected {
       background: rgba(99, 102, 241, 0.28);
       border-color: #818cf8;
-      transform: scale(0.985);
     }
 
     .ripple-dot {
@@ -2615,15 +2629,69 @@
     let splashFinished = false;
     let splashTimers = [];
     const preloadedImages = {};
+    const preloadedCities = new Set();
+    let pendingSlideImages = null;
 
-    /* ========= 2.1 标准启动流程与后台素材静默预加载（仅预加载各城首图与二维码，避免浪费流量） ========= */
+    /* ========= 2.1 智能分级预加载：开屏预载各城首图 + 答题中段预测预载候选城市全套 5 图 ========= */
+    function preloadImageUrl(src) {
+      if (!src) return Promise.resolve(null);
+      if (preloadedImages[src]) return preloadedImages[src].promise;
+      const entry = { img: null, loaded: false, promise: null };
+      entry.promise = new Promise(resolve => {
+        const img = new Image();
+        img.decoding = "async";
+        entry.img = img;
+        const done = (ok) => {
+          entry.loaded = ok;
+          if (ok && typeof img.decode === "function") {
+            img.decode().catch(() => {}).finally(() => resolve(img));
+          } else {
+            resolve(ok ? img : null);
+          }
+        };
+        img.onload = () => done(true);
+        img.onerror = () => done(false);
+        img.src = src;
+      });
+      preloadedImages[src] = entry;
+      return entry.promise;
+    }
+
+    function preloadCityImages(cityId) {
+      if (!cityId || !cityData[cityId] || preloadedCities.has(cityId)) return;
+      preloadedCities.add(cityId);
+      cityData[cityId].bgImages.forEach(src => preloadImageUrl(src));
+    }
+
     function preloadAssetsSilently() {
       Object.keys(cityData).forEach(k => {
-        const firstSrc = cityData[k].bgImages[0];
-        const img = new Image();
-        img.src = firstSrc;
-        preloadedImages[firstSrc] = img;
+        preloadImageUrl(cityData[k].bgImages[0]);
       });
+    }
+
+    function computeCurrentRanking() {
+      const scores = { A: 0, B: 0, C: 0, D: 0 };
+      answers.forEach(k => { if (k) scores[k]++; });
+      const tieBreakA = answers[24];
+      const tieBreakB = answers[20];
+      const sorted = Object.keys(scores).sort((x, y) => {
+        if (scores[y] !== scores[x]) return scores[y] - scores[x];
+        if (x === tieBreakA) return -1;
+        if (y === tieBreakA) return 1;
+        if (x === tieBreakB) return -1;
+        if (y === tieBreakB) return 1;
+        return 0;
+      });
+      return { scores, sorted, ...resolveSoulCities(scores, sorted) };
+    }
+
+    function preloadPredictedCities() {
+      if (currentIndex < 10) return;
+      const { primaryId, secondaryId } = computeCurrentRanking();
+      preloadCityImages(primaryId);
+      if (currentIndex >= 15) {
+        preloadCityImages(secondaryId);
+      }
     }
 
     function runLaunchFlow() {
@@ -2787,12 +2855,13 @@
       ["gate-view", "intro-view", "chapter-view", "quiz-view", "loading-view", "result-view"].forEach(v => {
         document.getElementById(v).classList.add("hidden");
       });
+      document.body.classList.toggle("quiz-mode", id === "quiz-view");
       const el = document.getElementById(id);
       el.classList.remove("hidden");
       el.style.animation = "none";
       void el.offsetWidth;
-      el.style.animation = "fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1)";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      el.style.animation = "fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1)";
+      window.scrollTo(0, 0);
     }
 
     function startTest() {
@@ -2886,6 +2955,9 @@
       if (isAdvancing) return;
       isAdvancing = true;
       answers[currentIndex] = key;
+      if (currentIndex === 10 || currentIndex === 13 || currentIndex === 16 || currentIndex === 19 || currentIndex === 22) {
+        preloadPredictedCities();
+      }
       document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
       btnEl.classList.add("selected");
       spawnRipple(btnEl, ev);
@@ -2904,14 +2976,14 @@
               currentIndex++;
               checkChapterAndRender(true);
               isAdvancing = false;
-            }, 170);
+            }, 150);
           }
         } else {
           document.getElementById("progress-percent").textContent = "100%";
           document.getElementById("progress-fill").style.width = "100%";
           showLoadingAndResult();
         }
-      }, 190);
+      }, 170);
     }
 
     function prevQuestion() {
@@ -2926,6 +2998,21 @@
 
     function showLoadingAndResult() {
       showView("loading-view");
+
+      // 立即锁定最终城市并提前预载其全部 5 张背景图，优先将已预载好的随机图排在首屏
+      const { primaryId } = computeCurrentRanking();
+      const targetImages = cityData[primaryId].bgImages;
+      preloadCityImages(primaryId);
+      const shuffled = shuffle(targetImages);
+      const readyList = shuffled.filter(src => preloadedImages[src] && preloadedImages[src].loaded);
+      const pendingList = shuffled.filter(src => !preloadedImages[src] || !preloadedImages[src].loaded);
+      pendingSlideImages = readyList.concat(pendingList);
+
+      const firstImgReady = Promise.race([
+        preloadImageUrl(pendingSlideImages[0]),
+        new Promise(r => setTimeout(r, 2400))
+      ]);
+
       const texts = [
         "汇总 5 个维度的直觉偏好…",
         "匹配你的灵魂色彩与虚拟人格…",
@@ -2938,7 +3025,7 @@
           document.getElementById("loading-text").textContent = texts[step];
         } else {
           clearInterval(timer);
-          renderResult();
+          firstImgReady.then(() => renderResult());
         }
       }, 520);
     }
@@ -2987,8 +3074,11 @@
       const secPct = pctMap[sorted[1]];
 
       currentResultPayload = { primaryId, secondaryId, data, secData, secPct, scores, sorted };
-      // 每次进入结果页随机打乱该城市 5 张电影实景图顺序，并立即自动合成真实高清海报
-      activeSlideImages = shuffle(data.bgImages);
+      // 使用在加载页已预载并随机排好序的 5 张电影实景图，确保进入结果页首图秒出
+      activeSlideImages = (pendingSlideImages && pendingSlideImages.length === data.bgImages.length)
+        ? pendingSlideImages.slice()
+        : shuffle(data.bgImages);
+      pendingSlideImages = null;
       currentSlideIndex = 0;
       posterCache = {};
       posterRenderToken++;
@@ -3133,7 +3223,7 @@
 
     function renderBgTracks(images) {
       const html = images
-        .map(src => `<img class="bg-slide-item" src="${src}" alt="" loading="eager" decoding="async" draggable="false" />`)
+        .map((src, i) => `<img class="bg-slide-item" src="${src}" alt="" loading="eager" ${i === 0 ? 'fetchpriority="high"' : ""} decoding="async" draggable="false" />`)
         .join("");
       const mainTrack = document.getElementById("poster-bg-track");
       const lbTrack = document.getElementById("lightbox-bg-track");
@@ -3436,11 +3526,18 @@
 
     /* ========= 2.2 原生 Canvas 9:16 高清电影海报自动合成引擎 (750 x 1334 px) ========= */
     function loadImageSafe(src) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("图片加载失败: " + src));
-        img.src = src;
+      if (preloadedImages[src]) {
+        if (preloadedImages[src].loaded && preloadedImages[src].img) {
+          return Promise.resolve(preloadedImages[src].img);
+        }
+        return preloadedImages[src].promise.then(img => {
+          if (img) return img;
+          throw new Error("图片加载失败: " + src);
+        });
+      }
+      return preloadImageUrl(src).then(img => {
+        if (img) return img;
+        throw new Error("图片加载失败: " + src);
       });
     }
 
