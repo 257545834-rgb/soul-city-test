@@ -696,7 +696,7 @@
       z-index: 1;
     }
 
-    /* 暗色氛围渐变蒙版，保证文字可读性 */
+    /* 暗色电影感渐层蒙版：中段极致通透突出背影人物，上下压暗保障排版与色票可读性 */
     .poster-vignette {
       position: absolute;
       inset: 0;
@@ -704,27 +704,21 @@
       background: linear-gradient(
         180deg,
         rgba(8, 11, 18, 0.72) 0%,
-        rgba(8, 11, 18, 0.28) 28%,
-        rgba(8, 11, 18, 0.18) 48%,
-        rgba(8, 11, 18, 0.72) 74%,
-        rgba(8, 11, 18, 0.94) 100%
+        rgba(8, 11, 18, 0.16) 24%,
+        rgba(8, 11, 18, 0.04) 48%,
+        rgba(8, 11, 18, 0.66) 69%,
+        rgba(8, 11, 18, 0.96) 100%
       );
     }
 
-    /* 中层：匹配虚拟人物立绘（底部柔和渐隐，无缝融入金句卡片上方） */
-    .poster-persona-img {
+    /* 电影质感极细胶片内框 */
+    .poster-frame-line {
       position: absolute;
-      right: -4px;
-      bottom: 142px;
-      width: 66%;
-      max-height: 58%;
-      object-fit: contain;
-      object-position: bottom center;
-      z-index: 3;
-      -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 95%);
-      mask-image: linear-gradient(to bottom, #000 70%, transparent 95%);
-      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.58));
+      inset: 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       pointer-events: none;
+      z-index: 3;
     }
 
     /* 顶层：信息排版 */
@@ -815,7 +809,6 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      max-width: 68%;
     }
 
     .kw-pill {
@@ -832,21 +825,108 @@
     .poster-bottom-group {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+    }
+
+    /* 底部潘通灵魂色票卡片 (Pantone Soul Palette Card) */
+    .pantone-card {
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(9, 11, 16, 0.64);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .pantone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .pantone-brand {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: rgba(255, 255, 255, 0.68);
+      text-transform: uppercase;
+    }
+
+    .pantone-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .pantone-strip {
+      display: flex;
+      height: 18px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .pantone-seg-1 { flex: 55; }
+    .pantone-seg-2 { flex: 28; }
+    .pantone-seg-3 { flex: 17; }
+
+    .pantone-codes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .pantone-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .pantone-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .pantone-chip-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      overflow: hidden;
+    }
+
+    .pantone-hex {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: rgba(255, 255, 255, 0.92);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pantone-cname {
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.64);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .poster-quote {
-      font-size: 14px;
-      line-height: 1.62;
+      font-size: 13.5px;
+      line-height: 1.56;
       font-weight: 500;
       color: #fff;
-      padding: 12px 14px;
+      padding: 10px 13px;
       background: rgba(9, 11, 16, 0.56);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-radius: 14px;
+      border-radius: 13px;
       border-left: 3px solid rgba(255, 255, 255, 0.85);
-      max-width: 92%;
     }
 
     .poster-hidden-line {
@@ -1333,7 +1413,7 @@
           </div>
           <div class="meta-item">
             <strong>专属城市海报</strong>
-            <span>7 座城×人格立绘</span>
+            <span>7 座城×灵魂色票</span>
           </div>
         </div>
         <button class="btn-primary btn-sheen" onclick="startTest()">开启灵魂漫游</button>
@@ -1388,27 +1468,33 @@
     <!-- 5. 结果页（9:16 真实城市摄影 + 虚拟人物立绘三层海报 + 深度解析） -->
     <section id="result-view" class="hidden">
       <div class="result-wrapper">
-        <!-- 9:16 视觉海报卡片 -->
+        <!-- 9:16 人景合一电影感背影海报 + 底部潘通灵魂色票 -->
         <div class="poster-stage" id="result-poster">
-          <img class="poster-bg-img" id="poster-bg-img" src="" alt="灵魂主城氛围摄影" />
+          <img class="poster-bg-img" id="poster-bg-img" src="" alt="灵魂主城电影感氛围摄影" />
           <div class="poster-vignette" id="poster-vignette"></div>
-          <img class="poster-persona-img" id="poster-persona-img" src="" alt="专属虚拟人物立绘" />
+          <div class="poster-frame-line" id="poster-frame-line"></div>
 
           <div class="poster-overlay">
             <div>
               <div class="poster-top-meta">
-                <span class="poster-kicker">YOUR SOUL CITY</span>
+                <span class="poster-kicker" id="res-kicker">YOUR SOUL CITY · NO.01</span>
                 <span class="persona-badge" id="res-persona-title"></span>
               </div>
               <div class="poster-city" id="res-city"></div>
-              <div class="palette-bar" id="res-palette-bar">
-                <div class="palette-swatches" id="res-swatches"></div>
-                <span class="palette-label" id="res-color"></span>
-              </div>
               <div class="poster-keywords" id="res-keywords"></div>
             </div>
 
             <div class="poster-bottom-group">
+              <!-- 底部潘通灵魂色票卡 -->
+              <div class="pantone-card" id="res-pantone-card">
+                <div class="pantone-head">
+                  <span class="pantone-brand">SOUL PALETTE · 灵魂色票</span>
+                  <span class="pantone-name" id="res-color"></span>
+                </div>
+                <div class="pantone-strip" id="res-pantone-strip"></div>
+                <div class="pantone-codes" id="res-pantone-codes"></div>
+              </div>
+
               <div class="poster-quote" id="res-quote"></div>
               <div class="poster-hidden-line" id="res-hidden"></div>
               <div class="poster-footer-bar">
@@ -1886,12 +1972,16 @@
 
     const cityData = {
       kyoto: {
+        codeNo: "NO.01",
         name: "京都 / 南京",
         personaTitle: "旧梦记录者",
         colorName: "苔藓绿 · 落日茶",
-        swatches: ["#5e8b7e", "#b98b63", "#2b3a36"],
+        pantoneChips: [
+          { hex: "#5E8B7E", label: "苔藓绿" },
+          { hex: "#B98B63", label: "落日茶" },
+          { hex: "#2B3A36", label: "古巷青" }
+        ],
         bgImage: "./assets/city-a.webp",
-        personaImage: "./assets/persona-a.png",
         accent: "#7ec4ad",
         orb1: "#5e8b7e",
         orb2: "#b98b63",
@@ -1919,12 +2009,16 @@
         bad: "被迫卷入无意义的社交局、长时间熬夜内耗"
       },
       tokyo: {
+        codeNo: "NO.02",
         name: "上海 / 东京",
         personaTitle: "秩序漫游者",
         colorName: "克莱因蓝 · 银灰",
-        swatches: ["#2563eb", "#94a3b8", "#0f172a"],
+        pantoneChips: [
+          { hex: "#2563EB", label: "克莱因蓝" },
+          { hex: "#94A3B8", label: "摩登银灰" },
+          { hex: "#0F172A", label: "午夜霓虹" }
+        ],
         bgImage: "./assets/city-b.webp",
-        personaImage: "./assets/persona-b.png",
         accent: "#60a5fa",
         orb1: "#2563eb",
         orb2: "#4f46e5",
@@ -1952,12 +2046,16 @@
         bad: "低效沟通、过度复盘已经过去的决定"
       },
       chengdu: {
+        codeNo: "NO.03",
         name: "成都 / 重庆",
         personaTitle: "烟火治愈师",
         colorName: "暖橘 · 热红",
-        swatches: ["#f97316", "#ef4444", "#7c2d12"],
+        pantoneChips: [
+          { hex: "#F97316", label: "烟火暖橘" },
+          { hex: "#EF4444", label: "热红灯笼" },
+          { hex: "#7C2D12", label: "琥珀茶褐" }
+        ],
         bgImage: "./assets/city-c.webp",
-        personaImage: "./assets/persona-c.png",
         accent: "#fb923c",
         orb1: "#f97316",
         orb2: "#dc2626",
@@ -1985,12 +2083,16 @@
         bad: "独自憋着委屈、在压抑的环境里勉强自己"
       },
       iceland: {
+        codeNo: "NO.04",
         name: "雷克雅未克 / 大理",
         personaTitle: "旷野追风人",
         colorName: "冰川白 · 旷野青",
-        swatches: ["#e0f2fe", "#38bdf8", "#0e7490"],
+        pantoneChips: [
+          { hex: "#E0F2FE", label: "冰川雾白" },
+          { hex: "#38BDF8", label: "旷野湖青" },
+          { hex: "#0E7490", label: "极夜深蓝" }
+        ],
         bgImage: "./assets/city-d.webp",
-        personaImage: "./assets/persona-d.png",
         accent: "#38bdf8",
         orb1: "#0284c7",
         orb2: "#2dd4bf",
@@ -2018,12 +2120,16 @@
         bad: "被别人定义“你该怎么做”、困在重复的日常里"
       },
       hongkong: {
+        codeNo: "NO.05",
         name: "香港 / 首尔",
         personaTitle: "霓虹夜行者",
         colorName: "午夜靛蓝 · 赛博品红",
-        swatches: ["#1e1b4b", "#db2777", "#38bdf8"],
+        pantoneChips: [
+          { hex: "#DB2777", label: "赛博品红" },
+          { hex: "#4F46E5", label: "午夜靛蓝" },
+          { hex: "#38BDF8", label: "霓虹电青" }
+        ],
         bgImage: "./assets/city-f.webp",
-        personaImage: "./assets/persona-f.png",
         accent: "#f472b6",
         orb1: "#db2777",
         orb2: "#4f46e5",
@@ -2051,12 +2157,16 @@
         bad: "被平庸的客套消耗精力、压抑自己的表达欲"
       },
       lisbon: {
+        codeNo: "NO.06",
         name: "里斯本 / 厦门",
         personaTitle: "落日收藏家",
         colorName: "橘子海 · 蔚海蓝",
-        swatches: ["#fb923c", "#38bdf8", "#fef3c7"],
+        pantoneChips: [
+          { hex: "#FB923C", label: "橘子海橙" },
+          { hex: "#38BDF8", label: "蔚蓝海风" },
+          { hex: "#FEF3C7", label: "奶油夕阳" }
+        ],
         bgImage: "./assets/city-g.webp",
-        personaImage: "./assets/persona-g.png",
         accent: "#fbbf24",
         orb1: "#f59e0b",
         orb2: "#0ea5e9",
@@ -2084,12 +2194,16 @@
         bad: "在闷热无光的房间里死磕焦虑、错过好天气"
       },
       chiangmai: {
+        codeNo: "NO.07",
         name: "清迈 / 济州岛",
         personaTitle: "绿野隐居者",
         colorName: "森系松绿 · 晨雾白",
-        swatches: ["#4d7c66", "#d6d3c4", "#1f3a2e"],
+        pantoneChips: [
+          { hex: "#4D7C66", label: "森系松绿" },
+          { hex: "#D6D3C4", label: "晨雾米白" },
+          { hex: "#1F3A2E", label: "深林黛绿" }
+        ],
         bgImage: "./assets/city-h.webp",
-        personaImage: "./assets/persona-h.png",
         accent: "#6ee7b7",
         orb1: "#059669",
         orb2: "#4d7c66",
@@ -2165,11 +2279,9 @@
       qrImg.src = "./assets/qr-code.png";
       preloadedImages["./assets/qr-code.png"] = qrImg;
       Object.keys(cityData).forEach(k => {
-        [cityData[k].bgImage, cityData[k].personaImage].forEach(src => {
-          const img = new Image();
-          img.src = src;
-          preloadedImages[src] = img;
-        });
+        const img = new Image();
+        img.src = cityData[k].bgImage;
+        preloadedImages[cityData[k].bgImage] = img;
       });
     }
 
@@ -2260,14 +2372,20 @@
       posterEl.style.boxShadow = `0 24px 64px rgba(${t.vignetteRgb}, 0.72), 0 0 0 1px ${t.cardBorder}`;
 
       const vignette = document.getElementById("poster-vignette");
-      vignette.style.background = `linear-gradient(180deg, rgba(${t.vignetteRgb}, 0.76) 0%, rgba(${t.vignetteRgb}, 0.28) 28%, rgba(${t.vignetteRgb}, 0.16) 48%, rgba(${t.vignetteRgb}, 0.74) 74%, rgba(${t.vignetteRgb}, 0.96) 100%)`;
+      vignette.style.background = `linear-gradient(180deg, rgba(${t.vignetteRgb}, 0.74) 0%, rgba(${t.vignetteRgb}, 0.16) 24%, rgba(${t.vignetteRgb}, 0.04) 48%, rgba(${t.vignetteRgb}, 0.66) 69%, rgba(${t.vignetteRgb}, 0.96) 100%)`;
+
+      const frameLine = document.getElementById("poster-frame-line");
+      if (frameLine) frameLine.style.borderColor = t.pillBorder;
 
       const badge = document.getElementById("res-persona-title");
       badge.style.background = t.badgeBg;
       badge.style.borderColor = t.badgeBorder;
 
-      const palBar = document.getElementById("res-palette-bar");
-      palBar.style.borderColor = t.pillBorder;
+      const pantoneCard = document.getElementById("res-pantone-card");
+      if (pantoneCard) {
+        pantoneCard.style.background = t.quoteBg;
+        pantoneCard.style.borderColor = t.pillBorder;
+      }
 
       const quoteEl = document.getElementById("res-quote");
       quoteEl.style.background = t.quoteBg;
@@ -2506,15 +2624,27 @@
       // 全页面动态应用与测试结果匹配的主题配色
       applyResultTheme(data);
 
-      // 填充三层 9:16 视觉海报
+      // 填充 9:16 电影感人景合一海报 + 底部潘通灵魂色票
       document.getElementById("poster-bg-img").src = data.bgImage;
-      document.getElementById("poster-persona-img").src = data.personaImage;
-      document.getElementById("res-persona-title").textContent = `虚拟人格 · ${data.personaTitle}`;
+      document.getElementById("res-kicker").textContent = `YOUR SOUL CITY · ${data.codeNo}`;
+      document.getElementById("res-persona-title").textContent = `人格原型 · ${data.personaTitle}`;
       document.getElementById("res-city").textContent = data.name;
       document.getElementById("res-color").textContent = data.colorName;
-      document.getElementById("res-swatches").innerHTML = data.swatches
-        .map(c => `<span class="palette-swatch" style="background:${c};"></span>`)
+
+      document.getElementById("res-pantone-strip").innerHTML = data.pantoneChips
+        .map((c, idx) => `<div class="pantone-seg-${idx + 1}" style="background:${c.hex};"></div>`)
         .join("");
+
+      document.getElementById("res-pantone-codes").innerHTML = data.pantoneChips
+        .map(c => `
+          <div class="pantone-chip">
+            <span class="pantone-dot" style="background:${c.hex};"></span>
+            <div class="pantone-chip-text">
+              <span class="pantone-hex">${c.hex}</span>
+              <span class="pantone-cname">${c.label}</span>
+            </div>
+          </div>
+        `).join("");
 
       const t = data.theme;
       document.getElementById("res-keywords").innerHTML = data.keywords
@@ -2611,10 +2741,9 @@
         canvas.height = H;
         const ctx = canvas.getContext("2d");
 
-        // 1. 底层：真实城市摄影图 (object-fit: cover) + 人物立绘 + 真实二维码图
-        const [bgImg, personaImg, qrImg] = await Promise.all([
+        // 1. 底层：人景合一电影感背影摄影 (object-fit: cover) + 真实二维码图
+        const [bgImg, qrImg] = await Promise.all([
           loadImageSafe(data.bgImage),
-          loadImageSafe(data.personaImage),
           loadImageSafe("./assets/qr-code.png").catch(() => null)
         ]);
 
@@ -2630,55 +2759,35 @@
         }
         ctx.drawImage(bgImg, sx, sy, sw, sh, 0, 0, W, H);
 
-        // 2. 顶部与底部专属城市主题色暗调渐层蒙版
+        // 2. 中段极致通透的专属城市电影暗调渐层蒙版
         const t = data.theme;
         const vRgb = t ? t.vignetteRgb : "8, 11, 18";
         const grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0.0, `rgba(${vRgb}, 0.80)`);
-        grad.addColorStop(0.28, `rgba(${vRgb}, 0.30)`);
-        grad.addColorStop(0.48, `rgba(${vRgb}, 0.16)`);
-        grad.addColorStop(0.73, `rgba(${vRgb}, 0.78)`);
+        grad.addColorStop(0.0, `rgba(${vRgb}, 0.78)`);
+        grad.addColorStop(0.24, `rgba(${vRgb}, 0.16)`);
+        grad.addColorStop(0.48, `rgba(${vRgb}, 0.04)`);
+        grad.addColorStop(0.69, `rgba(${vRgb}, 0.70)`);
         grad.addColorStop(1.0, `rgba(${vRgb}, 0.96)`);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
-        // 3. 中层：专属虚拟人物立绘（离屏底部柔和渐隐，完美无缝融入海报）
-        const pW = 475;
-        const pH = Math.round(pW * (personaImg.height / personaImg.width));
-        const pCanvas = document.createElement("canvas");
-        pCanvas.width = pW;
-        pCanvas.height = pH;
-        const pCtx = pCanvas.getContext("2d");
-        pCtx.drawImage(personaImg, 0, 0, pW, pH);
-        pCtx.globalCompositeOperation = "destination-in";
-        const fadeGrad = pCtx.createLinearGradient(0, pH * 0.68, 0, pH * 0.95);
-        fadeGrad.addColorStop(0, "rgba(0,0,0,1)");
-        fadeGrad.addColorStop(1, "rgba(0,0,0,0)");
-        pCtx.fillStyle = fadeGrad;
-        pCtx.fillRect(0, pH * 0.68, pW, pH * 0.32);
-        pCtx.fillStyle = "#000";
-        pCtx.fillRect(0, 0, pW, pH * 0.68);
+        // 3. 电影海报极细内框线
+        drawRoundedRect(ctx, 22, 22, W - 44, H - 44, 28);
+        ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.18)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
 
-        const pX = W - pW + 14;
-        const pY = H - pH - 252;
-        ctx.save();
-        ctx.shadowColor = "rgba(0, 0, 0, 0.58)";
-        ctx.shadowBlur = 30;
-        ctx.shadowOffsetY = 12;
-        ctx.drawImage(pCanvas, pX, pY, pW, pH);
-        ctx.restore();
-
-        // 4. 顶层排版：顶部信息区
+        // 4. 顶部信息区（干净利落，把中段电影背影画面完整留白）
         const pad = 48;
         const fontStack = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
         // 眉标
-        ctx.fillStyle = "rgba(255, 255, 255, 0.80)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
         ctx.font = `600 21px ${fontStack}`;
-        ctx.fillText("YOUR SOUL CITY · 灵魂主城", pad, 86);
+        ctx.fillText(`YOUR SOUL CITY · ${data.codeNo}`, pad, 86);
 
-        // 右上人设胶囊徽章（同步专属主题色）
-        const badgeText = `虚拟人格 · ${data.personaTitle}`;
+        // 右上人格原型胶囊徽章
+        const badgeText = `人格原型 · ${data.personaTitle}`;
         ctx.font = `600 22px ${fontStack}`;
         const badgeW = ctx.measureText(badgeText).width + 38;
         const badgeX = W - pad - badgeW;
@@ -2693,46 +2802,21 @@
 
         // 主城大标题
         ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,0.45)";
-        ctx.shadowBlur = 20;
+        ctx.shadowColor = "rgba(0,0,0,0.48)";
+        ctx.shadowBlur = 22;
         ctx.fillStyle = "#ffffff";
         ctx.font = `800 68px ${fontStack}`;
         ctx.fillText(data.name, pad, 178);
         ctx.restore();
 
-        // 灵魂色块条胶囊
-        ctx.font = `500 23px ${fontStack}`;
-        const colorTextW = ctx.measureText(data.colorName).width;
-        const swCount = data.swatches.length;
-        const swGroupW = 28 + (swCount - 1) * 18;
-        const palW = swGroupW + colorTextW + 44;
-        drawRoundedRect(ctx, pad, 206, palW, 48, 24);
-        ctx.fillStyle = "rgba(9, 11, 16, 0.56)";
-        ctx.fill();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        data.swatches.forEach((col, i) => {
-          ctx.beginPath();
-          ctx.arc(pad + 26 + i * 18, 230, 12, 0, Math.PI * 2);
-          ctx.fillStyle = col;
-          ctx.fill();
-          ctx.strokeStyle = "rgba(255,255,255,0.85)";
-          ctx.lineWidth = 2;
-          ctx.stroke();
-        });
-        ctx.fillStyle = "rgba(255,255,255,0.92)";
-        ctx.fillText(data.colorName, pad + 26 + swGroupW + 8, 238);
-
         // 关键词标签 pills
         let kx = pad;
-        let ky = 278;
+        let ky = 212;
         ctx.font = `500 22px ${fontStack}`;
         data.keywords.forEach(kw => {
           const label = `# ${kw}`;
           const kwW = ctx.measureText(label).width + 32;
-          if (kx + kwW > W * 0.72) {
+          if (kx + kwW > W - pad) {
             kx = pad;
             ky += 48;
           }
@@ -2747,44 +2831,106 @@
           kx += kwW + 12;
         });
 
-        // 5. 底部金句卡片 + 隐藏底色 + 真实可扫二维码区
-        const quoteBoxW = W - pad * 2;
-        ctx.font = `500 28px ${fontStack}`;
-        const quoteLines = wrapCanvasText(ctx, data.quote, quoteBoxW - 56);
-        const quoteBoxH = quoteLines.length * 42 + 40;
+        // 5. 底部核心视觉模块：潘通灵魂色票卡 + 金句 + 隐藏底色 + 真实可扫二维码
+        const boxW = W - pad * 2;
+        ctx.font = `500 27px ${fontStack}`;
+        const quoteLines = wrapCanvasText(ctx, data.quote, boxW - 56);
+        const quoteBoxH = quoteLines.length * 40 + 38;
         const footerTopY = H - 166;
-        const hiddenH = 62;
-        const hiddenY = footerTopY - hiddenH - 22;
-        const quoteY = hiddenY - quoteBoxH - 18;
+        const hiddenH = 60;
+        const hiddenY = footerTopY - hiddenH - 20;
+        const quoteY = hiddenY - quoteBoxH - 16;
+        const pantoneH = 152;
+        const pantoneY = quoteY - pantoneH - 16;
 
-        // 金句毛玻璃底盒（专属主题色）
-        drawRoundedRect(ctx, pad, quoteY, quoteBoxW, quoteBoxH, 20);
+        // 潘通灵魂色票卡片底盒
+        drawRoundedRect(ctx, pad, pantoneY, boxW, pantoneH, 20);
+        ctx.fillStyle = t ? t.quoteBg : "rgba(9, 11, 16, 0.68)";
+        ctx.fill();
+        ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.2)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // 色票标题栏
+        ctx.fillStyle = "rgba(255, 255, 255, 0.68)";
+        ctx.font = `700 18px ${fontStack}`;
+        ctx.fillText("SOUL PALETTE · 灵魂色票", pad + 22, pantoneY + 34);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `600 21px ${fontStack}`;
+        const colorNameW = ctx.measureText(data.colorName).width;
+        ctx.fillText(data.colorName, pad + boxW - 22 - colorNameW, pantoneY + 34);
+
+        // 3 段式实心圆角色谱条（55% / 28% / 17%）
+        const stripX = pad + 22;
+        const stripY = pantoneY + 50;
+        const stripW = boxW - 44;
+        const stripH = 34;
+        ctx.save();
+        drawRoundedRect(ctx, stripX, stripY, stripW, stripH, 10);
+        ctx.clip();
+        const ratios = [0.55, 0.28, 0.17];
+        let segX = stripX;
+        data.pantoneChips.forEach((chip, i) => {
+          const segW = i === 2 ? stripX + stripW - segX : Math.round(stripW * ratios[i]);
+          ctx.fillStyle = chip.hex;
+          ctx.fillRect(segX, stripY, segW, stripH);
+          segX += segW;
+        });
+        ctx.restore();
+        drawRoundedRect(ctx, stripX, stripY, stripW, stripH, 10);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // 3 组精准 HEX 色号与色名
+        const colW = stripW / 3;
+        data.pantoneChips.forEach((chip, i) => {
+          const cx = stripX + i * colW;
+          const cy = pantoneY + 114;
+          ctx.beginPath();
+          ctx.arc(cx + 8, cy, 7, 0, Math.PI * 2);
+          ctx.fillStyle = chip.hex;
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.75)";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.fillStyle = "rgba(255,255,255,0.94)";
+          ctx.font = `700 18px ${fontStack}`;
+          ctx.fillText(chip.hex, cx + 22, cy - 2);
+          ctx.fillStyle = "rgba(255,255,255,0.64)";
+          ctx.font = `400 17px ${fontStack}`;
+          ctx.fillText(chip.label, cx + 22, cy + 20);
+        });
+
+        // 金句毛玻璃底盒
+        drawRoundedRect(ctx, pad, quoteY, boxW, quoteBoxH, 18);
         ctx.fillStyle = t ? t.quoteBg : "rgba(9, 11, 16, 0.66)";
         ctx.fill();
         ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.16)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // 左侧亮条
         drawRoundedRect(ctx, pad, quoteY + 14, 6, quoteBoxH - 28, 3);
         ctx.fillStyle = data.accent;
         ctx.fill();
 
         ctx.fillStyle = "#ffffff";
+        ctx.font = `500 27px ${fontStack}`;
         quoteLines.forEach((line, i) => {
-          ctx.fillText(line, pad + 28, quoteY + 46 + i * 42);
+          ctx.fillText(line, pad + 28, quoteY + 44 + i * 40);
         });
 
-        // 隐藏底色条（专属主题色）
-        drawRoundedRect(ctx, pad, hiddenY, quoteBoxW, hiddenH, 16);
+        // 隐藏底色条
+        drawRoundedRect(ctx, pad, hiddenY, boxW, hiddenH, 15);
         ctx.fillStyle = t ? t.hiddenBg : "rgba(255, 255, 255, 0.13)";
         ctx.fill();
         ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.16)";
         ctx.lineWidth = 1.2;
         ctx.stroke();
         ctx.fillStyle = "#ffffff";
-        ctx.font = `600 24px ${fontStack}`;
-        ctx.fillText(`隐藏底色：内心深处还藏着 ${secPct}% 的【${secData.name}】`, pad + 24, hiddenY + 39);
+        ctx.font = `600 23px ${fontStack}`;
+        ctx.fillText(`隐藏底色：内心深处还藏着 ${secPct}% 的【${secData.name}】`, pad + 24, hiddenY + 38);
 
         // 底部分割线
         ctx.strokeStyle = t ? t.cardBorder : "rgba(255, 255, 255, 0.18)";
