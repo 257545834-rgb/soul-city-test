@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>灵魂色彩/城市测试：你的骨子里住着哪座城市？</title>
-  <meta name="description" content="通过 25 道生活与直觉场景题，测出你的灵魂底色、专属虚拟人格与最契合的精神归处。" />
-  <meta property="og:title" content="灵魂色彩/城市测试：你的骨子里住着哪座城市？" />
-  <meta property="og:description" content="25 道沉浸式场景题 · 5 大心理维度 · 生成你的专属 9:16 灵魂城市海报。" />
+  <title>灵魂城市档案：如果你的灵魂是一座城市</title>
+  <meta name="description" content="25 道关于生活与内心的选择，测出你的灵魂城市、隐藏人格、专属色票与 4 款高清城市纪念海报。" />
+  <meta property="og:title" content="灵魂城市档案：如果你的灵魂是一座城市" />
+  <meta property="og:description" content="它会在哪里，又是什么颜色？25 道沉浸式场景题，开启你的私人城市档案。" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#090b10" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237eb09f'/%3E%3Cstop offset='100%25' stop-color='%2360a5fa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23fff'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-dark: #090b10;
-      --glass-bg: rgba(255, 255, 255, 0.06);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --text-main: #f5f7fa;
-      --text-sub: rgba(245, 247, 250, 0.68);
-      --accent-1: #6e8efb;
-      --accent-2: #a777e3;
-      --city-a: #5e8b7e;
-      --city-b: #3b82f6;
-      --city-c: #f97316;
-      --city-d: #38bdf8;
+      --surface: rgba(18, 22, 32, 0.72);
+      --surface-soft: rgba(255, 255, 255, 0.045);
+      --border-soft: rgba(255, 255, 255, 0.12);
+      --text-main: #f5f5f2;
+      --text-sub: rgba(245, 245, 242, 0.68);
+      --text-muted: rgba(245, 245, 242, 0.44);
+      --accent: #d4b483;
+      --accent-soft: rgba(212, 180, 131, 0.16);
+      --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
 
     * {
@@ -35,37 +35,108 @@
     html, body {
       background-color: var(--bg-dark);
       color: var(--text-main);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
       position: relative;
-      transition: background-color 1.2s ease;
+      transition: background-color 1s ease;
     }
 
-    /* ========= 1. 开屏启动动画层 (Launch Flow) ========= */
+    .hidden {
+      display: none !important;
+    }
+
+    /* ========= 动态呼吸光球背景 ========= */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transition: filter 0.45s ease, opacity 0.45s ease;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.32;
+      transition: background 1.1s ease;
+      animation: floatOrb 18s infinite ease-in-out alternate;
+    }
+
+    .orb-1 { width: 340px; height: 340px; background: #3b4c7a; top: -90px; left: -90px; }
+    .orb-2 { width: 300px; height: 300px; background: #8c6244; bottom: -70px; right: -70px; animation-delay: -6s; }
+    .orb-3 { width: 240px; height: 240px; background: #2f5d50; top: 42%; left: 50%; transform: translate(-50%, -50%); opacity: 0.22; animation-delay: -10s; }
+
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, 36px) scale(1.12); }
+    }
+
+    /* ========= 首页全屏电影摄影背景层 ========= */
+    .hero-cinema-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    body.intro-mode .hero-cinema-bg {
+      opacity: 1;
+    }
+
+    .hero-bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 2.2s ease, transform 9s ease-out;
+      will-change: opacity, transform;
+    }
+
+    .hero-bg-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-cinema-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(9, 11, 16, 0.34) 0%, rgba(9, 11, 16, 0.78) 66%, rgba(9, 11, 16, 0.95) 100%),
+        linear-gradient(180deg, rgba(9, 11, 16, 0.62) 0%, rgba(9, 11, 16, 0.44) 38%, rgba(9, 11, 16, 0.88) 78%, rgba(9, 11, 16, 0.98) 100%);
+    }
+
+    /* ========= 开屏启动层 ========= */
     .splash-screen {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: radial-gradient(circle at 50% 42%, #151b2b 0%, #090b10 72%);
+      background: radial-gradient(circle at 50% 42%, #141925 0%, #090b10 74%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .splash-screen.exiting {
       opacity: 0;
-      transform: translateY(-28px) scale(1.04);
+      transform: scale(1.03);
       pointer-events: none;
     }
 
@@ -79,196 +150,78 @@
       right: 20px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
-      opacity: 0.4;
+      color: rgba(255, 255, 255, 0.72);
       font-size: 12px;
       letter-spacing: 1px;
       padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: opacity 0.25s ease, background 0.25s ease;
     }
 
-    .splash-skip:hover,
-    .splash-skip:active {
-      opacity: 0.85;
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .splash-emblem-wrap {
-      position: relative;
-      width: 112px;
-      height: 112px;
+    .splash-ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 180, 131, 0.38);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 28px;
-      animation: splashLogoIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .splash-halo {
-      position: absolute;
-      inset: -16px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.38) 0%, rgba(14, 165, 233, 0.16) 45%, transparent 72%);
-      filter: blur(12px);
-      animation: haloBreath 2.2s ease-in-out infinite alternate;
-    }
-
-    .compass-svg {
-      width: 88px;
-      height: 88px;
+      margin-bottom: 24px;
       position: relative;
-      z-index: 1;
     }
 
-    .compass-ring-outer {
-      transform-origin: 50px 50px;
-      animation: slowSpin 14s linear infinite;
+    .splash-ring::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      animation: slowSpin 16s linear infinite;
     }
 
-    .compass-needle {
-      transform-origin: 50px 50px;
-      animation: needleSeek 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
-    }
-
-    @keyframes splashLogoIn {
-      from { opacity: 0; transform: scale(0.84); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    @keyframes haloBreath {
-      from { transform: scale(0.92); opacity: 0.55; }
-      to { transform: scale(1.12); opacity: 0.95; }
-    }
-
-    @keyframes slowSpin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes needleSeek {
-      0% { transform: rotate(-18deg); }
-      50% { transform: rotate(24deg); }
-      100% { transform: rotate(0deg); }
-    }
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
 
     .splash-brand {
-      font-size: 12px;
-      letter-spacing: 3.5px;
-      color: rgba(226, 232, 240, 0.78);
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: rgba(245, 245, 242, 0.7);
       margin-bottom: 18px;
-      opacity: 0;
-      animation: fadeUpSoft 0.7s ease 0.2s forwards;
-    }
-
-    .splash-progress-wrap {
-      width: 196px;
-      opacity: 0;
-      animation: fadeUpSoft 0.6s ease 0.55s forwards;
     }
 
     .splash-track {
-      width: 100%;
+      width: 180px;
       height: 2px;
       background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
+      border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 12px;
     }
 
     .splash-fill {
-      width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
-      border-radius: 999px;
-      transition: width 0.35s ease;
+      width: 0%;
+      background: linear-gradient(90deg, #d4b483, #7eb09f);
+      transition: width 0.55s ease;
     }
 
     .splash-status {
-      text-align: center;
+      margin-top: 12px;
       font-size: 12px;
-      color: rgba(245, 247, 250, 0.58);
+      color: var(--text-muted);
       letter-spacing: 0.6px;
-      min-height: 18px;
-      transition: opacity 0.25s ease;
-    }
-
-    @keyframes fadeUpSoft {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ========= 动态呼吸光球背景 ========= */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-      transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.38;
-      animation: float 16s infinite ease-in-out alternate;
-      transition: background 1.2s ease;
-    }
-
-    .orb-1 {
-      width: 340px;
-      height: 340px;
-      background: #4f46e5;
-      top: -80px;
-      left: -80px;
-    }
-
-    .orb-2 {
-      width: 300px;
-      height: 300px;
-      background: #0ea5e9;
-      bottom: -60px;
-      right: -60px;
-      animation-delay: -5s;
-    }
-
-    .orb-3 {
-      width: 240px;
-      height: 240px;
-      background: #ec4899;
-      top: 40%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      opacity: 0.22;
-      animation-delay: -9s;
-    }
-
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 45px) scale(1.15); }
     }
 
     /* ========= 主容器 ========= */
     .app-container {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
-      padding: 24px 20px 36px;
+      padding: 20px 18px 36px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      transition: filter 0.46s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: filter, transform, opacity;
-    }
-
-    body.lightbox-open {
-      overflow: hidden;
+      transition: filter 0.42s ease, opacity 0.42s ease;
     }
 
     body.quiz-mode .app-container {
@@ -277,275 +230,411 @@
       padding-bottom: 24px;
     }
 
-    body.lightbox-open .app-container {
-      filter: blur(20px);
-      -webkit-filter: blur(20px);
-      transform: scale(0.94);
-      opacity: 0.42;
-      pointer-events: none;
+    body.result-mode .app-container {
+      justify-content: flex-start;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: 56px;
     }
 
-    body.lightbox-open .ambient-bg {
-      filter: blur(12px);
-      opacity: 0.52;
+    body.lightbox-open {
+      overflow: hidden;
     }
 
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--glass-border);
-      border-radius: 24px;
-      padding: 32px 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    body.lightbox-open .app-container,
+    body.lightbox-open .ambient-bg,
+    body.lightbox-open .hero-cinema-bg {
+      filter: blur(18px);
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(22px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .view-fade {
+      animation: viewIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    /* ========= 兑换码入口页 ========= */
-    .gate-input-wrap {
-      margin-bottom: 14px;
-    }
-
-    .gate-input {
-      width: 100%;
-      padding: 15px 16px;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-align: center;
-      text-transform: uppercase;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
-      outline: none;
-      transition: all 0.25s ease;
-    }
-
-    .gate-input::placeholder {
-      color: rgba(245, 247, 250, 0.36);
-      letter-spacing: 0.5px;
-      font-weight: 400;
-      text-transform: none;
-    }
-
-    .gate-input:focus {
-      border-color: #818cf8;
-      background: rgba(255, 255, 255, 0.1);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
-    }
-
-    .gate-error {
-      min-height: 20px;
-      font-size: 12.5px;
-      color: #fda4af;
-      margin-bottom: 14px;
-      text-align: center;
-      line-height: 1.45;
-    }
-
-    .gate-hint {
-      margin-top: 16px;
-      font-size: 12px;
-      line-height: 1.6;
-      color: rgba(245, 247, 250, 0.45);
-      text-align: center;
-    }
-
-    /* ========= 开场页 & 逐字浮入 / 流光按钮 ========= */
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #cbd5e1;
-      margin-bottom: 20px;
-    }
-
-    .hero-title {
-      font-size: 28px;
-      line-height: 1.38;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: #f8fafc;
-    }
-
-    .hero-char {
-      display: inline-block;
-      opacity: 0;
-      transform: translateY(10px);
-      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: charReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes charReveal {
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .hero-desc {
-      font-size: 15px;
-      line-height: 1.75;
-      color: var(--text-sub);
-      margin-bottom: 28px;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 30px;
-    }
-
-    .meta-item {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 12px 8px;
-      text-align: center;
-    }
-
-    .meta-item strong {
-      display: block;
-      font-size: 15px;
-      color: #fff;
-      margin-bottom: 4px;
-      white-space: nowrap;
-    }
-
-    .meta-item span {
-      font-size: 11px;
-      color: var(--text-sub);
+    /* ========= 通用面板与按钮 ========= */
+    .panel-card {
+      background: rgba(14, 17, 26, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
     }
 
     .btn-primary {
-      position: relative;
-      overflow: hidden;
       width: 100%;
-      padding: 16px 24px;
-      font-size: 16px;
-      font-weight: 600;
-      color: #fff;
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #0ea5e9 100%);
-      background-size: 200% auto;
+      padding: 15px 24px;
       border: none;
-      border-radius: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #d4b483, #b38b59);
+      color: #141210;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
       cursor: pointer;
-      transition: all 0.3s ease;
-      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
-    }
-
-    .btn-primary:hover {
-      background-position: right center;
-      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(212, 180, 131, 0.24);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      touch-action: manipulation;
     }
 
     .btn-primary:active {
-      transform: scale(0.98);
+      opacity: 0.9;
     }
 
-    /* 主按钮微弱流光扫过效果 */
-    .btn-sheen::after {
-      content: "";
+    .btn-outline {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-outline:active {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    /* ========= 0. 兑换码验证门禁页 ========= */
+    .gate-kicker {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .gate-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .gate-desc {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+    }
+
+    .code-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .code-input:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .gate-error {
+      min-height: 18px;
+      font-size: 12.5px;
+      color: #fca5a5;
+      margin-bottom: 14px;
+    }
+
+    .gate-foot {
+      margin-top: 16px;
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ========= 1. 商业级电影感首页 ========= */
+    .intro-shell {
+      display: flex;
+      flex-direction: column;
+      padding: 8px 2px 12px;
+    }
+
+    .archive-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      letter-spacing: 2.8px;
+      color: rgba(245, 245, 242, 0.64);
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 24px;
+    }
+
+    .hero-city-indicator {
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .intro-title {
+      font-family: var(--serif);
+      font-size: 32px;
+      line-height: 1.28;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-subtitle {
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--accent);
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+
+    .intro-poem {
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: rgba(245, 245, 242, 0.78);
+      margin-bottom: 24px;
+      padding-left: 14px;
+      border-left: 2px solid rgba(212, 180, 131, 0.45);
+    }
+
+    /* 叠放档案结果预览（保留神秘感，展示最终交付物） */
+    .preview-stack-wrap {
+      position: relative;
+      height: 168px;
+      margin-bottom: 24px;
+    }
+
+    .preview-card {
       position: absolute;
-      top: 0;
-      left: -120%;
-      width: 75%;
-      height: 100%;
-      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.3) 50%, transparent 80%);
-      transform: skewX(-18deg);
-      animation: sheenSweep 3.4s ease-in-out infinite;
-      pointer-events: none;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
     }
 
-    @keyframes sheenSweep {
-      0%, 55% { left: -120%; }
-      100% { left: 150%; }
+    .preview-card-back-left {
+      width: 44%;
+      height: 134px;
+      left: 0;
+      top: 18px;
+      background: #f3ede2;
+      color: #26221e;
+      padding: 12px;
+      transform: rotate(-4deg);
+      opacity: 0.88;
     }
 
-    /* ========= 进度条区域 ========= */
+    .preview-card-back-right {
+      width: 44%;
+      height: 134px;
+      right: 0;
+      top: 16px;
+      background: rgba(16, 24, 34, 0.92);
+      padding: 12px;
+      transform: rotate(4deg);
+    }
+
+    .preview-card-front {
+      width: 56%;
+      height: 158px;
+      left: 22%;
+      top: 4px;
+      z-index: 3;
+      background-size: cover;
+      background-position: center;
+      background-image: linear-gradient(180deg, rgba(12, 20, 18, 0.25) 0%, rgba(12, 20, 18, 0.88) 100%), url('./assets/city-a.webp');
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .preview-micro {
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      opacity: 0.72;
+    }
+
+    .preview-blur-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .preview-swatches {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .preview-swatches span {
+      height: 10px;
+      flex: 1;
+      border-radius: 3px;
+    }
+
+    .preview-blur-text {
+      filter: blur(2.6px);
+      user-select: none;
+      font-size: 10.5px;
+      line-height: 1.5;
+      opacity: 0.82;
+    }
+
+    /* 可选昵称与恢复进度 */
+    .resume-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: rgba(212, 180, 131, 0.12);
+      border: 1px solid rgba(212, 180, 131, 0.30);
+      font-size: 12.5px;
+      color: #f3e4c9;
+    }
+
+    .resume-banner button {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 180, 131, 0.45);
+      background: rgba(212, 180, 131, 0.18);
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .nickname-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 14px;
+    }
+
+    .nickname-box label {
+      font-size: 12px;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
+    .nickname-box input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .nickname-box input::placeholder {
+      color: rgba(255, 255, 255, 0.36);
+    }
+
+    /* 首页交付清单（克制文字排布，与实际功能严格一致） */
+    .intro-spec-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      margin-bottom: 18px;
+    }
+
+    .spec-chip {
+      font-size: 11.5px;
+      color: rgba(245, 245, 242, 0.78);
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .intro-disclaimer {
+      font-size: 11px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ========= 2. 篇章过渡页 ========= */
+    .chapter-card {
+      text-align: center;
+      padding: 44px 26px;
+    }
+
+    .chapter-num {
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .chapter-title {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .chapter-sub {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-sub);
+      margin-bottom: 30px;
+    }
+
+    /* ========= 3. 零跳动稳定答题页 ========= */
+    #quiz-view {
+      overflow-anchor: none;
+    }
+
     .progress-header {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .progress-info {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text-sub);
-      margin-bottom: 10px;
-    }
-
-    .progress-percent {
-      font-weight: 700;
-      color: #e2e8f0;
-      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
     }
 
     .progress-track {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.10);
+      border-radius: 99px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
-      border-radius: 999px;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* ========= 篇章过渡页 ========= */
-    .chapter-card {
-      text-align: center;
-      padding: 48px 24px;
-    }
-
-    .chapter-num {
-      font-size: 13px;
-      letter-spacing: 3px;
-      color: #94a3b8;
-      margin-bottom: 14px;
-      animation: fadeUpSoft 0.5s ease both;
-    }
-
-    .chapter-title {
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: #fff;
-      animation: fadeUpSoft 0.6s ease 0.1s both;
-    }
-
-    .chapter-sub {
-      font-size: 14px;
-      color: var(--text-sub);
-      line-height: 1.7;
-      margin-bottom: 28px;
-      animation: fadeUpSoft 0.6s ease 0.2s both;
-    }
-
-    /* ========= 题目页 & 零跳动稳定布局 + 轻柔淡入切题 ========= */
-    #quiz-view {
-      overflow-anchor: none;
+      background: linear-gradient(90deg, #d4b483, #7eb09f);
+      transition: width 0.35s ease;
     }
 
     .question-stage {
@@ -553,11 +642,11 @@
       will-change: opacity;
     }
 
-    .question-stage.slide-out-left {
+    .question-stage.fade-out {
       opacity: 0;
     }
 
-    .question-stage.slide-in-right {
+    .question-stage.fade-in {
       animation: fadeInStable 0.2s ease forwards;
     }
 
@@ -567,20 +656,22 @@
     }
 
     .q-chapter-tag {
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.4;
-      color: #a5b4fc;
+      letter-spacing: 1px;
+      color: var(--accent);
       margin-bottom: 8px;
       display: block;
     }
 
     .question-text {
-      font-size: 18px;
+      font-family: var(--serif);
+      font-size: 19px;
       line-height: 1.5;
       font-weight: 600;
-      min-height: 81px;
+      min-height: 84px;
       margin-bottom: 16px;
-      color: #f8fafc;
+      color: #ffffff;
     }
 
     .options-list {
@@ -593,15 +684,15 @@
       position: relative;
       overflow: hidden;
       width: 100%;
-      min-height: 92px;
+      min-height: 88px;
       text-align: left;
       padding: 12px 15px;
-      border-radius: 16px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.11);
-      color: #e2e8f0;
+      color: rgba(245, 245, 242, 0.92);
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.52;
       cursor: pointer;
       transition: background 0.18s ease, border-color 0.18s ease;
       display: flex;
@@ -612,27 +703,14 @@
 
     @media (hover: hover) and (pointer: fine) {
       .option-btn:hover {
-        background: rgba(255, 255, 255, 0.09);
-        border-color: rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.085);
+        border-color: rgba(255, 255, 255, 0.26);
       }
     }
 
     .option-btn.selected {
-      background: rgba(99, 102, 241, 0.28);
-      border-color: #818cf8;
-    }
-
-    .ripple-dot {
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.28);
-      transform: scale(0);
-      animation: rippleExpand 0.45s ease-out forwards;
-      pointer-events: none;
-    }
-
-    @keyframes rippleExpand {
-      to { transform: scale(4); opacity: 0; }
+      background: rgba(212, 180, 131, 0.20);
+      border-color: #d4b483;
     }
 
     .opt-letter {
@@ -644,804 +722,743 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-top: 1px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(245, 245, 242, 0.78);
+    }
+
+    .option-btn.selected .opt-letter {
+      background: #d4b483;
+      color: #141210;
+    }
+
+    .ripple-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(212, 180, 131, 0.24);
+      transform: scale(0);
+      animation: rippleExpand 0.42s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes rippleExpand {
+      to { transform: scale(4); opacity: 0; }
     }
 
     .nav-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 22px;
+      margin-top: 18px;
     }
 
     .btn-ghost {
       background: transparent;
       border: none;
       color: var(--text-sub);
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
       padding: 6px 4px;
-      transition: color 0.2s;
-    }
-
-    .btn-ghost:hover {
-      color: #fff;
     }
 
     .btn-ghost:disabled {
       opacity: 0.3;
-      cursor: not-allowed;
+      cursor: default;
     }
 
-    /* ========= 计算动画页 ========= */
-    .loading-card {
-      text-align: center;
-      padding: 56px 24px;
-    }
-
-    .spinner {
-      width: 54px;
-      height: 54px;
-      border: 3px solid rgba(255, 255, 255, 0.12);
-      border-top-color: #818cf8;
-      border-radius: 50%;
-      margin: 0 auto 24px;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* ========= V2.0 结果页：9:16 真实城市摄影 + 虚拟人物立绘三层海报 ========= */
-    .result-wrapper {
+    /* ========= 4. 结果揭晓仪式页 ========= */
+    .reveal-card {
+      position: relative;
+      min-height: 440px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .poster-stage {
-      position: relative;
-      width: 100%;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
-      background-color: #0f172a;
-      animation: posterReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      cursor: zoom-in;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    /* 底层 5 图水平无缝滑动轨道（JS 显式写入像素宽高与位移，彻底解决 iOS 微信高度塌陷不显示） */
-    .bg-slider-viewport {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .bg-slider-track {
-      display: flex;
-      flex-wrap: nowrap;
-      height: 100%;
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-
-    .bg-slider-track.dragging {
-      transition: none;
-    }
-
-    .bg-slide-item {
-      flex: 0 0 auto;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      pointer-events: none;
-      -webkit-user-drag: none;
-    }
-
-    /* 固定 420×747（9:16 黄金设计稿尺寸）等比缩放容器，确保所有手机与电脑比例与图二 100% 一致 */
-    .poster-design-scaler {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 420px;
-      height: 747px;
-      transform-origin: top left;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    /* 轮播左右轻提示箭头（定位于中段纯净风景画幅，绝不遮挡 SOUL PALETTE 色票卡） */
-    .carousel-arrow {
-      position: absolute;
-      top: 44%;
-      transform: translateY(-50%);
-      z-index: 9;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(9, 11, 16, 0.38);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 18px;
-      line-height: 1;
-      display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease, opacity 0.25s ease;
-      opacity: 0.78;
+      text-align: center;
+      padding: 40px 24px;
+      overflow: hidden;
     }
 
-    .carousel-arrow:hover {
-      background: rgba(9, 11, 16, 0.65);
-      opacity: 1;
-      transform: translateY(-50%) scale(1.06);
-    }
-
-    .carousel-arrow.prev { left: 10px; }
-    .carousel-arrow.next { right: 10px; }
-
-    /* 右上角微缩放大提示胶囊 */
-    .poster-zoom-pill {
+    .reveal-skip {
       position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 8;
-      pointer-events: none;
-      font-size: 10px;
-      letter-spacing: 0.4px;
-      color: rgba(255, 255, 255, 0.78);
-      background: rgba(9, 11, 16, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 3px 10px;
+      top: 16px;
+      right: 16px;
+      padding: 5px 12px;
       border-radius: 999px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      opacity: 0;
-      animation: zoomHintFade 4.8s ease 0.8s forwards;
-    }
-
-    @keyframes zoomHintFade {
-      0% { opacity: 0; transform: translateX(-50%) translateY(4px); }
-      15%, 78% { opacity: 1; transform: translateX(-50%) translateY(0); }
-      100% { opacity: 0; transform: translateX(-50%) translateY(2px); }
-    }
-
-    /* 5 图轮播指示栏 */
-    .carousel-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 2px 6px;
-      gap: 10px;
-    }
-
-    .carousel-dots {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .carousel-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      border: none;
-      background: rgba(255, 255, 255, 0.28);
-      cursor: pointer;
-      padding: 0;
-      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
-    }
-
-    .carousel-dot.active {
-      width: 22px;
-      background: #ffffff;
-    }
-
-    .carousel-meta-hint {
-      font-size: 11.5px;
-      color: rgba(245, 247, 250, 0.62);
-      letter-spacing: 0.2px;
-    }
-
-    @keyframes posterReveal {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    /* 底层：真实城市摄影 */
-    .poster-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: 1;
-    }
-
-    /* 暗色电影感渐层蒙版：中段极致通透突出背影人物，上下压暗保障排版与色票可读性 */
-    .poster-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: linear-gradient(
-        180deg,
-        rgba(8, 11, 18, 0.72) 0%,
-        rgba(8, 11, 18, 0.16) 24%,
-        rgba(8, 11, 18, 0.04) 48%,
-        rgba(8, 11, 18, 0.66) 69%,
-        rgba(8, 11, 18, 0.96) 100%
-      );
-    }
-
-    /* 电影质感极细胶片内框 */
-    .poster-frame-line {
-      position: absolute;
-      inset: 12px;
-      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      pointer-events: none;
+      color: var(--text-sub);
+      font-size: 11.5px;
+      cursor: pointer;
       z-index: 3;
     }
 
-    /* 顶层：信息排版（严格按 420×747 黄金设计稿尺寸排版，经 .poster-design-scaler 等比缩放） */
-    .poster-overlay {
+    .reveal-bg-blur {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(28px) brightness(0.45);
+      transform: scale(1.12);
+      opacity: 0;
+      transition: opacity 1.1s ease, filter 1.2s ease;
+    }
+
+    .reveal-bg-blur.visible {
+      opacity: 0.85;
+    }
+
+    .reveal-bg-blur.clear {
+      filter: blur(8px) brightness(0.42);
+    }
+
+    .reveal-content {
       position: relative;
-      z-index: 4;
-      width: 420px;
-      height: 747px;
-      padding: 26px 24px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      z-index: 2;
+      width: 100%;
     }
 
-    .poster-top-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      white-space: nowrap;
-    }
-
-    .poster-kicker {
-      font-size: 11px;
-      letter-spacing: 1.8px;
-      color: rgba(255, 255, 255, 0.82);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .persona-badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #fff;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .poster-city {
-      font-size: 36px;
-      font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: 0.5px;
-      color: #fff;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
-      margin-bottom: 12px;
-      white-space: nowrap;
-    }
-
-    /* 灵魂色块条 */
-    .palette-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 10px 5px 6px;
-      border-radius: 999px;
-      background: rgba(9, 11, 16, 0.46);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      margin-bottom: 12px;
-    }
-
-    .palette-swatches {
-      display: flex;
-      align-items: center;
-    }
-
-    .palette-swatch {
-      width: 14px;
-      height: 14px;
+    .reveal-orbit {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 24px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.8);
-      margin-left: -4px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-top-color: var(--accent);
+      animation: slowSpin 1.4s linear infinite;
     }
 
-    .palette-swatch:first-child {
-      margin-left: 0;
-    }
-
-    .palette-label {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.9);
-      font-weight: 500;
-    }
-
-    .poster-keywords {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .kw-pill {
-      font-size: 12px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .poster-bottom-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* 底部潘通灵魂色票卡片 (Pantone Soul Palette Card) */
-    .pantone-card {
-      border-radius: 15px;
-      padding: 12px 14px;
-      background: rgba(9, 11, 16, 0.64);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .pantone-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .pantone-brand {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 1.6px;
-      color: rgba(255, 255, 255, 0.68);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .pantone-name {
-      font-size: 12px;
-      font-weight: 600;
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .pantone-strip {
-      display: flex;
-      height: 20px;
-      border-radius: 6px;
-      overflow: hidden;
-      margin-bottom: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .pantone-seg-1 { flex: 55; }
-    .pantone-seg-2 { flex: 28; }
-    .pantone-seg-3 { flex: 17; }
-
-    .pantone-codes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .pantone-chip {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      min-width: 0;
-    }
-
-    .pantone-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.72);
-    }
-
-    .pantone-chip-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-      overflow: hidden;
-    }
-
-    .pantone-hex {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      color: rgba(255, 255, 255, 0.94);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .pantone-cname {
-      font-size: 10px;
-      color: rgba(255, 255, 255, 0.66);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .poster-quote {
+    .reveal-phase-text {
       font-size: 14.5px;
-      line-height: 1.58;
-      font-weight: 500;
-      color: #fff;
-      padding: 12px 15px;
-      background: rgba(9, 11, 16, 0.56);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 13px;
-      border-left: 3px solid rgba(255, 255, 255, 0.85);
-    }
-
-    .poster-hidden-line {
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.94);
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* 底部二维码占位与品牌条 */
-    .poster-footer-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .poster-brand-text strong {
-      display: block;
-      font-size: 13.5px;
+      color: rgba(245, 245, 242, 0.85);
       letter-spacing: 0.8px;
-      color: #fff;
-      margin-bottom: 3px;
+      min-height: 24px;
     }
 
-    .poster-brand-text span {
-      display: block;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.68);
-      line-height: 1.4;
+    .reveal-unveil {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .poster-brand-text .poster-sub-note {
-      font-size: 9.5px;
-      color: rgba(255, 255, 255, 0.38);
-      margin-top: 2px;
-      letter-spacing: 0.2px;
+    .reveal-lead {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: rgba(245, 245, 242, 0.65);
+      margin-bottom: 14px;
     }
 
-    /* 详细解析毛玻璃卡片（海报下方，随结果主题色动态呼应） */
-    .detail-card {
-      padding: 24px 20px;
-      transition: background 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+    .reveal-en {
+      font-size: 14px;
+      letter-spacing: 6px;
+      color: var(--accent);
+      margin-bottom: 6px;
     }
 
-    .detail-section-title {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #e2e8f0;
+    .reveal-city {
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 600;
+      line-height: 1.15;
       margin-bottom: 10px;
+    }
+
+    .reveal-archetype {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+    }
+
+    .reveal-whisper {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--text-sub);
+      max-width: 300px;
+      margin-bottom: 24px;
+    }
+
+    /* ========= 5. 商业级 12 模块深度结果报告 ========= */
+    .result-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* 5款海报轮播展台 */
+    .poster-section-head {
       display: flex;
       align-items: center;
-      gap: 6px;
-    }
-
-    .result-desc {
-      font-size: 14px;
-      line-height: 1.78;
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 20px;
-    }
-
-    .chart-box {
-      margin-bottom: 20px;
-    }
-
-    .bar-row {
-      margin-bottom: 11px;
-    }
-
-    .bar-label-row {
-      display: flex;
       justify-content: space-between;
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.86);
-      margin-bottom: 5px;
-    }
-
-    .bar-track {
-      height: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .rx-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      font-size: 12.5px;
-      line-height: 1.55;
-      margin-bottom: 20px;
-    }
-
-    .rx-item {
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 12px;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .rx-item strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 13px;
-    }
-
-    .btn-save-poster {
       margin-bottom: 10px;
     }
 
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .poster-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
     }
 
-    .btn-secondary {
-      padding: 13px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 14px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+    .poster-tabs::-webkit-scrollbar { display: none; }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.17);
-    }
-
-    .share-tip {
-      text-align: center;
-      font-size: 12px;
+    .poster-tab {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text-sub);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .poster-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .poster-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      cursor: zoom-in;
+      user-select: none;
+    }
+
+    .poster-img-el {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .poster-loading-mask {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(9, 11, 16, 0.55);
+      font-size: 12.5px;
+      color: var(--text-sub);
+      pointer-events: none;
+    }
+
+    .poster-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 14, 22, 0.52);
+      color: #fff;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 4;
+    }
+
+    .poster-arrow.prev { left: 10px; }
+    .poster-arrow.next { right: 10px; }
+
+    .poster-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .poster-actions-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
       margin-top: 12px;
     }
 
-    /* ========= 2.3 专业权威背书弱化标注 ========= */
-    .authority-note {
-      margin-top: 24px;
-      padding-top: 14px;
-      position: relative;
-      text-align: center;
-      font-size: 11px;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.38);
-      transition: color 0.25s ease;
-    }
-
-    .authority-note::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 8%;
-      right: 8%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-    }
-
-    .authority-note:hover {
-      color: rgba(255, 255, 255, 0.75);
-    }
-
-    .authority-link {
-      background: none;
-      border: none;
-      padding: 0 2px;
-      margin-left: 4px;
-      font-size: 11px;
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      cursor: pointer;
-      opacity: 0.9;
-    }
-
-    /* ========= 底部抽屉（Bottom Sheet：理论说明与免责声明） ========= */
-    .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      background: rgba(4, 7, 13, 0.65);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
+    .nickname-inline {
       display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .sheet-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .bottom-sheet {
-      width: 100%;
-      max-width: 480px;
-      max-height: 82vh;
-      overflow-y: auto;
-      background: rgba(18, 22, 34, 0.96);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 24px 24px 0 0;
-      padding: 14px 22px max(26px, env(safe-area-inset-bottom));
-      transform: translateY(100%);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.55);
-    }
-
-    .sheet-backdrop.open .bottom-sheet {
-      transform: translateY(0);
-    }
-
-    .sheet-handle {
-      width: 38px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      margin: 0 auto 16px;
-    }
-
-    .sheet-header {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .sheet-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .sheet-close {
-      background: rgba(255, 255, 255, 0.08);
-      border: none;
-      color: rgba(255, 255, 255, 0.72);
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      font-size: 16px;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .theory-item {
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .theory-item:last-of-type {
-      border-bottom: none;
-    }
-
-    .theory-item h4 {
-      font-size: 13px;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-bottom: 5px;
-    }
-
-    .theory-item p {
-      font-size: 12px;
-      line-height: 1.68;
-      color: rgba(245, 247, 250, 0.65);
-    }
-
-    .theory-disclaimer {
-      margin-top: 14px;
-      padding: 10px 12px;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 8px 12px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11px;
-      line-height: 1.6;
-      color: rgba(245, 247, 250, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.10);
     }
 
-    /* ========= 全屏缓动放大查看层（带背景高斯模糊） ========= */
+    .nickname-inline input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .nickname-inline button {
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* 杂志化多层级排版模块（拒绝千篇一律同款圆角盒子） */
+    .editorial-sec {
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .sec-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .sec-body {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: rgba(245, 245, 242, 0.84);
+    }
+
+    .sec-body p + p {
+      margin-top: 12px;
+    }
+
+    /* 02 一句话说透你：杂志大引号块 */
+    .pull-quote-block {
+      padding: 22px 20px;
+      border-left: 3px solid var(--accent);
+      background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 100%);
+    }
+
+    .pull-quote-text {
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.65;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* 03 灵魂色谱 */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .swatch-tile {
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .swatch-color {
+      height: 54px;
+      width: 100%;
+    }
+
+    .swatch-info {
+      padding: 10px 12px;
+    }
+
+    .swatch-role {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .swatch-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .swatch-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .swatch-hex {
+      font-size: 10.5px;
+      font-family: monospace;
+      color: var(--text-muted);
+    }
+
+    .swatch-meaning {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-sub);
+    }
+
+    /* 04 & 05 双面切换 / 对比阅读 */
+    .dual-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dual-tab-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-sub);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .dual-tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* 06 隐藏人格双城占比条 */
+    .duality-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .duality-bar {
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      gap: 3px;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .duality-quote {
+      font-family: var(--serif);
+      font-size: 16px;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .dim-toggle {
+      margin-top: 14px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      color: var(--text-sub);
+      font-size: 12px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .dim-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dim-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .dim-track {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .dim-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    /* 07 亲密关系 4 维明细 */
+    .rel-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rel-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border-left: 2px solid var(--accent);
+    }
+
+    .rel-label {
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .rel-text {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: rgba(245, 245, 242, 0.86);
+    }
+
+    /* 09 恢复指南清单 */
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guide-list li {
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(245, 245, 242, 0.86);
+    }
+
+    .guide-num {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--accent);
+      padding-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* 11 同频与互补 + 城市配对器 */
+    .match-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .match-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .match-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .match-city-name {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .match-city-sub {
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .pairing-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .pairing-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pairing-select {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(9, 11, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .pairing-result {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: rgba(245, 245, 242, 0.86);
+    }
+
+    .pairing-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+
+    .pairing-quote {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      color: #fff;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    /* 12 来自这座城市的一封信（温润纸质信笺） */
+    .letter-stationery {
+      background: #f5f0e6;
+      color: #26221e;
+      border-radius: 16px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+      position: relative;
+    }
+
+    .letter-stationery::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(38, 34, 30, 0.12);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .letter-en {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: rgba(38, 34, 30, 0.48);
+      margin-bottom: 6px;
+    }
+
+    .letter-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(38, 34, 30, 0.12);
+    }
+
+    .letter-body {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      line-height: 1.95;
+      color: #332e28;
+      white-space: pre-line;
+    }
+
+    /* 分享文案三风格 */
+    .share-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .share-tab {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-sub);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .share-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .share-preview-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #f5f5f2;
+      margin-bottom: 10px;
+    }
+
+    .discussion-prompts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .prompt-pill {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    /* ========= 全屏灯箱（点击任意非按钮区域退出） ========= */
     .fullscreen-lightbox {
       position: fixed;
       inset: 0;
-      z-index: 220;
-      background: rgba(5, 8, 15, 0.58);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      z-index: 300;
+      background: rgba(6, 8, 12, 0.86);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(18px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+      padding: 20px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: zoom-out;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .fullscreen-lightbox.open {
@@ -1449,84 +1466,57 @@
       pointer-events: auto;
     }
 
-    .lightbox-stage {
-      position: relative;
-      border-radius: 24px;
+    .lightbox-img-wrap {
+      width: min(88vw, 400px);
+      max-height: 78vh;
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
       overflow: hidden;
-      background-color: #0f172a;
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      transform: scale(0.76) translateY(26px);
-      opacity: 0;
-      transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1),
-                  opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
+      transform: scale(0.92);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .fullscreen-lightbox.open .lightbox-stage {
-      transform: scale(1) translateY(0);
-      opacity: 1;
+    .fullscreen-lightbox.open .lightbox-img-wrap {
+      transform: scale(1);
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .lightbox-hud {
-      margin-top: 14px;
+      margin-top: 16px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.78);
-      padding: 6px 10px 6px 14px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transform: translateY(10px);
-      opacity: 0;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, opacity 0.35s ease 0.08s;
-      max-width: 94vw;
-      white-space: nowrap;
-    }
-
-    .fullscreen-lightbox.open .lightbox-hud {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .lightbox-counter {
-      font-weight: 700;
-      color: #fff;
-      font-variant-numeric: tabular-nums;
+      gap: 14px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.76);
     }
 
     .lightbox-save-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 11px;
+      padding: 8px 18px;
       border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 12.5px;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
 
-    .lightbox-save-btn:hover,
-    .lightbox-save-btn:active {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    /* ========= 高清合成原图长按保存弹窗（微信/手机端专用，0 等待直出已合成 PNG） ========= */
+    /* ========= 高清海报保存弹窗（适配微信长按保存 + 浏览器下载） ========= */
     .save-sheet-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 250;
-      background: rgba(5, 8, 15, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 350;
+      background: rgba(6, 8, 12, 0.88);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(20px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+      padding: 18px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.28s ease;
@@ -1537,54 +1527,53 @@
       pointer-events: auto;
     }
 
-    .save-sheet-card {
+    .save-sheet-box {
       width: 100%;
-      max-width: 360px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+      max-width: 370px;
+      background: #141822;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
     }
 
     .save-sheet-img {
       width: 100%;
-      max-height: 70vh;
+      max-height: 62vh;
       object-fit: contain;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.7);
-      background: #0f172a;
-      -webkit-touch-callout: default;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 12px;
     }
 
     .save-sheet-tip {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.84);
-      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
     }
 
     .save-sheet-actions {
-      width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
+    /* ========= Toast 轻提示 ========= */
     .toast {
       position: fixed;
       bottom: 28px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(15, 23, 42, 0.94);
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(20, 24, 34, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.3s ease;
-      z-index: 260;
+      transition: all 0.25s ease;
+      z-index: 400;
       white-space: nowrap;
     }
 
@@ -1592,129 +1581,152 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <!-- 1. 开屏启动页（每次打开/刷新平滑播放 2.0-2.6s，右上角支持跳过） -->
-  <div id="splash-screen" class="splash-screen" role="status" aria-live="polite">
-    <button class="splash-skip" onclick="skipSplash()">跳过</button>
-    <div class="splash-emblem-wrap">
-      <div class="splash-halo"></div>
-      <svg class="compass-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="compassGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="50%" stop-color="#818cf8"/>
-            <stop offset="100%" stop-color="#c084fc"/>
-          </linearGradient>
-        </defs>
-        <g class="compass-ring-outer">
-          <circle cx="50" cy="50" r="44" stroke="url(#compassGrad)" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.75"/>
-          <circle cx="50" cy="6" r="2.2" fill="#38bdf8"/>
-          <circle cx="94" cy="50" r="1.8" fill="#a78bfa"/>
-          <circle cx="50" cy="94" r="1.8" fill="#c084fc"/>
-          <circle cx="6" cy="50" r="1.8" fill="#60a5fa"/>
-        </g>
-        <circle cx="50" cy="50" r="32" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-        <path d="M50 14 V22 M50 78 V86 M14 50 H22 M78 50 H86" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round"/>
-        <g class="compass-needle">
-          <polygon points="50,20 56,50 50,55 44,50" fill="url(#compassGrad)"/>
-          <polygon points="50,80 55,50 50,45 45,50" fill="rgba(255,255,255,0.28)"/>
-          <circle cx="50" cy="50" r="3.6" fill="#fff"/>
-        </g>
+  <!-- 开屏启动层 -->
+  <div id="splash-screen" class="splash-screen">
+    <button type="button" class="splash-skip" onclick="skipSplash()">跳过</button>
+    <div class="splash-ring">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d4b483" stroke-width="1.5">
+        <circle cx="12" cy="12" r="9"></circle>
+        <polygon points="12,5 14.2,12 12,19 9.8,12" fill="rgba(212,180,131,0.28)"></polygon>
       </svg>
     </div>
-    <div class="splash-brand">SOUL CITY &amp; COLOR</div>
-    <div class="splash-progress-wrap">
-      <div class="splash-track">
-        <div class="splash-fill" id="splash-fill"></div>
-      </div>
-      <div class="splash-status" id="splash-status">正在校准城市气温…</div>
-    </div>
+    <div class="splash-brand">SOUL ATLAS · 私人城市档案</div>
+    <div class="splash-track"><div class="splash-fill" id="splash-fill"></div></div>
+    <div class="splash-status" id="splash-status">正在校准坐标…</div>
   </div>
 
-  <!-- 动态呼吸光球背景 -->
-  <div class="ambient-bg">
-    <div class="orb orb-1" id="orb1"></div>
-    <div class="orb orb-2" id="orb2"></div>
-    <div class="orb orb-3" id="orb3"></div>
+  <!-- 首页电影摄影背景 -->
+  <div class="hero-cinema-bg" id="hero-cinema-bg" aria-hidden="true">
+    <div class="hero-bg-slide active" data-city="KYOTO · 雨夜京都" style="background-image:url('./assets/city-a.webp')"></div>
+    <div class="hero-bg-slide" data-city="TOKYO · 凌晨东京" style="background-image:url('./assets/city-b.webp')"></div>
+    <div class="hero-bg-slide" data-city="LISBON · 落日里斯本" style="background-image:url('./assets/city-g.webp')"></div>
+    <div class="hero-bg-slide" data-city="REYKJAVÍK · 极夜冰岛" style="background-image:url('./assets/city-d.webp')"></div>
+    <div class="hero-bg-slide" data-city="CHONGQING · 霓虹山城" style="background-image:url('./assets/city-f.webp')"></div>
+    <div class="hero-bg-slide" data-city="HANGZHOU · 烟雨湖畔" style="background-image:url('./assets/city-h.webp')"></div>
+    <div class="hero-cinema-scrim"></div>
+  </div>
+
+  <!-- 动态呼吸光球 -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1" id="orb-1"></div>
+    <div class="orb orb-2" id="orb-2"></div>
+    <div class="orb orb-3" id="orb-3"></div>
   </div>
 
   <main class="app-container">
-    <!-- 0. 兑换码解锁页 -->
-    <section id="gate-view" class="glass-card hidden">
-      <span class="badge">SOUL CITY · EXCLUSIVE ACCESS</span>
-      <h1 class="hero-title" style="background:linear-gradient(135deg,#fff,#cbd5e1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">请输入专属兑换码</h1>
-      <p class="hero-desc" style="margin-bottom:22px;">
-        输入订单中获取的兑换码，即可开启完整的 <strong>灵魂色彩 / 城市测试</strong> 沉浸体验。
-      </p>
-      <div class="gate-input-wrap">
-        <input
-          id="code-input"
-          class="gate-input"
-          type="text"
-          autocomplete="off"
-          autocorrect="off"
-          spellcheck="false"
-          placeholder="例如：SC-XXXX-XXXX"
-          onkeydown="if(event.key==='Enter') verifyAndUnlock()"
-        />
-      </div>
-      <div class="gate-error" id="gate-error"></div>
-      <button class="btn-primary btn-sheen" onclick="verifyAndUnlock()">验证并开启测试</button>
-      <p class="gate-hint">
-        兑换码不区分大小写，验证成功后本设备会自动记住状态，刷新无需重复输入。
-      </p>
+    <!-- 0. 兑换码门禁页（100% 保留原 SHA-256 校验机制） -->
+    <section id="gate-view" class="panel-card hidden">
+      <div class="gate-kicker">SOUL ATLAS · 专属访问验证</div>
+      <h1 class="gate-title">输入兑换码，开启你的灵魂城市档案</h1>
+      <p class="gate-desc">请输入订单附带的专属兑换码（不区分大小写，可自动识别带连字符格式）。验证通过后将在本机保存访问权限，支持反复查看与重测。</p>
+      <input id="code-input" class="code-input" type="text" placeholder="例如：SC-XXXX-XXXX" autocomplete="off" onkeydown="if(event.key==='Enter')verifyAndUnlock()" />
+      <div id="gate-error" class="gate-error"></div>
+      <button type="button" class="btn-primary" onclick="verifyAndUnlock()">验证并开启档案</button>
+      <div class="gate-foot">所有计算与海报合成均在本地设备完成，不上传任何个人作答或昵称数据。</div>
     </section>
 
-    <!-- 1. 开场页 -->
-    <section id="intro-view" class="hidden">
-      <div class="glass-card">
-        <span class="badge">SOUL CITY &amp; COLOR TEST · V2.0</span>
-        <h1 class="hero-title" id="intro-hero-title" aria-label="你的骨子里，住着哪座城市？">
-          你的骨子里，<br/>住着哪座城市？
-        </h1>
-        <p class="hero-desc">
-          每一座城市都有它独特的气温、光影与呼吸频率。通过 25 道生活与直觉场景题，测出你的<strong>灵魂底色</strong>、<strong>专属虚拟人格</strong>与最契合的<strong>精神归处</strong>。
-        </p>
-        <div class="meta-grid">
-          <div class="meta-item">
-            <strong>25 题</strong>
-            <span>5大心理维度</span>
+    <!-- 1. 电影感首页 -->
+    <section id="intro-view" class="intro-shell hidden">
+      <div class="archive-eyebrow">
+        <span>PRIVATE SOUL ARCHIVE</span>
+        <span class="hero-city-indicator" id="hero-city-indicator">KYOTO · 雨夜京都</span>
+      </div>
+
+      <h1 class="intro-title">如果你的灵魂是一座城市</h1>
+      <p class="intro-subtitle">它会在哪里，又是什么颜色？</p>
+
+      <div class="intro-poem">
+        有人属于凌晨两点的东京，<br/>
+        有人属于下过雨的京都，<br/>
+        也有人一生都在寻找一片没有尽头的海。<br/>
+        25 个关于生活与内心的选择，找到那座与你灵魂同频的城市。
+      </div>
+
+      <!-- 叠放档案结果预览 -->
+      <div class="preview-stack-wrap" aria-hidden="true">
+        <div class="preview-card preview-card-back-left">
+          <div class="preview-micro">POSTCARD</div>
+          <div style="font-family:var(--serif);font-size:13px;font-weight:600;margin:4px 0 6px;">来自城市的一封信</div>
+          <div class="preview-blur-text">如果最近的生活让你觉得疲惫，就来我这里住几天吧，我为你留了一条没有游客的小巷…</div>
+        </div>
+
+        <div class="preview-card preview-card-back-right">
+          <div class="preview-micro" style="color:#d4b483;">SOUL PALETTE</div>
+          <div style="font-size:12px;margin:4px 0 6px;">专属四色灵魂色票</div>
+          <div class="preview-swatches">
+            <span style="background:#5E8B7E"></span>
+            <span style="background:#B98B63"></span>
+            <span style="background:#94A39E"></span>
+            <span style="background:#2B3A36"></span>
           </div>
-          <div class="meta-item">
-            <strong>1–3 分钟</strong>
-            <span>沉浸式体验</span>
+          <div class="preview-blur-text" style="margin-top:10px;">64% 主人格 × 36% 隐藏反差分析…</div>
+        </div>
+
+        <div class="preview-card preview-card-front">
+          <div>
+            <div class="preview-micro">ARCHIVE · NO.01</div>
+            <div class="preview-blur-title" style="margin-top:4px;">专属城市档案</div>
           </div>
-          <div class="meta-item">
-            <strong>专属城市海报</strong>
-            <span>7 座城×灵魂色票</span>
+          <div>
+            <div style="font-size:10.5px;color:#d4b483;margin-bottom:4px;"># 12 座独立城市原型</div>
+            <div class="preview-blur-text">习惯把心动调成静音，却偷偷记住了沿途每一场落日…</div>
           </div>
         </div>
-        <button class="btn-primary btn-sheen" onclick="startTest()">开启灵魂漫游</button>
       </div>
 
-      <!-- 首页底部权威理论弱化标注（位于卡片外侧下方，不侵入卡片内部） -->
-      <div class="authority-note">
-        理论参考：大五人格模型 · 环境心理学 · 色彩情绪研究
-        <button type="button" class="authority-link" onclick="openTheorySheet()">[查看说明]</button>
+      <!-- 本地进度/上次结果快捷入口 -->
+      <div id="resume-banner" class="resume-banner hidden">
+        <span id="resume-banner-text">检测到未完成的进度</span>
+        <button type="button" id="resume-banner-btn">继续</button>
+      </div>
+
+      <!-- 可选昵称 -->
+      <div class="nickname-box">
+        <label for="intro-nickname">你的称呼（选填）</label>
+        <input id="intro-nickname" type="text" maxlength="10" placeholder="可印在城市来信与纪念海报上" />
+      </div>
+
+      <button type="button" class="btn-primary" onclick="startFreshTest()">开启这场灵魂漫游</button>
+
+      <div class="intro-spec-grid">
+        <span class="spec-chip">25 道沉浸式场景题</span>
+        <span class="spec-chip">约 3—5 分钟</span>
+        <span class="spec-chip">12 座专属城市人格档案</span>
+        <span class="spec-chip">个性化灵魂色票</span>
+        <span class="spec-chip">4 款高清可保存海报</span>
+      </div>
+
+      <div class="intro-disclaimer">
+        本测试定位为趣味人格探索与情绪美学体验，非专业心理诊断。<br/>
+        作答记录与昵称仅保存在你的设备本地，不上传任何服务器。
       </div>
     </section>
 
-    <!-- 2. 篇章过渡页 -->
-    <section id="chapter-view" class="glass-card chapter-card hidden">
+    <!-- 2. 章节过渡页 -->
+    <section id="chapter-view" class="panel-card chapter-card hidden">
       <div class="chapter-num" id="chapter-num">CHAPTER 01</div>
-      <h2 class="chapter-title" id="chapter-title">感官与审美底色</h2>
-      <p class="chapter-sub" id="chapter-sub">凭第一直觉作答，不要过度思考。</p>
-      <button class="btn-primary btn-sheen" onclick="enterChapter()">继续</button>
+      <h2 class="chapter-title" id="chapter-title">你眼中的世界</h2>
+      <p class="chapter-sub" id="chapter-sub">从那些不经意的画面与瞬间开始，凭第一直觉作答。</p>
+      <button type="button" class="btn-primary" onclick="enterChapter()">继续</button>
     </section>
 
-    <!-- 3. 答题页 -->
-    <section id="quiz-view" class="glass-card hidden">
+    <!-- 3. 零跳动稳定答题页 -->
+    <section id="quiz-view" class="panel-card hidden">
       <div class="progress-header">
         <div class="progress-info">
           <span id="q-counter">第 1 / 25 题</span>
-          <span class="progress-percent" id="progress-percent">0%</span>
+          <span id="progress-percent">0%</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
@@ -1722,266 +1734,292 @@
       </div>
 
       <div id="question-stage" class="question-stage">
-        <span class="q-chapter-tag" id="q-chapter-tag">CHAPTER 01 · 感官与审美底色</span>
+        <span class="q-chapter-tag" id="q-chapter-tag">CHAPTER 01 · 你眼中的世界</span>
         <h2 class="question-text" id="question-text"></h2>
         <div class="options-list" id="options-list"></div>
       </div>
 
       <div class="nav-row">
-        <button class="btn-ghost" id="prev-btn" onclick="prevQuestion()">← 上一题</button>
-        <span style="font-size:12px;color:rgba(255,255,255,0.4);">点击选项自动下一题</span>
+        <button type="button" class="btn-ghost" id="prev-btn" onclick="prevQuestion()">← 上一题</button>
+        <span style="font-size:11.5px;color:var(--text-muted);">点击选项自动下一题</span>
       </div>
     </section>
 
-    <!-- 4. 解析中过渡页 -->
-    <section id="loading-view" class="glass-card loading-card hidden">
-      <div class="spinner"></div>
-      <h2 style="font-size:20px;margin-bottom:10px;">正在读取你的灵魂坐标…</h2>
-      <p style="font-size:14px;color:var(--text-sub);" id="loading-text">汇总 5 个维度的直觉偏好</p>
+    <!-- 4. 结果揭晓仪式页（约 3.5 秒，随时可跳过） -->
+    <section id="reveal-view" class="panel-card reveal-card hidden">
+      <button type="button" class="reveal-skip" onclick="skipReveal()">跳过</button>
+      <div class="reveal-bg-blur" id="reveal-bg-blur"></div>
+      <div class="reveal-content">
+        <div id="reveal-loading-phase">
+          <div class="reveal-orbit"></div>
+          <p class="reveal-phase-text" id="reveal-phase-text">正在收集你散落的情绪碎片……</p>
+        </div>
+        <div id="reveal-unveil-phase" class="reveal-unveil hidden">
+          <div class="reveal-lead">你的灵魂城市是</div>
+          <div class="reveal-en" id="reveal-en">KYOTO</div>
+          <div class="reveal-city" id="reveal-city">京都</div>
+          <div class="reveal-archetype" id="reveal-archetype">「旧梦记录者」</div>
+          <p class="reveal-whisper" id="reveal-whisper"></p>
+          <button type="button" class="btn-primary" onclick="enterResultReport()">展开完整城市档案</button>
+        </div>
+      </div>
     </section>
 
-    <!-- 5. 结果页（9:16 真实城市摄影 + 虚拟人物立绘三层海报 + 深度解析） -->
-    <section id="result-view" class="hidden">
-      <div class="result-wrapper">
-        <!-- 9:16 人景合一电影感背影海报（前景 420×747 黄金设计稿等比缩放且全程固定，仅底层 5 图背景轨道显式像素滑动） -->
-        <div class="poster-stage" id="result-poster">
-          <!-- 仅背景层滑动的 5 图长轨 -->
-          <div class="bg-slider-viewport">
-            <div class="bg-slider-track" id="poster-bg-track"></div>
-          </div>
+    <!-- 5. 12 模块深度结果报告页 -->
+    <section id="result-view" class="result-shell hidden">
+      <!-- 01｜你的灵魂城市 + 4 款不同用途 1080×1920 高清海报 -->
+      <div>
+        <div class="sec-kicker"><span>01</span><span>YOUR SOUL CITY · 专属城市档案与 4 款海报</span></div>
+        <div class="poster-tabs" id="poster-tabs"></div>
 
-          <!-- 全程固定不动的前景渐层 -->
-          <div class="poster-vignette" id="poster-vignette"></div>
-
-          <!-- 严格按 420×747 比例等比缩放的固定前景设计稿（与图二比例 100% 统一） -->
-          <div class="poster-design-scaler" id="poster-design-scaler">
-            <div class="poster-frame-line" id="poster-frame-line"></div>
-            <div class="poster-overlay" id="poster-fixed-overlay">
-              <div>
-                <div class="poster-top-meta">
-                  <span class="poster-kicker" id="res-kicker">YOUR SOUL CITY · NO.01</span>
-                  <span class="persona-badge" id="res-persona-title"></span>
-                </div>
-                <div class="poster-city" id="res-city"></div>
-                <div class="poster-keywords" id="res-keywords"></div>
-              </div>
-
-              <div class="poster-bottom-group">
-                <!-- 底部潘通灵魂色票卡（全程固定，毛玻璃实时折射背后滑动风景） -->
-                <div class="pantone-card" id="res-pantone-card">
-                  <div class="pantone-head">
-                    <span class="pantone-brand">SOUL PALETTE · 灵魂色票</span>
-                    <span class="pantone-name" id="res-color"></span>
-                  </div>
-                  <div class="pantone-strip" id="res-pantone-strip"></div>
-                  <div class="pantone-codes" id="res-pantone-codes"></div>
-                </div>
-
-                <div class="poster-quote" id="res-quote"></div>
-                <div class="poster-hidden-line" id="res-hidden"></div>
-                <div class="poster-footer-bar">
-                  <div class="poster-brand-text">
-                    <strong>灵魂色彩 · 城市测试</strong>
-                    <span class="poster-sub-note">SOUL CITY &amp; COLOR TEST · 仅供趣味探索与自我参考</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <button type="button" class="carousel-arrow prev" id="carousel-prev-btn" aria-label="上一张背景" onclick="event.stopPropagation(); stepSlide(-1)">‹</button>
-          <button type="button" class="carousel-arrow next" id="carousel-next-btn" aria-label="下一张背景" onclick="event.stopPropagation(); stepSlide(1)">›</button>
-          <div class="poster-zoom-pill">点击全屏放大 · 左右滑动换背景</div>
+        <div class="poster-viewport" id="poster-viewport">
+          <img id="poster-preview-img" class="poster-img-el" alt="专属城市海报预览" />
+          <div id="poster-loading-mask" class="poster-loading-mask">正在绘制 1080×1920 高清海报…</div>
+          <button type="button" class="poster-arrow prev" aria-label="上一张海报" onclick="event.stopPropagation();stepPoster(-1)">‹</button>
+          <button type="button" class="poster-arrow next" aria-label="下一张海报" onclick="event.stopPropagation();stepPoster(1)">›</button>
         </div>
 
-        <!-- 5 张专属海报滑动指示器 -->
-        <div class="carousel-controls">
-          <div class="carousel-dots" id="carousel-dots"></div>
-          <span class="carousel-meta-hint" id="carousel-counter">1 / 5 · 左右滑动切图 · 点击放大</span>
+        <div class="poster-meta-bar">
+          <span id="poster-caption-label">01 / 04 · 城市人格档案</span>
+          <span>左右滑动切换 · 点击全屏放大</span>
         </div>
 
-        <!-- 深度解析与操作卡片 -->
-        <div class="glass-card detail-card" id="result-detail-card">
-          <div class="detail-section-title" id="detail-title-profile">灵魂侧写 · DEEP PROFILE</div>
-          <p class="result-desc" id="res-desc"></p>
+        <div class="poster-actions-row">
+          <button type="button" class="btn-primary" id="save-poster-btn" onclick="openSaveSheet()">保存当前 1080×1920 高清海报</button>
+          <button type="button" class="btn-outline" style="width:auto;padding:0 16px;" onclick="openLightbox()">全屏</button>
+        </div>
 
-          <div class="chart-box">
-            <div class="detail-section-title" id="detail-title-chart">灵魂城市成分占比</div>
-            <div id="bars-container"></div>
-          </div>
-
-          <div class="rx-box">
-            <div class="rx-item" id="rx-good-card">
-              <strong>✨ 能量处方 · 宜</strong>
-              <span id="res-good"></span>
-            </div>
-            <div class="rx-item" id="rx-bad-card">
-              <strong>🌿 能量处方 · 忌</strong>
-              <span id="res-bad"></span>
-            </div>
-          </div>
-
-          <button class="btn-primary btn-sheen btn-save-poster" id="save-poster-btn" onclick="openSaveImageSheet()">
-            保存 / 下载当前高清海报
-          </button>
-
-          <div class="btn-row">
-            <button class="btn-secondary" id="copy-share-btn" onclick="copyShareText()">复制结果文案</button>
-            <button class="btn-secondary" id="restart-test-btn" onclick="restartTest()">再测一次</button>
-          </div>
-          <p class="share-tip">已自动为你生成 5 张专属高清海报，左右滑动切换，点击海报可全屏放大或长按保存</p>
+        <div class="nickname-inline">
+          <input id="result-nickname-input" type="text" maxlength="10" placeholder="输入昵称，生成带名字的专属海报与来信" />
+          <button type="button" onclick="applyResultNickname()">更新署名字</button>
         </div>
       </div>
 
-      <!-- 结果页底部权威理论弱化标注（位于海报与解析卡片外侧下方） -->
-      <div class="authority-note">
-        理论参考：大五人格模型 · 环境心理学 · 色彩情绪研究
-        <button type="button" class="authority-link" onclick="openTheorySheet()">[查看说明]</button>
+      <!-- 02｜一句话说透你 -->
+      <div class="editorial-sec">
+        <div class="sec-kicker"><span>02</span><span>IN ONE SENTENCE · 一句话说透你</span></div>
+        <div class="pull-quote-block">
+          <p class="pull-quote-text" id="res-one-liner"></p>
+        </div>
+      </div>
+
+      <!-- 03｜你的灵魂色谱 -->
+      <div class="editorial-sec">
+        <div class="sec-kicker"><span>03</span><span>SOUL PALETTE · 你的灵魂色谱</span></div>
+        <h3 class="sec-title">属于你的四种情绪底色</h3>
+        <div class="palette-grid" id="res-palette-grid"></div>
+      </div>
+
+      <!-- 04｜别人眼中的你 & 05｜只有你自己知道的你 -->
+      <div class="editorial-sec">
+        <div class="sec-kicker"><span>04 — 05</span><span>OUTER & INNER · 双面侧写</span></div>
+        <h3 class="sec-title">被看见的你，与藏起来的你</h3>
+        <div class="dual-tabs">
+          <button type="button" class="dual-tab-btn active" id="tab-outer" onclick="switchSelfTab('outer')">04｜别人眼中的你</button>
+          <button type="button" class="dual-tab-btn" id="tab-inner" onclick="switchSelfTab('inner')">05｜只有你知道的你</button>
+        </div>
+        <div class="sec-body" id="res-self-outer"></div>
+        <div class="sec-body hidden" id="res-self-inner"></div>
+      </div>
+
+      <!-- 06｜你的隐藏人格 -->
+      <div class="editorial-sec">
+        <div class="sec-kicker"><span>06</span><span>HIDDEN PERSONA · 你的隐藏人格</span></div>
+        <h3 class="sec-title" id="res-hidden-headline"></h3>
+        <div class="duality-header">
+          <span id="res-dual-left"></span>
+          <span id="res-dual-right"></span>
+        </div>
+        <div class="duality-bar">
+          <div id="res-dual-bar-1"></div>
+          <div id="res-dual-bar-2"></div>
+        </div>
+        <p class="duality-quote" id="res-hidden-quote"></p>
+        <div class="sec-body" id="res-hidden-paragraphs"></div>
+        <button type="button" class="dim-toggle" id="dim-toggle-btn" onclick="toggleDimPanel()">查看 8 维倾向分布（基于 25 题作答） ▾</button>
+        <div class="dim-list hidden" id="res-dim-list"></div>
+      </div>
+
+      <!-- 07｜你在亲密关系中的样子 -->
+      <div class="editorial-sec">
+        <div class="sec-kicker"><span>07</span><span>INTIMACY · 你在亲密关系中的样子</span></div>
+        <h3 class="sec-title">关于靠近、偏爱与边界</h3>
+        <div class="rel-grid" id="res-rel-grid"></div>
+      </div>
+
+      <!-- 08｜你最容易感到疲惫的时刻 -->
+      <div class="editorial-sec">
+        <div class="sec-kicker"><span>08</span><span>ENERGY DRAIN · 你最容易感到疲惫的时刻</span></div>
+        <h3 class="sec-title">那些悄悄消耗你的瞬间</h3>
+        <div class="sec-body" id="res-fatigue"></div>
+      </div>
+
+      <!-- 09｜你的能量恢复指南 -->
+      <div class="editorial-sec">
+        <div class="sec-kicker"><span>09</span><span>RECOVERY GUIDE · 你的能量恢复指南</span></div>
+        <h3 class="sec-title">几件今天就能做到的小事</h3>
+        <ul class="guide-list" id="res-recovery-list"></ul>
+      </div>
+
+      <!-- 10｜为什么偏偏是这座城市 -->
+      <div class="editorial-sec">
+        <div class="sec-kicker"><span>10</span><span>WHY THIS CITY · 为什么偏偏是这座城市</span></div>
+        <h3 class="sec-title" id="res-why-title"></h3>
+        <div class="sec-body" id="res-why-body"></div>
+      </div>
+
+      <!-- 11｜与你同频的人 + 互动城市配对器 -->
+      <div class="editorial-sec">
+        <div class="sec-kicker"><span>11</span><span>RESONANCE & PAIRING · 与你同频的人</span></div>
+        <h3 class="sec-title">同频共振与反差互补</h3>
+        <div class="match-duo">
+          <div class="match-box">
+            <div class="match-tag">最易同频的城市</div>
+            <div class="match-city-name" id="res-resonant-name"></div>
+            <div class="match-city-sub" id="res-resonant-sub"></div>
+          </div>
+          <div class="match-box">
+            <div class="match-tag">带来新风景的互补城市</div>
+            <div class="match-city-name" id="res-complement-name"></div>
+            <div class="match-city-sub" id="res-complement-sub"></div>
+          </div>
+        </div>
+
+        <div class="pairing-box">
+          <div style="font-size:13.5px;font-weight:600;">趣味双城配对 · 看看你和朋友的相处化学反应</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">选择朋友测出的城市，纯本地即时生成双城相处解读</div>
+          <div class="pairing-controls">
+            <select id="pairing-city-select" class="pairing-select" onchange="renderCityPairing()"></select>
+          </div>
+          <div id="pairing-output" class="pairing-result"></div>
+        </div>
+      </div>
+
+      <!-- 12｜来自这座城市的一封信 -->
+      <div class="editorial-sec">
+        <div class="sec-kicker"><span>12</span><span>A LETTER FOR YOU · 来自这座城市的一封信</span></div>
+        <div class="letter-stationery">
+          <div class="letter-en" id="res-letter-en"></div>
+          <div class="letter-title" id="res-letter-title"></div>
+          <div class="letter-body" id="res-letter-body"></div>
+        </div>
+      </div>
+
+      <!-- 专属分享文案（3 种风格）与讨论话题 -->
+      <div class="editorial-sec">
+        <div class="sec-kicker"><span>SHARE</span><span>专属分享文案 · 一键复制发朋友圈 / 小红书</span></div>
+        <div class="share-tabs">
+          <button type="button" class="share-tab active" data-style="poetic" onclick="selectShareStyle('poetic')">浪漫文艺版</button>
+          <button type="button" class="share-tab" data-style="playful" onclick="selectShareStyle('playful')">轻松有趣版</button>
+          <button type="button" class="share-tab" data-style="minimal" onclick="selectShareStyle('minimal')">简短高级版</button>
+        </div>
+        <div class="share-preview-box" id="share-caption-box"></div>
+        <button type="button" class="btn-outline" onclick="copyCurrentShareCaption()">复制当前分享文案</button>
+
+        <div class="discussion-prompts">
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">点一句发给朋友开启讨论：</div>
+          <button type="button" class="prompt-pill" onclick="copyPromptText(this)">“你觉得我像这座城市吗？”</button>
+          <button type="button" class="prompt-pill" onclick="copyPromptText(this)">“你的灵魂城市和我同频吗？”</button>
+          <button type="button" class="prompt-pill" onclick="copyPromptText(this)">“如果我们一起旅行，会是哪两座城市的相遇？”</button>
+        </div>
+      </div>
+
+      <!-- 底部操作与声明 -->
+      <div class="editorial-sec" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button type="button" class="btn-outline" onclick="startFreshTest()">重新测试</button>
+        <button type="button" class="btn-outline" onclick="backToIntro()">返回首页</button>
+      </div>
+
+      <div class="intro-disclaimer">
+        本报告基于你的 25 项作答在本地即时生成，所有占比均为相对倾向参考，仅供趣味探索与自我表达，不构成专业心理诊断。<br/>
+        本产品不收集、不上传任何个人信息。
       </div>
     </section>
   </main>
 
-  <!-- 底部抽屉：专业权威理论背书与合规免责说明 -->
-  <div id="theory-sheet-backdrop" class="sheet-backdrop" onclick="if(event.target===this) closeTheorySheet()">
-    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="theory-sheet-title">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h3 class="sheet-title" id="theory-sheet-title">理论框架与测试说明</h3>
-        <button type="button" class="sheet-close" onclick="closeTheorySheet()" aria-label="关闭">×</button>
-      </div>
-
-      <div class="theory-item">
-        <h4>1. 环境心理学与空间依恋（Environmental Psychology）</h4>
-        <p>参考城市规划学者 Kevin Lynch《城市意象》（<em>The Image of the City</em>）及环境心理学中的空间依恋（Place Attachment）研究。个体对肌理、光影、密度与自然尺度的直觉偏好，往往折射出内在情绪节律与心理安全区。</p>
-      </div>
-
-      <div class="theory-item">
-        <h4>2. 大五人格特质模型（Big Five / OCEAN）</h4>
-        <p>问卷的 5 大篇章（感官审美、情绪节奏、社交边界、旅行空间、终极投射）重点映射国际通行大五人格模型中的「经验开放性（Openness）」与「外倾性（Extraversion）」维度，用于描绘你的能量恢复方式与城市原型匹配度。</p>
-      </div>
-
-      <div class="theory-item">
-        <h4>3. 色彩情绪关联参考（Color Psychology）</h4>
-        <p>灵魂色谱与城市氛围底色参考 Pantone Color Institute 色彩趋势语义及经典色彩情绪关联研究（如低饱和苔藓绿的沉静疗愈、克莱因蓝的理性秩序、暖橘的社群烟火感与冰川青的辽阔抽离感）。</p>
-      </div>
-
-      <div class="theory-disclaimer">
-        合规声明：本测试结果基于你在 25 道生活场景中的即时直觉选择计算生成，仅供自我探索、审美启发与趣味社交娱乐参考，不构成任何医疗、临床或专业心理评估与诊断依据。所有作答数据仅在你的设备本地即时运算，不上传或收集任何个人隐私信息。
-      </div>
-    </div>
-  </div>
-
-  <!-- 9:16 全屏缓动放大查看层（背景高斯模糊，同样前景 420×747 等比固定、仅背景图片左右滑动，再次轻点退出） -->
-  <div id="fullscreen-lightbox" class="fullscreen-lightbox" role="dialog" aria-modal="true" aria-label="全屏查看专属城市海报">
-    <div class="lightbox-stage" id="lightbox-stage">
-      <div class="bg-slider-viewport">
-        <div class="bg-slider-track" id="lightbox-bg-track"></div>
-      </div>
-      <div class="poster-vignette" id="lightbox-vignette"></div>
-      <div class="poster-design-scaler" id="lightbox-design-scaler">
-        <div class="poster-frame-line" id="lightbox-frame-line"></div>
-        <div class="poster-overlay" id="lightbox-fixed-overlay"></div>
-      </div>
+  <!-- 全屏灯箱（点击除保存按钮外的任意位置退出） -->
+  <div id="fullscreen-lightbox" class="fullscreen-lightbox" aria-hidden="true">
+    <div class="lightbox-img-wrap" id="lightbox-img-wrap">
+      <img id="lightbox-img" alt="高清海报全屏预览" />
     </div>
     <div class="lightbox-hud">
-      <span class="lightbox-counter" id="lightbox-counter">1 / 5</span>
-      <span>· 左右滑动换背景 · 轻点退出</span>
-      <button type="button" class="lightbox-save-btn" onclick="event.stopPropagation(); openSaveImageSheet()">保存原图</button>
+      <span id="lightbox-counter">1 / 4 · 左右滑动切换 · 轻点任意处退出</span>
+      <button type="button" class="lightbox-save-btn" onclick="event.stopPropagation();openSaveSheet()">保存原图</button>
     </div>
   </div>
 
-  <!-- 高清合成原图长按保存弹窗（微信/手机端专用，直出后台已自动预合成的 9:16 PNG） -->
-  <div id="save-sheet-backdrop" class="save-sheet-backdrop" onclick="if(event.target===this) closeSaveImageSheet()">
-    <div class="save-sheet-card">
-      <img id="save-sheet-img" class="save-sheet-img" src="" alt="你的专属 9:16 高清城市海报" />
-      <p class="save-sheet-tip">手机/微信内可直接<strong>长按上方海报</strong>保存到相册</p>
+  <!-- 高清原图保存弹窗 -->
+  <div id="save-sheet-backdrop" class="save-sheet-backdrop" onclick="if(event.target===this)closeSaveSheet()">
+    <div class="save-sheet-box">
+      <img id="save-sheet-img" class="save-sheet-img" alt="1080x1920 高清海报" />
+      <p class="save-sheet-tip">微信内请长按上方图片保存到相册；浏览器可直接点击下载</p>
       <div class="save-sheet-actions">
-        <button type="button" class="btn-primary" id="save-sheet-dl-btn" style="padding:12px 14px;font-size:14px;" onclick="downloadCurrentPoster()">直接下载 PNG</button>
-        <button type="button" class="btn-secondary" style="padding:12px 14px;font-size:14px;" onclick="closeSaveImageSheet()">关闭</button>
+        <button type="button" class="btn-primary" style="padding:11px 12px;font-size:13.5px;" onclick="downloadCurrentPoster()">下载 PNG 原图</button>
+        <button type="button" class="btn-outline" style="padding:11px 12px;font-size:13.5px;" onclick="closeSaveSheet()">关闭</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast">已复制分享文案！</div>
+  <div class="toast" id="toast">已复制到剪贴板</div>
 
+  <!-- 依赖脚本：保持原有 codes-hash.js 100% 兼容 -->
   <script src="./codes-hash.js"></script>
+  <script src="./data/questions.js"></script>
+  <script src="./data/cities.js"></script>
+  <script src="./data/engine.js"></script>
+  <script src="./data/posters.js"></script>
   <script>
-    /* ========= 兑换码单向 SHA-256 离线校验模块（完全兼容 V1.0 已生成的 500 个卡密） ========= */
+    /* ========= 1. 兑换码单向 SHA-256 离线校验模块（100% 保留原有 500 卡密兼容） ========= */
     (function initAuthModule() {
       const STORAGE_KEY = "soul_city_unlocked_hash_v1";
       let hashSet = null;
       window.__isAuthorized = false;
 
       function sha256Hex(ascii) {
-        function rightRotate(value, amount) {
-          return (value >>> amount) | (value << (32 - amount));
-        }
+        function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
         const mathPow = Math.pow;
         const maxWord = mathPow(2, 32);
         const words = [];
         const utf8 = unescape(encodeURIComponent(ascii));
         const asciiBitLength = utf8.length * 8;
-
         const hash = [];
         const k = [];
         let primeCounter = 0;
         const isComposite = {};
         for (let candidate = 2; primeCounter < 64; candidate++) {
           if (!isComposite[candidate]) {
-            for (let i = 0; i < 313; i += candidate) {
-              isComposite[i] = candidate;
-            }
+            for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
             hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
             k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
           }
         }
-
         let padded = utf8 + "\x80";
         while ((padded.length % 64) - 56) padded += "\x00";
         for (let i = 0; i < padded.length; i++) {
-          const j = padded.charCodeAt(i);
-          words[i >> 2] |= j << (((3 - i) % 4) * 8);
+          words[i >> 2] |= padded.charCodeAt(i) << (((3 - i) % 4) * 8);
         }
         words[words.length] = (asciiBitLength / maxWord) | 0;
         words[words.length] = asciiBitLength;
-
         for (let j = 0; j < words.length;) {
           const w = words.slice(j, (j += 16));
           const oldHash = hash.slice(0);
           for (let i = 0; i < 64; i++) {
             const w15 = w[i - 15], w2 = w[i - 2];
             const a = hash[0], e = hash[4];
-            const temp1 =
-              hash[7] +
-              (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
-              ((e & hash[5]) ^ (~e & hash[6])) +
-              k[i] +
-              (w[i] =
-                i < 16
-                  ? w[i]
-                  : (w[i - 16] +
-                      (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
-                      w[i - 7] +
-                      (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
-                    0);
-            const temp2 =
-              (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
-              ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-
-            hash[7] = hash[6];
-            hash[6] = hash[5];
-            hash[5] = hash[4];
+            const temp1 = hash[7]
+              + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+              + ((e & hash[5]) ^ (~e & hash[6]))
+              + k[i]
+              + (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash[7] = hash[6]; hash[6] = hash[5]; hash[5] = hash[4];
             hash[4] = (hash[3] + temp1) | 0;
-            hash[3] = hash[2];
-            hash[2] = hash[1];
-            hash[1] = hash[0];
+            hash[3] = hash[2]; hash[2] = hash[1]; hash[1] = hash[0];
             hash[0] = (temp1 + temp2) | 0;
           }
-          for (let i = 0; i < 8; i++) {
-            hash[i] = (hash[i] + oldHash[i]) | 0;
-          }
+          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
         }
-
         let result = "";
         for (let i = 0; i < 8; i++) {
           for (let j = 3; j + 1; j--) {
@@ -2001,9 +2039,8 @@
         hashSet = new Set();
         const cfg = window.__SOUL_CITY_AUTH__;
         if (cfg && cfg.hashes && cfg.hashLen) {
-          const step = cfg.hashLen;
-          for (let i = 0; i < cfg.hashes.length; i += step) {
-            hashSet.add(cfg.hashes.slice(i, i + step));
+          for (let i = 0; i < cfg.hashes.length; i += cfg.hashLen) {
+            hashSet.add(cfg.hashes.slice(i, i + cfg.hashLen));
           }
         }
         return hashSet;
@@ -2017,23 +2054,9 @@
         return sha256Hex(cfg.salt + ":" + norm).slice(0, cfg.hashLen || 12);
       }
 
-      function isValidHash(h) {
-        return !!h && getHashSet().has(h);
-      }
-
-      function saveUnlocked(h) {
-        try {
-          localStorage.setItem(STORAGE_KEY, h);
-        } catch (_) {}
-      }
-
-      function getSavedHash() {
-        try {
-          return localStorage.getItem(STORAGE_KEY) || "";
-        } catch (_) {
-          return "";
-        }
-      }
+      function isValidHash(h) { return !!h && getHashSet().has(h); }
+      function saveUnlocked(h) { try { localStorage.setItem(STORAGE_KEY, h); } catch (_) {} }
+      function getSavedHash() { try { return localStorage.getItem(STORAGE_KEY) || ""; } catch (_) { return ""; } }
 
       function cleanUrlCodeParam() {
         try {
@@ -2051,13 +2074,11 @@
         const inputEl = document.getElementById("code-input");
         const errEl = document.getElementById("gate-error");
         const raw = inputEl.value.trim();
-
         if (!raw) {
           errEl.textContent = "请先输入兑换码后再点击验证";
           inputEl.focus();
           return;
         }
-
         const h = computeShortHash(raw);
         if (isValidHash(h)) {
           errEl.textContent = "";
@@ -2076,7 +2097,6 @@
           window.__isAuthorized = false;
           return;
         }
-
         try {
           const params = new URLSearchParams(window.location.search);
           const urlCode = params.get("code");
@@ -2093,546 +2113,67 @@
             }
           }
         } catch (_) {}
-
-        const saved = getSavedHash();
-        if (isValidHash(saved)) {
+        if (isValidHash(getSavedHash())) {
           window.__isAuthorized = true;
         }
       };
     })();
 
-    /* ========= 核心数据配置 ========= */
-    const chapters = [
-      { id: 1, num: "CHAPTER 01", title: "感官与审美底色", sub: "从你偏爱的光影、气味与旋律出发，唤醒直觉。", orb1: "#4f46e5", orb2: "#0ea5e9", orb3: "#a855f7" },
-      { id: 2, num: "CHAPTER 02", title: "情绪与处事节奏", sub: "观察你在压力、独处与深夜里的真实反应。", orb1: "#3b82f6", orb2: "#14b8a6", orb3: "#6366f1" },
-      { id: 3, num: "CHAPTER 03", title: "社交与边界感", sub: "你在人群中的舒适距离，藏着灵魂的温度。", orb1: "#ea580c", orb2: "#ec4899", orb3: "#8b5cf6" },
-      { id: 4, num: "CHAPTER 04", title: "旅行与空间偏好", sub: "哪一种风景与天气，最能让你感到“我属于这里”？", orb1: "#0284c7", orb2: "#10b981", orb3: "#38bdf8" },
-      { id: 5, num: "CHAPTER 05", title: "灵魂投射与终极选择", sub: "最后 5 题，听见你内心深处最真实的声音。", orb1: "#7c3aed", orb2: "#2563eb", orb3: "#f43f5e" }
-    ];
+    /* ========= 2. 全局状态与本地进度持久化 ========= */
+    const STATE_KEY = "soul_city_state_v3";
+    const chapters = window.SOUL_CHAPTERS;
+    const questions = window.SOUL_QUESTIONS;
+    const cities = window.SOUL_CITIES;
 
-    const rawQuestions = [
-      // 第一篇章 1-5
-      { c: 1, q: "难得的周末下午，外面突然下起大雨，你最想怎么度过？", o: [
-        { k: "A", t: "拉上窗帘开一盏暖灯，窝在沙发里重温老电影或看书，听雨声发呆。" },
-        { k: "B", t: "找一家窗边能看街景的独立咖啡馆，点杯手冲，戴上耳机观察路人。" },
-        { k: "C", t: "约上两三个最铁的朋友吃顿热气腾腾的火锅，吐槽最近发生的破事。" },
-        { k: "D", t: "趁着雨小出去走走，雨后空气清冽街道空旷，这种时候放空最绝。" }
-      ]},
-      { c: 1, q: "如果把你现在的人生比作一种光影，它更接近于？", o: [
-        { k: "A", t: "午后三点，穿过古老梧桐树叶洒在墙上的斑驳碎光。" },
-        { k: "B", t: "凌晨一点，落地窗外永不熄灭、像星河一样流动的霓虹。" },
-        { k: "C", t: "傍晚六点，老街摊位上腾起的、带着饭菜香气的橘色烟火。" },
-        { k: "D", t: "清晨五点，海平面或山巅上那道刚破开云层的冷调微光。" }
-      ]},
-      { c: 1, q: "你的衣柜里，哪一类单品最能代表你的日常舒适区？", o: [
-        { k: "A", t: "垂坠感很好、配色温柔的基础款（如棉麻、羊绒、大地色系）。" },
-        { k: "B", t: "剪裁利落、带点设计感或机能风的黑白灰单品。" },
-        { k: "C", t: "宽松松弛、怎么舒服怎么来的卫衣、牛仔裤或帆布鞋。" },
-        { k: "D", t: "带有复古印花、亮色点缀，或者让人一眼记住的特别配饰。" }
-      ]},
-      { c: 1, q: "哪一种气味最能瞬间击中你的情绪、让你感到安心？", o: [
-        { k: "A", t: "雨后青苔、旧书页、檀香或晾干的棉布味。" },
-        { k: "B", t: "刚磨好的浓缩咖啡、冷冽的木质调香水、新拆封电子产品味。" },
-        { k: "C", t: "街角烤红薯、热腾腾的牛油火锅、刚出炉的面包香气。" },
-        { k: "D", t: "海风里的咸味、雪后松针的清香、旷野里燃烧的篝火味。" }
-      ]},
-      { c: 1, q: "如果让你选一首歌作为你本周生活的背景音乐，你会选？", o: [
-        { k: "A", t: "舒缓的纯音乐、独立民谣或带着岁月感的怀旧老歌。" },
-        { k: "B", t: "节奏利落的都市电子、爵士说唱或高级感满满的 City Pop。" },
-        { k: "C", t: "旋律洗脑的流行金曲、热闹的乐队现场或让人想跟着哼的歌。" },
-        { k: "D", t: "宏大空灵的后摇、冷调的另类摇滚或充满电影感的配乐。" }
-      ]},
-
-      // 第二篇章 6-10
-      { c: 2, q: "面对一件突然打乱你计划的棘手事，你的第一反应是？", o: [
-        { k: "A", t: "先叹口气，找安静角落理清情绪，觉得“慢一点也没关系，总有办法”。" },
-        { k: "B", t: "大脑飞速运转，立刻列出 Plan B 和止损方案，解决完再慢慢焦虑。" },
-        { k: "C", t: "喊一声“烦死了”，转头吃点好的或睡一觉，天塌下来明天再说。" },
-        { k: "D", t: "反而有点兴奋，觉得生活太按部就班了，一点意外正好用来破局。" }
-      ]},
-      { c: 2, q: "当你的手机电量只剩下 5%，且身边没有充电宝时，你会？", o: [
-        { k: "A", t: "瞬间松了一口气，干脆把手机关机，享受一段不被打扰的安静时光。" },
-        { k: "B", t: "立刻开启省电模式、调暗屏幕，精准计算哪几分钟必须回复重要消息。" },
-        { k: "C", t: "赶紧在群里喊一嗓子“我快没电了有事打电话”，然后心安理得去聊天。" },
-        { k: "D", t: "无所谓，反正该去的地方心里有数，没电了正好抬头看看风景。" }
-      ]},
-      { c: 2, q: "经历了一周高强度的工作或学习，你最有效的“回血方式”是？", o: [
-        { k: "A", t: "彻底断联一天，在家点香薰、泡热水澡、整理房间或写日记。" },
-        { k: "B", t: "去健身房挥汗如雨，或者去逛买手店、看一场期待已久的先锋展览。" },
-        { k: "C", t: "拉着朋友去吃顿好的、看场喜剧电影，或者在 KTV 嚎一嗓子。" },
-        { k: "D", t: "买一张说走就走的短途票，去周边没人认识的地方吹吹风。" }
-      ]},
-      { c: 2, q: "当你深夜失眠时，脑海里最常出现的念头是？", o: [
-        { k: "A", t: "回忆过去某个没留住的瞬间，或者幻想一场遥远而浪漫的相遇。" },
-        { k: "B", t: "复盘今天哪里没做好，顺便焦虑一下未来的目标和存款。" },
-        { k: "C", t: "“好饿啊，要不要点个烧烤/煮包泡面？”" },
-        { k: "D", t: "“要不干脆辞职/退学，去一个没人认识的地方重新开始吧？”" }
-      ]},
-      { c: 2, q: "如果你的生活突然被按下了“慢放键”，你最害怕失去什么？", o: [
-        { k: "A", t: "内心的平静，以及那些微小却确切的幸福感。" },
-        { k: "B", t: "对自己人生节奏的掌控感，以及不断向上的可能。" },
-        { k: "C", t: "身边的热闹，和那些随时能约出来吃饭的朋友。" },
-        { k: "D", t: "自由呼吸的空间，以及随时出发去探索未知的勇气。" }
-      ]},
-
-      // 第三篇章 11-15
-      { c: 3, q: "你最受不了哪种社交状态？", o: [
-        { k: "A", t: "所有人都在大声喧哗、强行社交，完全没有可以独处喘息的角落。" },
-        { k: "B", t: "沟通效率极低、一直在绕弯子寒暄，浪费彼此的时间。" },
-        { k: "C", t: "大家端着架子、假装客气，明明不熟却还要互相吹捧。" },
-        { k: "D", t: "圈子一成不变，所有人聊的都是家长里短，没有新鲜的灵魂碰撞。" }
-      ]},
-      { c: 3, q: "在微信群里，你通常扮演什么角色？", o: [
-        { k: "A", t: "偶尔冒泡的“潜水员”，看到戳心的文字会默默点赞或保存。" },
-        { k: "B", t: "关键时刻出来总结、定方案、发链接的“控场大师”。" },
-        { k: "C", t: "表情包输出机、气氛组组长，总能把冷场的话题救回来。" },
-        { k: "D", t: "神秘的“失踪人口”，一旦出现往往是分享了一个奇奇怪怪的新发现。" }
-      ]},
-      { c: 3, q: "朋友临时放了你鸽子，且理由很诚恳，你真实的心理活动是？", o: [
-        { k: "A", t: "“太好了！终于可以安心回家躺着了！”（表面还要客气一下）" },
-        { k: "B", t: "迅速调整日程，把腾出来的 2 小时分配给原本没时间做的事。" },
-        { k: "C", t: "有点小失望，但很快会问“那下次你请我吃好吃的弥补一下！”" },
-        { k: "D", t: "毫无波澜，甚至觉得一个人去逛街/吃饭反而更自由自在。" }
-      ]},
-      { c: 3, q: "你发朋友圈（或小红书）的频率和风格更偏向？", o: [
-        { k: "A", t: "很久发一次，通常是几张极具氛围感的风景/日常碎片，配文很短。" },
-        { k: "B", t: "精挑细选后才发，注重排版、色调和整体质感，像一份生活画报。" },
-        { k: "C", t: "想到什么发什么，日常吐槽、美食打卡、搞笑瞬间都愿意分享。" },
-        { k: "D", t: "经常发一些小众的思考、旅行随拍，或者干脆设置仅三天可见。" }
-      ]},
-      { c: 3, q: "你更愿意和什么样的人成为挚友？", o: [
-        { k: "A", t: "懂我欲言又止的沉默，不需要每天联系也能彼此心照不宣的人。" },
-        { k: "B", t: "势均力敌、逻辑清晰、能互相启发和共同进步的人。" },
-        { k: "C", t: "接地气、护短、能随时陪我大笑大哭、毫不做作的人。" },
-        { k: "D", t: "灵魂有趣、不按常理出牌，能带我看见更大世界的人。" }
-      ]},
-
-      // 第四篇章 16-20
-      { c: 4, q: "旅行时，哪一个瞬间会让你觉得“这趟没白来”？", o: [
-        { k: "A", t: "在一条没有游客的青石板小巷里，偶遇一只晒太阳的猫和斑驳的木门。" },
-        { k: "B", t: "站在城市最高处的观景台，看着脚下车水马龙，突然产生一种掌控感。" },
-        { k: "C", t: "在本地人扎堆的苍蝇馆子里，吃到一口惊为天人的地道小吃。" },
-        { k: "D", t: "在海边或公路尽头吹着猛烈的风，觉得自己和世界都瞬间自由了。" }
-      ]},
-      { c: 4, q: "你心目中理想的居住环境，窗外应该是什么风景？", o: [
-        { k: "A", t: "错落的屋檐、茂密的树荫，偶尔还能听见远处的钟声或鸟叫。" },
-        { k: "B", t: "开阔的天际线、精致的街区，楼下走五分钟就有便利店和地铁。" },
-        { k: "C", t: "充满生活气息的阳台、楼下有热闹的烟火气和香喷喷的早餐摊。" },
-        { k: "D", t: "一望无际的大海、连绵的雪山，或者一推门就能踩到的草地。" }
-      ]},
-      { c: 4, q: "出门旅行做攻略，你属于哪一派？", o: [
-        { k: "A", t: "随缘派，只定好酒店和机票，每天睡到自然醒再决定去哪逛。" },
-        { k: "B", t: "特种兵/精准派，连每个景点的拍照机位、排队时间都规划好了。" },
-        { k: "C", t: "干饭派，行程可以随便改，但攻略里标红的必吃榜绝对不能错过。" },
-        { k: "D", t: "探险派，专挑攻略上没人提过的小众路线、废墟或冷门角落。" }
-      ]},
-      { c: 4, q: "哪一种交通工具最容易让你陷入浪漫的幻想？", o: [
-        { k: "A", t: "晃晃悠悠、能看着窗外风景慢慢倒退的绿皮火车或有轨电车。" },
-        { k: "B", t: "深夜穿梭在城市高架上、放着音乐的网约车或流线型高铁。" },
-        { k: "C", t: "骑在共享单车上吹着晚风，穿梭在烟火气十足的街头巷尾。" },
-        { k: "D", t: "自己握着方向盘，开在没有尽头的沿海公路或无人区上的越野车。" }
-      ]},
-      { c: 4, q: "如果必须在以下四种天气里选一种度过整个秋天，你会选？", o: [
-        { k: "A", t: "绵绵细雨，空气里飘着桂花香，刚好适合穿风衣的日子。" },
-        { k: "B", t: "秋高气爽、阳光明媚，湛蓝的天空下风里带着一点干爽的凉意。" },
-        { k: "C", t: "午后暖阳，晒在身上懒洋洋的，傍晚刚好能喝上一碗热汤。" },
-        { k: "D", t: "凛冽的大风，吹得树叶漫天飞舞，有种万物更迭的酷飒感。" }
-      ]},
-
-      // 第五篇章 21-25
-      { c: 5, q: "如果可以在平行世界拥有一家小店，你会开什么？", o: [
-        { k: "A", t: "一家只卖二手书、黑胶唱片和手写明信片的小杂货铺。" },
-        { k: "B", t: "一家白天卖精品咖啡、晚上变身清吧的都市灵感空间。" },
-        { k: "C", t: "一家只开到凌晨两点、老板心情好还会给熟客加菜的深夜食堂。" },
-        { k: "D", t: "一家开在海边或公路边的流动书店/房车咖啡馆，随时准备出发。" }
-      ]},
-      { c: 5, q: "在一场末日电影里，你觉得自己最有可能以哪种方式活到最后？", o: [
-        { k: "A", t: "躲在一座隐秘的古堡或山谷里，靠种地和储备物资安静地等待黎明。" },
-        { k: "B", t: "凭借冷静的头脑和资源整合能力，成为某个安全基地的核心决策者。" },
-        { k: "C", t: "靠极强的亲和力组建一个小团队，大家互相帮衬着把苦日子过出花。" },
-        { k: "D", t: "不加入任何基地，独自背着装备在荒原上流浪，永远保持移动。" }
-      ]},
-      { c: 5, q: "假如你能带走一件“看不见的东西”作为你一生的底牌，你会选？", o: [
-        { k: "A", t: "永不枯竭的共情力与审美力，总能从平庸的生活里看见美。" },
-        { k: "B", t: "绝对的清醒与理智，永远不会被外界的喧嚣和情绪裹挟。" },
-        { k: "C", t: "极强的钝感力与治愈力，无论摔得多惨都能迅速爬起来笑着活。" },
-        { k: "D", t: "永远年轻的好奇心，永远有勇气推翻重来、奔向未知的远方。" }
-      ]},
-      { c: 5, q: "你觉得“自由”对你来说，最贴切的定义是？", o: [
-        { k: "A", t: "心灵的自由：不必强迫自己合群，可以安心沉浸在自己的小世界里。" },
-        { k: "B", t: "选择的自由：有足够的底气和能力，随时对不喜欢的人和事说“不”。" },
-        { k: "C", t: "松弛的自由：没有那么多焦虑和枷锁，能坦然享受当下的每一顿饭。" },
-        { k: "D", t: "物理的自由：没有固定的坐标和轨道，想走就走，不被任何人定义。" }
-      ]},
-      { c: 5, q: "最后一题：如果有一扇任意门，推开后能听到一个声音，你最希望听到什么？", o: [
-        { k: "A", t: "“别急，雨马上就要停了，我给你留了一盏灯。”" },
-        { k: "B", t: "“恭喜你，你一直坚持的那件事，终于有结果了。”" },
-        { k: "C", t: "“走啊，今天心情好，我请你吃顿好的！”" },
-        { k: "D", t: "“机票订好了，风正好，我们现在就出发吧。”" }
-      ]}
-    ];
-
-    const dimensionMeta = {
-      A: { label: "诗意静谧 · 审美品味", barColor: "#6fb39f" },
-      B: { label: "摩登秩序 · 清醒独立", barColor: "#60a5fa" },
-      C: { label: "人间烟火 · 温暖松弛", barColor: "#fb923c" },
-      D: { label: "旷野自由 · 探索不设限", barColor: "#38bdf8" }
-    };
-
-    const cityData = {
-      kyoto: {
-        codeNo: "NO.01",
-        name: "京都 / 南京",
-        personaTitle: "旧梦记录者",
-        colorName: "苔藓绿 · 落日茶",
-        pantoneChips: [
-          { hex: "#5E8B7E", label: "苔藓绿" },
-          { hex: "#B98B63", label: "落日茶" },
-          { hex: "#2B3A36", label: "古巷青" }
-        ],
-        bgImages: [
-          "./assets/city-a.webp",
-          "./assets/city-a-2.webp",
-          "./assets/city-a-3.webp",
-          "./assets/city-a-4.webp",
-          "./assets/city-a-5.webp"
-        ],
-        accent: "#7ec4ad",
-        orb1: "#5e8b7e",
-        orb2: "#b98b63",
-        orb3: "#2f574b",
-        theme: {
-          bodyBg: "#0b1411",
-          vignetteRgb: "16, 29, 25",
-          cardBg: "rgba(38, 63, 55, 0.28)",
-          cardBorder: "rgba(126, 196, 173, 0.28)",
-          badgeBg: "rgba(94, 139, 126, 0.36)",
-          badgeBorder: "rgba(167, 224, 206, 0.45)",
-          pillBg: "rgba(94, 139, 126, 0.28)",
-          pillBorder: "rgba(167, 224, 206, 0.32)",
-          quoteBg: "rgba(18, 32, 27, 0.72)",
-          hiddenBg: "rgba(94, 139, 126, 0.22)",
-          rxBg: "rgba(20, 38, 32, 0.52)",
-          btnGradient: "linear-gradient(135deg, #4b806f 0%, #6fa893 52%, #b98b63 100%)",
-          btnShadow: "0 10px 28px rgba(94, 139, 126, 0.42)",
-          highlightText: "#9ee2cb"
-        },
-        quote: "“你是喧嚣世界里的旧梦收集家，骨子里藏着不动声色的温柔与浪漫。”",
-        keywords: ["细腻", "慢热", "念旧", "审美在线"],
-        desc: "你的内心像一座带着雨气的老城，表面看起来安静、有距离感，甚至有点“佛系”，其实内里住着一个极其丰富的精神世界。你对细微的美感有极强的捕捉能力，别人匆匆路过的晚霞与树影，都能让你停留很久。比起赶路，感受风吹过耳边的声音更重要。",
-        good: "独处听雨、整理旧物、去有树荫的地方散步",
-        bad: "被迫卷入无意义的社交局、长时间熬夜内耗"
-      },
-      tokyo: {
-        codeNo: "NO.02",
-        name: "上海 / 东京",
-        personaTitle: "秩序漫游者",
-        colorName: "克莱因蓝 · 银灰",
-        pantoneChips: [
-          { hex: "#2563EB", label: "克莱因蓝" },
-          { hex: "#94A3B8", label: "摩登银灰" },
-          { hex: "#0F172A", label: "午夜霓虹" }
-        ],
-        bgImages: [
-          "./assets/city-b.webp",
-          "./assets/city-b-2.webp",
-          "./assets/city-b-3.webp",
-          "./assets/city-b-4.webp",
-          "./assets/city-b-5.webp"
-        ],
-        accent: "#60a5fa",
-        orb1: "#2563eb",
-        orb2: "#4f46e5",
-        orb3: "#1d4ed8",
-        theme: {
-          bodyBg: "#080e1d",
-          vignetteRgb: "11, 22, 48",
-          cardBg: "rgba(30, 58, 138, 0.24)",
-          cardBorder: "rgba(96, 165, 250, 0.3)",
-          badgeBg: "rgba(37, 99, 235, 0.36)",
-          badgeBorder: "rgba(147, 197, 253, 0.48)",
-          pillBg: "rgba(37, 99, 235, 0.26)",
-          pillBorder: "rgba(147, 197, 253, 0.34)",
-          quoteBg: "rgba(12, 23, 48, 0.74)",
-          hiddenBg: "rgba(59, 130, 246, 0.22)",
-          rxBg: "rgba(15, 28, 58, 0.56)",
-          btnGradient: "linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #6366f1 100%)",
-          btnShadow: "0 10px 28px rgba(37, 99, 235, 0.44)",
-          highlightText: "#93c5fd"
-        },
-        quote: "“你是清醒的秩序感玩家，习惯在霓虹之间，悄悄掌控自己的节奏。”",
-        keywords: ["独立", "体面", "效率", "间歇性高冷"],
-        desc: "你的骨子里住着一座永不落幕的摩登都市。你极其看重“边界感”和“质感”，无论生活有多兵荒马乱，你都习惯把体面留给别人、把崩溃调成静音。你擅长解决问题，对未来有隐秘的野心，但也常常因为对自己要求太高，在深夜突然感到一阵巨大的悬浮感。",
-        good: "一个人看展、换一套新床品、列一份能划掉的清单",
-        bad: "低效沟通、过度复盘已经过去的决定"
-      },
-      chengdu: {
-        codeNo: "NO.03",
-        name: "成都 / 重庆",
-        personaTitle: "烟火治愈师",
-        colorName: "暖橘 · 热红",
-        pantoneChips: [
-          { hex: "#F97316", label: "烟火暖橘" },
-          { hex: "#EF4444", label: "热红灯笼" },
-          { hex: "#7C2D12", label: "琥珀茶褐" }
-        ],
-        bgImages: [
-          "./assets/city-c.webp",
-          "./assets/city-c-2.webp",
-          "./assets/city-c-3.webp",
-          "./assets/city-c-4.webp",
-          "./assets/city-c-5.webp"
-        ],
-        accent: "#fb923c",
-        orb1: "#f97316",
-        orb2: "#dc2626",
-        orb3: "#b45309",
-        theme: {
-          bodyBg: "#170c08",
-          vignetteRgb: "40, 18, 10",
-          cardBg: "rgba(154, 52, 18, 0.24)",
-          cardBorder: "rgba(251, 146, 60, 0.32)",
-          badgeBg: "rgba(234, 88, 12, 0.38)",
-          badgeBorder: "rgba(253, 186, 116, 0.48)",
-          pillBg: "rgba(234, 88, 12, 0.28)",
-          pillBorder: "rgba(253, 186, 116, 0.34)",
-          quoteBg: "rgba(44, 18, 9, 0.74)",
-          hiddenBg: "rgba(249, 115, 22, 0.22)",
-          rxBg: "rgba(56, 22, 10, 0.52)",
-          btnGradient: "linear-gradient(135deg, #c2410c 0%, #f97316 55%, #ef4444 100%)",
-          btnShadow: "0 10px 28px rgba(249, 115, 22, 0.42)",
-          highlightText: "#fdba74"
-        },
-        quote: "“你是人间烟火的头号信徒，哪怕生活偶尔苦涩，也能被你过得热气腾腾。”",
-        keywords: ["松弛", "仗义", "生命力", "治愈系"],
-        desc: "你的灵魂自带“暖光滤镜”。在这个动不动就焦虑、内耗的时代，你身上有一种极其稀缺的钝感力与松弛感。你重感情、讨厌虚伪，比起宏大叙事，你更相信一顿好吃的饭、一次痛快的吐槽能解决 90% 的烦恼。和你相处的人总会不自觉卸下防备。",
-        good: "约饭八卦、晒太阳发呆、买一束带回家就会开心的花",
-        bad: "独自憋着委屈、在压抑的环境里勉强自己"
-      },
-      iceland: {
-        codeNo: "NO.04",
-        name: "雷克雅未克 / 大理",
-        personaTitle: "旷野追风人",
-        colorName: "冰川白 · 旷野青",
-        pantoneChips: [
-          { hex: "#E0F2FE", label: "冰川雾白" },
-          { hex: "#38BDF8", label: "旷野湖青" },
-          { hex: "#0E7490", label: "极夜深蓝" }
-        ],
-        bgImages: [
-          "./assets/city-d.webp",
-          "./assets/city-d-2.webp",
-          "./assets/city-d-3.webp",
-          "./assets/city-d-4.webp",
-          "./assets/city-d-5.webp"
-        ],
-        accent: "#38bdf8",
-        orb1: "#0284c7",
-        orb2: "#2dd4bf",
-        orb3: "#0c4a6e",
-        theme: {
-          bodyBg: "#08141c",
-          vignetteRgb: "10, 30, 44",
-          cardBg: "rgba(14, 116, 144, 0.24)",
-          cardBorder: "rgba(56, 189, 248, 0.3)",
-          badgeBg: "rgba(14, 165, 233, 0.34)",
-          badgeBorder: "rgba(186, 230, 253, 0.48)",
-          pillBg: "rgba(14, 116, 144, 0.3)",
-          pillBorder: "rgba(125, 211, 252, 0.36)",
-          quoteBg: "rgba(10, 31, 46, 0.72)",
-          hiddenBg: "rgba(56, 189, 248, 0.2)",
-          rxBg: "rgba(12, 42, 60, 0.52)",
-          btnGradient: "linear-gradient(135deg, #0369a1 0%, #0ea5e9 52%, #2dd4bf 100%)",
-          btnShadow: "0 10px 28px rgba(14, 165, 233, 0.4)",
-          highlightText: "#7dd3fc"
-        },
-        quote: "“你是永远在路上的风，任何既定的轨道，都关不住你向往自由的灵魂。”",
-        keywords: ["反叛", "清醒", "好奇心", "不设限"],
-        desc: "你的骨子里住着一片旷野或一座被海风包围的孤岛。你天生对“一成不变”和“理所应当”保持警惕，别人眼中安稳的标准答案，对你来说往往意味着无聊。你看似随性洒脱，其实心里有一套非常坚定的价值观——宁愿在风里跌倒，也不愿在温室里枯萎。",
-        good: "临时起意的短途出走、尝试一件从未做过的小事",
-        bad: "被别人定义“你该怎么做”、困在重复的日常里"
-      },
-      hongkong: {
-        codeNo: "NO.05",
-        name: "香港 / 首尔",
-        personaTitle: "霓虹夜行者",
-        colorName: "午夜靛蓝 · 赛博品红",
-        pantoneChips: [
-          { hex: "#DB2777", label: "赛博品红" },
-          { hex: "#4F46E5", label: "午夜靛蓝" },
-          { hex: "#38BDF8", label: "霓虹电青" }
-        ],
-        bgImages: [
-          "./assets/city-f.webp",
-          "./assets/city-f-2.webp",
-          "./assets/city-f-3.webp",
-          "./assets/city-f-4.webp",
-          "./assets/city-f-5.webp"
-        ],
-        accent: "#f472b6",
-        orb1: "#db2777",
-        orb2: "#4f46e5",
-        orb3: "#2563eb",
-        theme: {
-          bodyBg: "#12091c",
-          vignetteRgb: "26, 13, 44",
-          cardBg: "rgba(131, 24, 67, 0.22)",
-          cardBorder: "rgba(244, 114, 182, 0.32)",
-          badgeBg: "rgba(219, 39, 119, 0.36)",
-          badgeBorder: "rgba(249, 168, 212, 0.48)",
-          pillBg: "rgba(190, 24, 93, 0.28)",
-          pillBorder: "rgba(244, 114, 182, 0.36)",
-          quoteBg: "rgba(28, 13, 46, 0.76)",
-          hiddenBg: "rgba(219, 39, 119, 0.22)",
-          rxBg: "rgba(38, 16, 56, 0.54)",
-          btnGradient: "linear-gradient(135deg, #be185d 0%, #db2777 48%, #4f46e5 100%)",
-          btnShadow: "0 10px 28px rgba(219, 39, 119, 0.44)",
-          highlightText: "#f9a8d4"
-        },
-        quote: "“你自带王家卫电影般的午夜滤镜，越是喧嚣的霓虹深处，灵魂越滚烫清醒。”",
-        keywords: ["锋芒", "热烈", "电影感", "外冷内燃"],
-        desc: "你的骨子里同时住着极致的都市效率与压不住的浪漫野性。白天你能雷厉风行搞定一切，夜晚却渴望在微醺的街角和流动的霓虹里释放真实自我。你不甘心过平淡无奇的复刻人生，你的魅力恰恰来自那份既有秩序感、又敢随时打破常规的酷飒张力。",
-        good: "深夜听老歌散步、看一场先锋 Live、拍一组高对比胶片",
-        bad: "被平庸的客套消耗精力、压抑自己的表达欲"
-      },
-      lisbon: {
-        codeNo: "NO.06",
-        name: "里斯本 / 厦门",
-        personaTitle: "落日收藏家",
-        colorName: "橘子海 · 蔚海蓝",
-        pantoneChips: [
-          { hex: "#FB923C", label: "橘子海橙" },
-          { hex: "#38BDF8", label: "蔚蓝海风" },
-          { hex: "#FEF3C7", label: "奶油夕阳" }
-        ],
-        bgImages: [
-          "./assets/city-g.webp",
-          "./assets/city-g-2.webp",
-          "./assets/city-g-3.webp",
-          "./assets/city-g-4.webp",
-          "./assets/city-g-5.webp"
-        ],
-        accent: "#fbbf24",
-        orb1: "#f59e0b",
-        orb2: "#0ea5e9",
-        orb3: "#ea580c",
-        theme: {
-          bodyBg: "#14100d",
-          vignetteRgb: "34, 24, 19",
-          cardBg: "rgba(180, 83, 9, 0.22)",
-          cardBorder: "rgba(251, 191, 36, 0.32)",
-          badgeBg: "rgba(217, 119, 6, 0.38)",
-          badgeBorder: "rgba(253, 230, 138, 0.5)",
-          pillBg: "rgba(217, 119, 6, 0.28)",
-          pillBorder: "rgba(252, 211, 77, 0.36)",
-          quoteBg: "rgba(38, 24, 16, 0.72)",
-          hiddenBg: "rgba(245, 158, 11, 0.22)",
-          rxBg: "rgba(44, 29, 20, 0.52)",
-          btnGradient: "linear-gradient(135deg, #ea580c 0%, #f59e0b 52%, #0ea5e9 100%)",
-          btnShadow: "0 10px 28px rgba(245, 158, 11, 0.42)",
-          highlightText: "#fde68a"
-        },
-        quote: "“你把自由和温柔缝进了每一次海边日落，自带让人瞬间卸下防备的夏日微风。”",
-        keywords: ["浪漫", "元气", "海风感", "生活家"],
-        desc: "你既有滚烫的人间烟火气，又保留着随时面朝大海的轻盈自由。你最擅长把普通的一天过出度假的质感——一杯冰饮、一段斜坡夕阳、一束随手买下的小花都能点亮你的情绪。你不会为了远方透支当下，因为你本身就是能创造松弛与好运的小太阳。",
-        good: "追一场海边或天台日落、穿舒适亮色衣服出门逛街",
-        bad: "在闷热无光的房间里死磕焦虑、错过好天气"
-      },
-      chiangmai: {
-        codeNo: "NO.07",
-        name: "清迈 / 济州岛",
-        personaTitle: "绿野隐居者",
-        colorName: "森系松绿 · 晨雾白",
-        pantoneChips: [
-          { hex: "#4D7C66", label: "森系松绿" },
-          { hex: "#D6D3C4", label: "晨雾米白" },
-          { hex: "#1F3A2E", label: "深林黛绿" }
-        ],
-        bgImages: [
-          "./assets/city-h.webp",
-          "./assets/city-h-2.webp",
-          "./assets/city-h-3.webp",
-          "./assets/city-h-4.webp",
-          "./assets/city-h-5.webp"
-        ],
-        accent: "#6ee7b7",
-        orb1: "#059669",
-        orb2: "#4d7c66",
-        orb3: "#14b8a6",
-        theme: {
-          bodyBg: "#091510",
-          vignetteRgb: "12, 31, 23",
-          cardBg: "rgba(22, 101, 52, 0.22)",
-          cardBorder: "rgba(110, 231, 183, 0.3)",
-          badgeBg: "rgba(16, 185, 129, 0.34)",
-          badgeBorder: "rgba(167, 243, 208, 0.46)",
-          pillBg: "rgba(16, 185, 129, 0.24)",
-          pillBorder: "rgba(167, 243, 208, 0.34)",
-          quoteBg: "rgba(11, 32, 24, 0.72)",
-          hiddenBg: "rgba(16, 185, 129, 0.2)",
-          rxBg: "rgba(14, 40, 30, 0.54)",
-          btnGradient: "linear-gradient(135deg, #047857 0%, #10b981 55%, #34d399 100%)",
-          btnShadow: "0 10px 28px rgba(16, 185, 129, 0.4)",
-          highlightText: "#a7f3d0"
-        },
-        quote: "“你不追逐任何人的时钟，只在晨雾、绿植与微风里，慢悠悠种出自己的小宇宙。”",
-        keywords: ["森系", "自洽", "低耗能", "隐世感"],
-        desc: "你融合了旧城般的细腻精神世界与旷野般的抽离自由。比起挤在人群中心证明自己，你更享受站在热闹边缘安静观察。你拥有极高的精神自洽力——一扇看得见绿树的窗、一杯慢慢喝完的冰抹茶、一段不被消息打扰的午后，就是你最高级的奢侈品。",
-        good: "去公园或山林深呼吸、养一盆绿植、关掉消息提醒独处半天",
-        bad: "强迫自己跟上别人的内卷节奏、待在过度嘈杂的环境里"
-      }
-    };
-
-    const dimToFallbackCity = { A: "kyoto", B: "tokyo", C: "chengdu", D: "iceland" };
-
-    function resolveSoulCities(scores, sortedDims) {
-      const top1 = sortedDims[0];
-      const top2 = sortedDims[1];
-      let primaryId = dimToFallbackCity[top1];
-
-      if (top1 === "A") {
-        if (top2 === "D" && scores.D >= 5) primaryId = "chiangmai";
-        else primaryId = "kyoto";
-      } else if (top1 === "B") {
-        if ((top2 === "C" || top2 === "D") && scores[top2] >= 5) primaryId = "hongkong";
-        else primaryId = "tokyo";
-      } else if (top1 === "C") {
-        if (top2 === "D" && scores.D >= 5) primaryId = "lisbon";
-        else primaryId = "chengdu";
-      } else if (top1 === "D") {
-        if (top2 === "A" && scores.A >= 5) primaryId = "chiangmai";
-        else if (top2 === "C" && scores.C >= 6) primaryId = "lisbon";
-        else primaryId = "iceland";
-      }
-
-      let secondaryId = dimToFallbackCity[top2];
-      if (secondaryId === primaryId) {
-        secondaryId = dimToFallbackCity[sortedDims[2]];
-      }
-      return { primaryId, secondaryId };
-    }
-
-    /* ========= 全局状态 ========= */
-    let isAdvancing = false;
     let currentIndex = 0;
-    let answers = new Array(rawQuestions.length).fill(null);
+    let answers = new Array(questions.length).fill(null);
     let lastChapterShown = 0;
-    let shuffledQuestions = [];
-    let currentResultSummary = "";
-    let currentResultPayload = null;
-    let activeSlideImages = [];
-    let currentSlideIndex = 0;
+    let userNickname = "";
+    let isAdvancing = false;
+
+    let currentResult = null;
+    let currentPosterIdx = 0;
     let posterCache = {};
     let posterRenderToken = 0;
-    let isLightboxOpen = false;
-    let lightboxOpenedAt = 0;
+    let currentShareStyle = "poetic";
+
     let splashFinished = false;
     let splashTimers = [];
+    let heroBgTimer = null;
+    let heroBgIndex = 0;
+    let revealTimers = [];
+    let isLightboxOpen = false;
+    let lightboxOpenedAt = 0;
+
     const preloadedImages = {};
     const preloadedCities = new Set();
-    let pendingSlideImages = null;
 
-    /* ========= 2.1 智能分级预加载：开屏预载各城首图 + 答题中段预测预载候选城市全套 5 图 ========= */
+    function saveLocalState(completed) {
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify({
+          answers,
+          currentIndex,
+          lastChapterShown,
+          nickname: userNickname,
+          completed: !!completed,
+          updatedAt: Date.now()
+        }));
+      } catch (_) {}
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.answers) || parsed.answers.length !== questions.length) return null;
+        return parsed;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    /* ========= 3. 智能图片预加载（防重复请求 + 答题中段预测预载） ========= */
     function preloadImageUrl(src) {
       if (!src) return Promise.resolve(null);
       if (preloadedImages[src]) return preloadedImages[src].promise;
@@ -2641,7 +2182,7 @@
         const img = new Image();
         img.decoding = "async";
         entry.img = img;
-        const done = (ok) => {
+        const done = ok => {
           entry.loaded = ok;
           if (ok && typeof img.decode === "function") {
             img.decode().catch(() => {}).finally(() => resolve(img));
@@ -2658,70 +2199,85 @@
     }
 
     function preloadCityImages(cityId) {
-      if (!cityId || !cityData[cityId] || preloadedCities.has(cityId)) return;
+      if (!cityId || !cities[cityId] || preloadedCities.has(cityId)) return;
       preloadedCities.add(cityId);
-      cityData[cityId].bgImages.forEach(src => preloadImageUrl(src));
-    }
-
-    function preloadAssetsSilently() {
-      Object.keys(cityData).forEach(k => {
-        preloadImageUrl(cityData[k].bgImages[0]);
-      });
-    }
-
-    function computeCurrentRanking() {
-      const scores = { A: 0, B: 0, C: 0, D: 0 };
-      answers.forEach(k => { if (k) scores[k]++; });
-      const tieBreakA = answers[24];
-      const tieBreakB = answers[20];
-      const sorted = Object.keys(scores).sort((x, y) => {
-        if (scores[y] !== scores[x]) return scores[y] - scores[x];
-        if (x === tieBreakA) return -1;
-        if (y === tieBreakA) return 1;
-        if (x === tieBreakB) return -1;
-        if (y === tieBreakB) return 1;
-        return 0;
-      });
-      return { scores, sorted, ...resolveSoulCities(scores, sorted) };
+      cities[cityId].gallery.forEach(src => preloadImageUrl(src));
     }
 
     function preloadPredictedCities() {
       if (currentIndex < 10) return;
-      const { primaryId, secondaryId } = computeCurrentRanking();
-      preloadCityImages(primaryId);
-      if (currentIndex >= 15) {
-        preloadCityImages(secondaryId);
+      const { scores } = window.SOUL_ENGINE.computeDimensionProfile(answers, questions);
+      const ranked = window.SOUL_ENGINE.rankCities(scores, cities);
+      if (ranked[0]) preloadCityImages(ranked[0].id);
+      if (currentIndex >= 15 && ranked[1]) preloadCityImages(ranked[1].id);
+    }
+
+    function setAmbientOrbs(c1, c2, c3) {
+      document.getElementById("orb-1").style.background = c1;
+      document.getElementById("orb-2").style.background = c2;
+      document.getElementById("orb-3").style.background = c3;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el.__t);
+      el.__t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function showView(id) {
+      ["gate-view", "intro-view", "chapter-view", "quiz-view", "reveal-view", "result-view"].forEach(v => {
+        document.getElementById(v).classList.add("hidden");
+      });
+      document.body.classList.toggle("intro-mode", id === "intro-view");
+      document.body.classList.toggle("quiz-mode", id === "quiz-view");
+      document.body.classList.toggle("result-mode", id === "result-view");
+
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.classList.remove("view-fade");
+      void el.offsetWidth;
+      el.classList.add("view-fade");
+      window.scrollTo(0, 0);
+
+      if (id === "intro-view") startHeroBgCycle();
+      else stopHeroBgCycle();
+    }
+
+    /* ========= 4. 开屏与电影感首页背景轮播 ========= */
+    function startHeroBgCycle() {
+      stopHeroBgCycle();
+      const slides = Array.from(document.querySelectorAll(".hero-bg-slide"));
+      const indicator = document.getElementById("hero-city-indicator");
+      if (!slides.length) return;
+      heroBgTimer = setInterval(() => {
+        slides[heroBgIndex].classList.remove("active");
+        heroBgIndex = (heroBgIndex + 1) % slides.length;
+        slides[heroBgIndex].classList.add("active");
+        if (indicator) indicator.textContent = slides[heroBgIndex].dataset.city || "";
+      }, 5200);
+    }
+
+    function stopHeroBgCycle() {
+      if (heroBgTimer) {
+        clearInterval(heroBgTimer);
+        heroBgTimer = null;
       }
     }
 
     function runLaunchFlow() {
-      const fillEl = document.getElementById("splash-fill");
-      const statusEl = document.getElementById("splash-status");
-
-      // 阶段 0：静默校验授权并预加载资源
       window.__prepareAuthState();
-      preloadAssetsSilently();
+      // 仅预载首页首图，避免首页首屏抢带宽
+      preloadImageUrl("./assets/city-a.webp");
+      preloadImageUrl("./assets/city-b.webp");
 
-      // 阶段 1 (0.0s - 0.8s): 徽标呼吸显现，进度缓慢启动
-      splashTimers.push(setTimeout(() => {
-        fillEl.style.width = "32%";
-      }, 300));
-
-      // 阶段 2 (0.8s - 1.8s): 进度推进 + 文案轮播
-      splashTimers.push(setTimeout(() => {
-        statusEl.textContent = "正在唤醒灵魂色谱…";
-        fillEl.style.width = "72%";
-      }, 850));
-
-      splashTimers.push(setTimeout(() => {
-        statusEl.textContent = "灵魂坐标已就绪";
-        fillEl.style.width = "100%";
-      }, 1500));
-
-      // 阶段 3 (1.85s - 2.45s): 开屏退场，露出首页或兑换码页
-      splashTimers.push(setTimeout(() => {
-        finishSplash();
-      }, 1900));
+      const fill = document.getElementById("splash-fill");
+      const status = document.getElementById("splash-status");
+      splashTimers.push(setTimeout(() => { fill.style.width = "40%"; }, 200));
+      splashTimers.push(setTimeout(() => { status.textContent = "正在展开城市光影…"; fill.style.width = "82%"; }, 650));
+      splashTimers.push(setTimeout(() => { status.textContent = "档案已就绪"; fill.style.width = "100%"; }, 1100));
+      splashTimers.push(setTimeout(() => finishSplash(), 1400));
     }
 
     function skipSplash() {
@@ -2733,152 +2289,88 @@
     function finishSplash() {
       if (splashFinished) return;
       splashFinished = true;
-
-      // 先将目标底层视图准备好，避免退场出现黑屏空窗
-      if (window.__isAuthorized) {
-        enterIntroView(false);
-      } else {
-        showView("gate-view");
-      }
+      if (window.__isAuthorized) enterIntroView(false);
+      else showView("gate-view");
 
       const splash = document.getElementById("splash-screen");
       splash.classList.add("exiting");
-      setTimeout(() => {
-        splash.classList.add("gone");
-      }, 620);
-    }
-
-    function animateHeroTitle() {
-      const el = document.getElementById("intro-hero-title");
-      const lines = ["你的骨子里，", "住着哪座城市？"];
-      let idx = 0;
-      el.innerHTML = lines.map(line =>
-        Array.from(line).map(ch => {
-          const delay = (idx++ * 0.045).toFixed(2);
-          return `<span class="hero-char" style="animation-delay:${delay}s">${ch}</span>`;
-        }).join("")
-      ).join("<br/>");
+      setTimeout(() => splash.classList.add("gone"), 560);
     }
 
     function enterIntroView(showNotice) {
       document.body.style.backgroundColor = "#090b10";
-      setAmbientOrbs("#4f46e5", "#0ea5e9", "#ec4899");
-      showView("intro-view");
-      animateHeroTitle();
-      if (showNotice) {
-        showToastMsg("验证成功，欢迎开启灵魂漫游");
-      }
-    }
+      document.documentElement.style.setProperty("--accent", "#d4b483");
+      document.documentElement.style.setProperty("--accent-soft", "rgba(212, 180, 131, 0.16)");
+      setAmbientOrbs("#3b4c7a", "#8c6244", "#2f5d50");
 
-    function applyResultTheme(data) {
-      const t = data.theme;
-      if (!t) return;
-      document.body.style.backgroundColor = t.bodyBg;
-      setAmbientOrbs(data.orb1, data.orb2, data.orb3);
-
-      const posterEl = document.getElementById("result-poster");
-      posterEl.style.borderColor = t.cardBorder;
-      posterEl.style.boxShadow = `0 24px 64px rgba(${t.vignetteRgb}, 0.72), 0 0 0 1px ${t.cardBorder}`;
-
-      const vignette = document.getElementById("poster-vignette");
-      vignette.style.background = `linear-gradient(180deg, rgba(${t.vignetteRgb}, 0.74) 0%, rgba(${t.vignetteRgb}, 0.16) 24%, rgba(${t.vignetteRgb}, 0.04) 48%, rgba(${t.vignetteRgb}, 0.66) 69%, rgba(${t.vignetteRgb}, 0.96) 100%)`;
-
-      const frameLine = document.getElementById("poster-frame-line");
-      if (frameLine) frameLine.style.borderColor = t.pillBorder;
-
-      const badge = document.getElementById("res-persona-title");
-      badge.style.background = t.badgeBg;
-      badge.style.borderColor = t.badgeBorder;
-
-      const pantoneCard = document.getElementById("res-pantone-card");
-      if (pantoneCard) {
-        pantoneCard.style.background = t.quoteBg;
-        pantoneCard.style.borderColor = t.pillBorder;
+      const saved = loadLocalState();
+      const nickInput = document.getElementById("intro-nickname");
+      if (saved && saved.nickname && !nickInput.value) {
+        nickInput.value = saved.nickname;
+        userNickname = saved.nickname;
       }
 
-      const quoteEl = document.getElementById("res-quote");
-      quoteEl.style.background = t.quoteBg;
-      quoteEl.style.borderLeftColor = data.accent;
-
-      const hiddenEl = document.getElementById("res-hidden");
-      hiddenEl.style.background = t.hiddenBg;
-      hiddenEl.style.borderColor = t.pillBorder;
-
-      const detailCard = document.getElementById("result-detail-card");
-      detailCard.style.background = t.cardBg;
-      detailCard.style.borderColor = t.cardBorder;
-      detailCard.style.boxShadow = `0 20px 50px rgba(${t.vignetteRgb}, 0.55)`;
-
-      document.getElementById("detail-title-profile").style.color = t.highlightText;
-      document.getElementById("detail-title-chart").style.color = t.highlightText;
-
-      ["rx-good-card", "rx-bad-card"].forEach(id => {
-        const el = document.getElementById(id);
-        el.style.background = t.rxBg;
-        el.style.borderColor = t.pillBorder;
-      });
-
-      ["save-poster-btn", "download-poster-btn"].forEach(id => {
-        const btn = document.getElementById(id);
-        if (btn) {
-          btn.style.background = t.btnGradient;
-          btn.style.boxShadow = t.btnShadow;
+      const banner = document.getElementById("resume-banner");
+      const bannerText = document.getElementById("resume-banner-text");
+      const bannerBtn = document.getElementById("resume-banner-btn");
+      if (saved) {
+        const answeredCount = saved.answers.filter(Boolean).length;
+        if (saved.completed && answeredCount === questions.length) {
+          banner.classList.remove("hidden");
+          bannerText.textContent = "你已生成过一份专属城市档案";
+          bannerBtn.textContent = "查看上次结果";
+          bannerBtn.onclick = () => {
+            answers = saved.answers.slice();
+            userNickname = (document.getElementById("intro-nickname").value || saved.nickname || "").trim();
+            currentResult = window.SOUL_ENGINE.evaluateResult(answers, userNickname);
+            enterResultReport();
+          };
+        } else if (answeredCount > 0 && answeredCount < questions.length) {
+          banner.classList.remove("hidden");
+          bannerText.textContent = `上次已作答 ${answeredCount} / ${questions.length} 题`;
+          bannerBtn.textContent = "继续答题";
+          bannerBtn.onclick = () => resumeSavedQuiz(saved);
+        } else {
+          banner.classList.add("hidden");
         }
-      });
-    }
-
-    function setAmbientOrbs(c1, c2, c3) {
-      document.getElementById("orb1").style.background = c1;
-      document.getElementById("orb2").style.background = c2;
-      if (c3) document.getElementById("orb3").style.background = c3;
-    }
-
-    /* ========= 答题逻辑 ========= */
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
+      } else {
+        banner.classList.add("hidden");
       }
-      return a;
+
+      showView("intro-view");
+      if (showNotice) showToast("验证成功，欢迎开启灵魂漫游");
     }
 
-    function initQuestions() {
-      shuffledQuestions = rawQuestions.map(item => ({
-        c: item.c,
-        q: item.q,
-        o: shuffle(item.o)
-      }));
+    function backToIntro() {
+      enterIntroView(false);
     }
 
-    function showView(id) {
-      ["gate-view", "intro-view", "chapter-view", "quiz-view", "loading-view", "result-view"].forEach(v => {
-        document.getElementById(v).classList.add("hidden");
-      });
-      document.body.classList.toggle("quiz-mode", id === "quiz-view");
-      const el = document.getElementById(id);
-      el.classList.remove("hidden");
-      el.style.animation = "none";
-      void el.offsetWidth;
-      el.style.animation = "fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1)";
-      window.scrollTo(0, 0);
-    }
-
-    function startTest() {
+    /* ========= 5. 答题流程（零跳动 + 防连点 + 本地进度保存） ========= */
+    function startFreshTest() {
+      userNickname = (document.getElementById("intro-nickname").value || "").trim().slice(0, 10);
       isAdvancing = false;
-      initQuestions();
       currentIndex = 0;
-      answers = new Array(rawQuestions.length).fill(null);
+      answers = new Array(questions.length).fill(null);
       lastChapterShown = 0;
+      saveLocalState(false);
       checkChapterAndRender(false);
     }
 
-    function checkChapterAndRender(animateSlide) {
-      const q = shuffledQuestions[currentIndex];
+    function resumeSavedQuiz(saved) {
+      userNickname = (document.getElementById("intro-nickname").value || saved.nickname || "").trim().slice(0, 10);
+      answers = saved.answers.slice();
+      const firstUnanswered = answers.findIndex(a => !a);
+      currentIndex = firstUnanswered >= 0 ? firstUnanswered : Math.min(saved.currentIndex || 0, questions.length - 1);
+      lastChapterShown = questions[currentIndex].c;
+      isAdvancing = false;
+      renderQuestion(false);
+      showView("quiz-view");
+    }
+
+    function checkChapterAndRender(animateFade) {
+      const q = questions[currentIndex];
       const ch = chapters.find(item => item.id === q.c);
-      if (ch) {
-        setAmbientOrbs(ch.orb1, ch.orb2, ch.orb3);
-      }
+      if (ch) setAmbientOrbs(ch.orb1, ch.orb2, ch.orb3);
       if (q.c > lastChapterShown) {
         lastChapterShown = q.c;
         document.getElementById("chapter-num").textContent = ch.num;
@@ -2886,7 +2378,7 @@
         document.getElementById("chapter-sub").textContent = ch.sub;
         showView("chapter-view");
       } else {
-        renderQuestion(animateSlide);
+        renderQuestion(animateFade);
         if (document.getElementById("quiz-view").classList.contains("hidden")) {
           showView("quiz-view");
         }
@@ -2899,10 +2391,10 @@
       showView("quiz-view");
     }
 
-    function renderQuestion(animateSlide) {
+    function renderQuestion(animateFade) {
       const stage = document.getElementById("question-stage");
-      const q = shuffledQuestions[currentIndex];
-      const total = shuffledQuestions.length;
+      const q = questions[currentIndex];
+      const total = questions.length;
       const pct = Math.round((currentIndex / total) * 100);
 
       document.getElementById("q-counter").textContent = `第 ${currentIndex + 1} / ${total} 题`;
@@ -2919,21 +2411,20 @@
 
       q.o.forEach((opt, idx) => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "option-btn";
-        if (answers[currentIndex] === opt.k) {
-          btn.classList.add("selected");
-        }
+        if (answers[currentIndex] === opt.id) btn.classList.add("selected");
         btn.innerHTML = `<span class="opt-letter">${labels[idx]}</span><span>${opt.t}</span>`;
-        btn.onclick = (ev) => selectOption(opt.k, btn, ev);
+        btn.onclick = ev => selectOption(opt.id, btn, ev);
         list.appendChild(btn);
       });
 
       document.getElementById("prev-btn").disabled = currentIndex === 0;
 
-      stage.classList.remove("slide-out-left", "slide-in-right");
-      if (animateSlide) {
+      stage.classList.remove("fade-out", "fade-in");
+      if (animateFade) {
         void stage.offsetWidth;
-        stage.classList.add("slide-in-right");
+        stage.classList.add("fade-in");
       }
     }
 
@@ -2941,925 +2432,523 @@
       const rect = btnEl.getBoundingClientRect();
       const dot = document.createElement("span");
       dot.className = "ripple-dot";
-      const size = Math.max(rect.width, rect.height) * 0.45;
+      const size = Math.max(rect.width, rect.height) * 0.42;
       dot.style.width = dot.style.height = `${size}px`;
       const cx = (ev && ev.clientX ? ev.clientX - rect.left : rect.width / 2) - size / 2;
       const cy = (ev && ev.clientY ? ev.clientY - rect.top : rect.height / 2) - size / 2;
       dot.style.left = `${cx}px`;
       dot.style.top = `${cy}px`;
       btnEl.appendChild(dot);
-      setTimeout(() => dot.remove(), 460);
+      setTimeout(() => dot.remove(), 440);
     }
 
-    function selectOption(key, btnEl, ev) {
+    function selectOption(optId, btnEl, ev) {
       if (isAdvancing) return;
       isAdvancing = true;
-      answers[currentIndex] = key;
+      answers[currentIndex] = optId;
+      saveLocalState(false);
+
       if (currentIndex === 10 || currentIndex === 13 || currentIndex === 16 || currentIndex === 19 || currentIndex === 22) {
         preloadPredictedCities();
       }
+
       document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
       btnEl.classList.add("selected");
       spawnRipple(btnEl, ev);
 
       setTimeout(() => {
-        if (currentIndex < shuffledQuestions.length - 1) {
-          const nextChapter = shuffledQuestions[currentIndex + 1].c;
+        if (currentIndex < questions.length - 1) {
+          const nextChapter = questions[currentIndex + 1].c;
           if (nextChapter > lastChapterShown) {
             currentIndex++;
             checkChapterAndRender(false);
             isAdvancing = false;
           } else {
             const stage = document.getElementById("question-stage");
-            stage.classList.add("slide-out-left");
+            stage.classList.add("fade-out");
             setTimeout(() => {
               currentIndex++;
               checkChapterAndRender(true);
               isAdvancing = false;
-            }, 150);
+            }, 145);
           }
         } else {
           document.getElementById("progress-percent").textContent = "100%";
           document.getElementById("progress-fill").style.width = "100%";
-          showLoadingAndResult();
+          saveLocalState(true);
+          startRevealRitual();
         }
-      }, 170);
+      }, 165);
     }
 
     function prevQuestion() {
-      if (isAdvancing) return;
-      if (currentIndex > 0) {
-        currentIndex--;
-        const ch = chapters.find(item => item.id === shuffledQuestions[currentIndex].c);
-        if (ch) setAmbientOrbs(ch.orb1, ch.orb2, ch.orb3);
-        renderQuestion(false);
+      if (isAdvancing || currentIndex <= 0) return;
+      currentIndex--;
+      const ch = chapters.find(item => item.id === questions[currentIndex].c);
+      if (ch) setAmbientOrbs(ch.orb1, ch.orb2, ch.orb3);
+      renderQuestion(false);
+    }
+
+    /* ========= 6. 3.5 秒可跳过结果揭晓仪式 ========= */
+    function clearRevealTimers() {
+      revealTimers.forEach(clearTimeout);
+      revealTimers = [];
+    }
+
+    function applyCityTheme(city) {
+      const t = city.theme;
+      document.body.style.backgroundColor = t.bodyBg;
+      document.documentElement.style.setProperty("--accent", t.accent);
+      document.documentElement.style.setProperty("--accent-soft", t.accentSoft);
+      setAmbientOrbs(t.orb1, t.orb2, t.orb3);
+    }
+
+    function startRevealRitual() {
+      clearRevealTimers();
+      isAdvancing = false;
+      currentResult = window.SOUL_ENGINE.evaluateResult(answers, userNickname);
+      const primary = currentResult.primary;
+
+      applyCityTheme(primary);
+      preloadCityImages(primary.id);
+      // 仪式期间顺手提前合成第 1 张海报
+      posterCache = {};
+      posterRenderToken++;
+      const tok = posterRenderToken;
+      ensurePoster(0, tok);
+
+      const bgBlur = document.getElementById("reveal-bg-blur");
+      bgBlur.style.backgroundImage = `url('${primary.heroImg}')`;
+      bgBlur.classList.remove("visible", "clear");
+
+      document.getElementById("reveal-loading-phase").classList.remove("hidden");
+      document.getElementById("reveal-unveil-phase").classList.add("hidden");
+      const phaseText = document.getElementById("reveal-phase-text");
+      phaseText.textContent = "正在收集你散落的情绪碎片……";
+
+      document.getElementById("reveal-en").textContent = primary.en;
+      document.getElementById("reveal-city").textContent = primary.name;
+      document.getElementById("reveal-archetype").textContent = `「${primary.archetype}」`;
+      document.getElementById("reveal-whisper").textContent = currentResult.oneLiner;
+
+      showView("reveal-view");
+
+      revealTimers.push(setTimeout(() => {
+        bgBlur.classList.add("visible");
+        phaseText.textContent = "正在描绘你的灵魂色谱……";
+      }, 850));
+
+      revealTimers.push(setTimeout(() => {
+        phaseText.textContent = "正在寻找与你同频的城市……";
+      }, 1750));
+
+      revealTimers.push(setTimeout(() => {
+        phaseText.textContent = "已找到属于你的灵魂坐标。";
+      }, 2600));
+
+      revealTimers.push(setTimeout(() => {
+        bgBlur.classList.add("clear");
+        document.getElementById("reveal-loading-phase").classList.add("hidden");
+        document.getElementById("reveal-unveil-phase").classList.remove("hidden");
+      }, 3250));
+    }
+
+    function skipReveal() {
+      clearRevealTimers();
+      enterResultReport();
+    }
+
+    /* ========= 7. 渲染 12 模块深度结果报告与 4 款 1080×1920 海报 ========= */
+    function enterResultReport() {
+      clearRevealTimers();
+      if (!currentResult) {
+        currentResult = window.SOUL_ENGINE.evaluateResult(answers, userNickname);
       }
-    }
+      const res = currentResult;
+      const p = res.primary;
+      const h = res.hidden;
 
-    function showLoadingAndResult() {
-      showView("loading-view");
+      applyCityTheme(p);
+      preloadCityImages(p.id);
 
-      // 立即锁定最终城市并提前预载其全部 5 张背景图，优先将已预载好的随机图排在首屏
-      const { primaryId } = computeCurrentRanking();
-      const targetImages = cityData[primaryId].bgImages;
-      preloadCityImages(primaryId);
-      const shuffled = shuffle(targetImages);
-      const readyList = shuffled.filter(src => preloadedImages[src] && preloadedImages[src].loaded);
-      const pendingList = shuffled.filter(src => !preloadedImages[src] || !preloadedImages[src].loaded);
-      pendingSlideImages = readyList.concat(pendingList);
+      // 按钮主色呼应城市
+      document.getElementById("save-poster-btn").style.background = p.theme.btnGradient;
+      document.getElementById("save-poster-btn").style.color = "#ffffff";
 
-      const firstImgReady = Promise.race([
-        preloadImageUrl(pendingSlideImages[0]),
-        new Promise(r => setTimeout(r, 2400))
-      ]);
+      // 昵称输入框同步
+      document.getElementById("result-nickname-input").value = res.nickname || "";
 
-      const texts = [
-        "汇总 5 个维度的直觉偏好…",
-        "匹配你的灵魂色彩与虚拟人格…",
-        "正在合成专属 9:16 城市海报…"
-      ];
-      let step = 0;
-      const timer = setInterval(() => {
-        step++;
-        if (step < texts.length) {
-          document.getElementById("loading-text").textContent = texts[step];
-        } else {
-          clearInterval(timer);
-          firstImgReady.then(() => renderResult());
-        }
-      }, 520);
-    }
+      // 海报 Tabs
+      const tabsEl = document.getElementById("poster-tabs");
+      tabsEl.innerHTML = window.SOUL_POSTERS.META.map((m, i) =>
+        `<button type="button" class="poster-tab ${i === 0 ? "active" : ""}" onclick="selectPoster(${i})">0${i + 1} ${m.label}</button>`
+      ).join("");
 
-    // 最大余额法：保证 4 维占比整数且严格加和为 100
-    function computeExactPercentages(scores, keys) {
-      const rawSum = keys.reduce((acc, k) => acc + (scores[k] || 0), 0);
-      const out = {};
-      if (rawSum === 0) {
-        const base = Math.floor(100 / keys.length);
-        const rem = 100 - base * keys.length;
-        keys.forEach((k, i) => { out[k] = base + (i < rem ? 1 : 0); });
-        return out;
-      }
-      const raw = keys.map(k => ({ k, v: ((scores[k] || 0) / rawSum) * 100 }));
-      let used = 0;
-      raw.forEach(r => { out[r.k] = Math.floor(r.v); used += out[r.k]; });
-      raw.slice().sort((a, b) => (b.v - Math.floor(b.v)) - (a.v - Math.floor(a.v)))
-        .slice(0, 100 - used)
-        .forEach(r => { out[r.k] += 1; });
-      return out;
-    }
-
-    function renderResult() {
-      const scores = { A: 0, B: 0, C: 0, D: 0 };
-      answers.forEach(k => { if (k) scores[k]++; });
-
-      // 平分兜底（优先第25题与第21题）
-      const tieBreakA = answers[24];
-      const tieBreakB = answers[20];
-
-      const sorted = Object.keys(scores).sort((x, y) => {
-        if (scores[y] !== scores[x]) return scores[y] - scores[x];
-        if (x === tieBreakA) return -1;
-        if (y === tieBreakA) return 1;
-        if (x === tieBreakB) return -1;
-        if (y === tieBreakB) return 1;
-        return 0;
-      });
-
-      const { primaryId, secondaryId } = resolveSoulCities(scores, sorted);
-      const data = cityData[primaryId];
-      const secData = cityData[secondaryId];
-      const total = rawQuestions.length;
-      const pctMap = computeExactPercentages(scores, sorted);
-      const secPct = pctMap[sorted[1]];
-
-      currentResultPayload = { primaryId, secondaryId, data, secData, secPct, scores, sorted };
-      // 使用在加载页已预载并随机排好序的 5 张电影实景图，确保进入结果页首图秒出
-      activeSlideImages = (pendingSlideImages && pendingSlideImages.length === data.bgImages.length)
-        ? pendingSlideImages.slice()
-        : shuffle(data.bgImages);
-      pendingSlideImages = null;
-      currentSlideIndex = 0;
+      currentPosterIdx = 0;
       posterCache = {};
       posterRenderToken++;
       const myToken = posterRenderToken;
+      loadAndShowPoster(0, myToken).then(() => {
+        // 首张海报显示后，后台顺序预合成其余 4 张
+        preSynthesizeOthers(myToken);
+      });
 
-      // 全页面动态应用与测试结果匹配的主题配色
-      applyResultTheme(data);
+      // 02 一句话说透你
+      document.getElementById("res-one-liner").textContent = `“${res.oneLiner}”`;
 
-      // 填充底层 5 图无缝背景轨道（全程仅此轨道滑动，前景完全固定不动）
-      renderBgTracks(activeSlideImages);
-      syncBgTracksPosition(0);
-
-      document.getElementById("res-kicker").textContent = `YOUR SOUL CITY · ${data.codeNo}`;
-      document.getElementById("res-persona-title").textContent = `人格原型 · ${data.personaTitle}`;
-      document.getElementById("res-city").textContent = data.name;
-      document.getElementById("res-color").textContent = data.colorName;
-
-      document.getElementById("res-pantone-strip").innerHTML = data.pantoneChips
-        .map((c, idx) => `<div class="pantone-seg-${idx + 1}" style="background:${c.hex};"></div>`)
-        .join("");
-
-      document.getElementById("res-pantone-codes").innerHTML = data.pantoneChips
-        .map(c => `
-          <div class="pantone-chip">
-            <span class="pantone-dot" style="background:${c.hex};"></span>
-            <div class="pantone-chip-text">
-              <span class="pantone-hex">${c.hex}</span>
-              <span class="pantone-cname">${c.label}</span>
+      // 03 灵魂色谱
+      document.getElementById("res-palette-grid").innerHTML = p.palette.map(item => `
+        <div class="swatch-tile">
+          <div class="swatch-color" style="background:${item.hex};"></div>
+          <div class="swatch-info">
+            <div class="swatch-role">${item.role}</div>
+            <div class="swatch-name-row">
+              <span class="swatch-name">${item.name}</span>
+              <span class="swatch-hex">${item.hex}</span>
             </div>
+            <div class="swatch-meaning">${item.meaning}</div>
           </div>
-        `).join("");
+        </div>
+      `).join("");
 
-      const t = data.theme;
-      document.getElementById("res-keywords").innerHTML = data.keywords
-        .map(k => `<span class="kw-pill" style="background:${t.pillBg};border-color:${t.pillBorder};"># ${k}</span>`)
-        .join("");
-      document.getElementById("res-quote").textContent = data.quote;
-      document.getElementById("res-hidden").innerHTML =
-        `<strong>隐藏底色：</strong>内心深处还藏着 <strong style="color:${t.highlightText};">${secPct}% 的【${secData.name}】</strong>`;
+      // 04 & 05 双面侧写
+      document.getElementById("res-self-outer").innerHTML = `<p>${p.othersSee}</p>`;
+      document.getElementById("res-self-inner").innerHTML = `<p>${p.onlyYouKnow}</p>`;
+      switchSelfTab("outer");
 
-      // 同步克隆固定前景层到全屏放大层（移除所有重复 id）
-      syncLightboxForeground();
+      // 06 隐藏人格
+      document.getElementById("res-hidden-headline").textContent = res.hiddenAnalysis.headline;
+      document.getElementById("res-dual-left").textContent = `${p.name} ${res.dualShare.primaryShare}%`;
+      document.getElementById("res-dual-right").textContent = `隐藏 · ${h.name} ${res.dualShare.hiddenShare}%`;
+      document.getElementById("res-dual-bar-1").style.cssText = `width:${res.dualShare.primaryShare}%;background:${p.theme.accent};`;
+      document.getElementById("res-dual-bar-2").style.cssText = `width:${res.dualShare.hiddenShare}%;background:${h.theme.accent};`;
+      document.getElementById("res-hidden-quote").textContent = `“${res.hiddenAnalysis.contrastQuote}”`;
+      document.getElementById("res-hidden-paragraphs").innerHTML = res.hiddenAnalysis.paragraphs.map(t => `<p>${t}</p>`).join("");
 
-      // 初始化 5 图圆点指示器
-      renderCarouselDots();
-      updateCarouselMeta();
-
-      // 填充深度解析
-      document.getElementById("res-desc").textContent = data.desc;
-      document.getElementById("res-good").textContent = data.good;
-      document.getElementById("res-bad").textContent = data.bad;
-
-      const barsContainer = document.getElementById("bars-container");
-      barsContainer.innerHTML = "";
-      sorted.forEach(k => {
-        const pct = pctMap[k];
-        const row = document.createElement("div");
-        row.className = "bar-row";
-        row.innerHTML = `
-          <div class="bar-label-row">
-            <span>${dimensionMeta[k].label}</span>
-            <span>${pct}%</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" data-pct="${pct}" style="background:${dimensionMeta[k].barColor};"></div>
+      // 8 维倾向分布（默认折叠，避免信息过载）
+      document.getElementById("res-dim-list").classList.add("hidden");
+      document.getElementById("dim-toggle-btn").textContent = "查看 8 维倾向分布（基于 25 题作答） ▾";
+      document.getElementById("res-dim-list").innerHTML = res.dims.map(d => {
+        const meta = res.dimMeta[d];
+        const v = res.scores[d];
+        return `
+          <div>
+            <div class="dim-row-head">
+              <span>${meta.name}（${meta.low} ← → ${meta.high}）</span>
+              <span>${v}</span>
+            </div>
+            <div class="dim-track"><div class="dim-fill" style="width:${v}%;background:${meta.color};"></div></div>
           </div>
         `;
-        barsContainer.appendChild(row);
-      });
+      }).join("");
 
-      currentResultSummary = `我刚测出骨子里住着【${data.name}】· 专属人格【${data.personaTitle}】（隐藏底色：${secPct}% 的【${secData.name}】）——${data.quote} 你也来测测看？`;
+      // 07 亲密关系
+      const rel = p.relationship;
+      document.getElementById("res-rel-grid").innerHTML = [
+        { label: "你如何表达喜欢", text: rel.express },
+        { label: "你希望被怎样对待", text: rel.need },
+        { label: "什么行为容易让你失望", text: rel.disappoint },
+        { label: "你最舒服的相处方式", text: rel.comfort }
+      ].map(item => `
+        <div class="rel-item">
+          <div class="rel-label">${item.label}</div>
+          <div class="rel-text">${item.text}</div>
+        </div>
+      `).join("");
+
+      // 08 疲惫时刻
+      document.getElementById("res-fatigue").innerHTML = `<p>${res.fatigueText}</p>`;
+
+      // 09 恢复指南
+      document.getElementById("res-recovery-list").innerHTML = p.recoveryGuide.map((step, i) => `
+        <li>
+          <span class="guide-num">0${i + 1}</span>
+          <span>${step}</span>
+        </li>
+      `).join("");
+
+      // 10 为什么是这座城市
+      document.getElementById("res-why-title").textContent = `为什么偏偏是${p.name}`;
+      document.getElementById("res-why-body").innerHTML = `<p>${p.whyCity}</p>`;
+
+      // 11 同频与互补 + 城市配对器
+      document.getElementById("res-resonant-name").textContent = res.resonantCity.name;
+      document.getElementById("res-resonant-sub").textContent = res.resonantCity.archetype;
+      document.getElementById("res-complement-name").textContent = res.complementCity.name;
+      document.getElementById("res-complement-sub").textContent = res.complementCity.archetype;
+
+      const sel = document.getElementById("pairing-city-select");
+      sel.innerHTML = Object.values(cities).map(c =>
+        `<option value="${c.id}" ${c.id === res.resonantCity.id ? "selected" : ""}>朋友的城市：${c.name}（${c.archetype}）</option>`
+      ).join("");
+      renderCityPairing();
+
+      // 12 城市来信
+      renderLetterModule();
+
+      // 分享文案
+      selectShareStyle("poetic");
 
       showView("result-view");
+    }
 
-      // 确保结果容器可见后立刻锁定 9:16 设计稿缩放比例与背景轨道像素尺寸
-      layoutPosterStages();
+    function renderLetterModule() {
+      if (!currentResult) return;
+      const p = currentResult.primary;
+      const nick = currentResult.nickname;
+      document.getElementById("res-letter-en").textContent = `A LETTER FROM ${p.en} · ${p.no}`;
+      document.getElementById("res-letter-title").textContent = nick ? `写给 ${nick} 的${p.name}来信` : `来自${p.name}的一封信`;
+      let body = p.letter;
+      if (nick) body = body.replace(/^亲爱的[^：:]+[：:]/, `亲爱的 ${nick}：`);
+      document.getElementById("res-letter-body").textContent = body;
+    }
 
-      // 立即后台静默自动合成第 1 张（随机选出）高清海报，并预合成其余 4 张供随时秒存
-      ensurePosterSynthesized(0, myToken).then(url => {
-        if (myToken !== posterRenderToken || !url) return;
-        preRenderRemainingSlides(myToken);
+    function applyResultNickname() {
+      if (!currentResult) return;
+      const val = (document.getElementById("result-nickname-input").value || "").trim().slice(0, 10);
+      userNickname = val;
+      currentResult.nickname = val;
+      currentResult.shareCaptions = window.SOUL_ENGINE.buildShareCaptions(
+        currentResult.primary, currentResult.hidden, currentResult.dualShare, val
+      );
+      saveLocalState(true);
+      renderLetterModule();
+      selectShareStyle(currentShareStyle);
+      posterCache = {};
+      posterRenderToken++;
+      const tok = posterRenderToken;
+      loadAndShowPoster(currentPosterIdx, tok).then(() => preSynthesizeOthers(tok));
+      showToast(val ? `已为海报与来信署名「${val}」` : "已清除署名并刷新海报");
+    }
+
+    function switchSelfTab(which) {
+      document.getElementById("tab-outer").classList.toggle("active", which === "outer");
+      document.getElementById("tab-inner").classList.toggle("active", which === "inner");
+      document.getElementById("res-self-outer").classList.toggle("hidden", which !== "outer");
+      document.getElementById("res-self-inner").classList.toggle("hidden", which !== "inner");
+    }
+
+    function toggleDimPanel() {
+      const list = document.getElementById("res-dim-list");
+      const btn = document.getElementById("dim-toggle-btn");
+      const hidden = list.classList.toggle("hidden");
+      btn.textContent = hidden ? "查看 8 维倾向分布（基于 25 题作答） ▾" : "收起 8 维倾向分布 ▴";
+    }
+
+    function renderCityPairing() {
+      if (!currentResult) return;
+      const otherId = document.getElementById("pairing-city-select").value;
+      const pair = window.SOUL_ENGINE.generateCityPairing(currentResult.primary, cities[otherId]);
+      if (!pair) return;
+      document.getElementById("pairing-output").innerHTML = `
+        <span class="pairing-badge">${pair.title} · ${pair.badge}</span>
+        <p><strong style="color:#fff;">同频之处：</strong>${pair.resonance}</p>
+        <p style="margin-top:8px;"><strong style="color:#fff;">有趣反差：</strong>${pair.contrast}</p>
+        <p style="margin-top:8px;"><strong style="color:#fff;">适合一起做的事：</strong>${pair.activities.join("；")}。</p>
+        <div class="pairing-quote">${pair.quote}</div>
+      `;
+    }
+
+    function selectShareStyle(style) {
+      if (!currentResult) return;
+      currentShareStyle = style;
+      document.querySelectorAll(".share-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.style === style);
       });
-
-      // 柱状图动态增长
-      setTimeout(() => {
-        document.querySelectorAll(".bar-fill").forEach(el => {
-          el.style.width = el.getAttribute("data-pct") + "%";
-        });
-      }, 220);
+      const item = currentResult.shareCaptions[style];
+      document.getElementById("share-caption-box").textContent = item ? item.text : "";
     }
 
-    /* ========= 9:16 固定设计稿等比缩放 + 显式像素背景轨道（彻底修复 iOS 微信不显示图片与比例失调） ========= */
-    const DESIGN_W = 420;
-    const DESIGN_H = 747;
-
-    function layoutPosterStages() {
-      const count = activeSlideImages.length || 5;
-
-      // 1. 主海报容器与 420×747 设计稿等比缩放
-      const mainStage = document.getElementById("result-poster");
-      const mainScaler = document.getElementById("poster-design-scaler");
-      const mainTrack = document.getElementById("poster-bg-track");
-      if (mainStage && mainScaler && mainTrack) {
-        const w = Math.round(mainStage.clientWidth || Math.min(window.innerWidth - 40, 440));
-        const h = Math.round((w * DESIGN_H) / DESIGN_W);
-        mainStage.style.height = `${h}px`;
-        mainStage.dataset.slideW = String(w);
-        mainScaler.style.transform = `scale(${w / DESIGN_W})`;
-        mainTrack.style.width = `${w * count}px`;
-        mainTrack.style.height = `${h}px`;
-        mainTrack.querySelectorAll(".bg-slide-item").forEach(img => {
-          img.style.width = `${w}px`;
-          img.style.height = `${h}px`;
-        });
-      }
-
-      // 2. 全屏放大容器与 420×747 设计稿等比缩放
-      const lbStage = document.getElementById("lightbox-stage");
-      const lbScaler = document.getElementById("lightbox-design-scaler");
-      const lbTrack = document.getElementById("lightbox-bg-track");
-      if (lbStage && lbScaler && lbTrack) {
-        const vw = window.innerWidth || 390;
-        const vh = window.innerHeight || 844;
-        const maxH = Math.round(vh * 0.80);
-        const maxW = Math.round(vw * 0.92);
-        const lbW = Math.min(maxW, Math.round((maxH * DESIGN_W) / DESIGN_H));
-        const lbH = Math.round((lbW * DESIGN_H) / DESIGN_W);
-        lbStage.style.width = `${lbW}px`;
-        lbStage.style.height = `${lbH}px`;
-        lbStage.dataset.slideW = String(lbW);
-        lbScaler.style.transform = `scale(${lbW / DESIGN_W})`;
-        lbTrack.style.width = `${lbW * count}px`;
-        lbTrack.style.height = `${lbH}px`;
-        lbTrack.querySelectorAll(".bg-slide-item").forEach(img => {
-          img.style.width = `${lbW}px`;
-          img.style.height = `${lbH}px`;
-        });
-      }
-
-      syncBgTracksPosition(0);
-    }
-
-    function renderBgTracks(images) {
-      const html = images
-        .map((src, i) => `<img class="bg-slide-item" src="${src}" alt="" loading="eager" ${i === 0 ? 'fetchpriority="high"' : ""} decoding="async" draggable="false" />`)
-        .join("");
-      const mainTrack = document.getElementById("poster-bg-track");
-      const lbTrack = document.getElementById("lightbox-bg-track");
-      if (mainTrack) mainTrack.innerHTML = html;
-      if (lbTrack) lbTrack.innerHTML = html;
-      layoutPosterStages();
-    }
-
-    function syncBgTracksPosition(dragOffsetPx = 0, activeTrackEl = null) {
-      const mainStage = document.getElementById("result-poster");
-      const mainTrack = document.getElementById("poster-bg-track");
-      if (mainStage && mainTrack) {
-        const w = Number(mainStage.dataset.slideW) || Math.round(mainStage.clientWidth) || 350;
-        const x = -currentSlideIndex * w + (activeTrackEl === mainTrack ? dragOffsetPx : 0);
-        mainTrack.style.transform = `translate3d(${x}px, 0, 0)`;
-      }
-
-      const lbStage = document.getElementById("lightbox-stage");
-      const lbTrack = document.getElementById("lightbox-bg-track");
-      if (lbStage && lbTrack) {
-        const w = Number(lbStage.dataset.slideW) || Math.round(lbStage.clientWidth) || 350;
-        const x = -currentSlideIndex * w + (activeTrackEl === lbTrack ? dragOffsetPx : 0);
-        lbTrack.style.transform = `translate3d(${x}px, 0, 0)`;
+    function copyTextSafe(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
       }
     }
 
-    function syncLightboxForeground() {
-      const mainVignette = document.getElementById("poster-vignette");
-      const lbVignette = document.getElementById("lightbox-vignette");
-      if (mainVignette && lbVignette) {
-        lbVignette.style.background = mainVignette.style.background;
-      }
-
-      const mainFrame = document.getElementById("poster-frame-line");
-      const lbFrame = document.getElementById("lightbox-frame-line");
-      if (mainFrame && lbFrame) {
-        lbFrame.style.borderColor = mainFrame.style.borderColor;
-      }
-
-      const mainStage = document.getElementById("result-poster");
-      const lbStage = document.getElementById("lightbox-stage");
-      if (mainStage && lbStage) {
-        lbStage.style.borderColor = mainStage.style.borderColor;
-      }
-
-      const mainOverlay = document.getElementById("poster-fixed-overlay");
-      const lbOverlay = document.getElementById("lightbox-fixed-overlay");
-      if (mainOverlay && lbOverlay) {
-        lbOverlay.innerHTML = "";
-        Array.from(mainOverlay.childNodes).forEach(node => {
-          const clone = node.cloneNode(true);
-          if (clone.nodeType === 1) {
-            clone.removeAttribute("id");
-            clone.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
-          }
-          lbOverlay.appendChild(clone);
-        });
-      }
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(okMsg); } catch (_) { showToast("请长按上方文字手动复制"); }
+      document.body.removeChild(ta);
     }
 
-    function renderCarouselDots() {
-      const dotsEl = document.getElementById("carousel-dots");
-      const accent = currentResultPayload ? currentResultPayload.data.accent : "#ffffff";
-      dotsEl.innerHTML = activeSlideImages.map((_, idx) =>
-        `<button type="button" class="carousel-dot ${idx === currentSlideIndex ? "active" : ""}" style="${idx === currentSlideIndex ? "background:" + accent : ""}" aria-label="切换到第 ${idx + 1} 张背景" onclick="goToSlide(${idx})"></button>`
-      ).join("");
+    function copyCurrentShareCaption() {
+      const txt = document.getElementById("share-caption-box").textContent;
+      if (txt) copyTextSafe(txt, "已复制专属分享文案");
     }
 
-    function updateCarouselMeta() {
-      const total = activeSlideImages.length || 5;
-      const cur = currentSlideIndex + 1;
-      document.getElementById("carousel-counter").textContent = `${cur} / ${total} · 左右滑动换背景 · 点击放大`;
-      document.getElementById("lightbox-counter").textContent = `${cur} / ${total}`;
-      renderCarouselDots();
+    function copyPromptText(btnEl) {
+      const txt = btnEl.textContent.replace(/^[“"]|[”"]$/g, "");
+      copyTextSafe(txt, "已复制话题，快发给朋友聊聊吧");
     }
 
-    async function preRenderRemainingSlides(token) {
-      for (let i = 1; i < activeSlideImages.length; i++) {
+    /* ========= 8. 4 款 1080×1920 高清海报合成、滑动切换、全屏与保存 ========= */
+    async function ensurePoster(idx, token) {
+      if (!currentResult) return null;
+      if (posterCache[idx]) return posterCache[idx];
+      const dataUrl = await window.SOUL_POSTERS.renderPoster(idx, currentResult, preloadImageUrl);
+      if (token !== posterRenderToken) return null;
+      posterCache[idx] = dataUrl;
+      return dataUrl;
+    }
+
+    async function loadAndShowPoster(idx, token) {
+      const total = window.SOUL_POSTERS.META.length;
+      currentPosterIdx = idx;
+      const meta = window.SOUL_POSTERS.META[idx];
+      document.querySelectorAll(".poster-tab").forEach((b, i) => b.classList.toggle("active", i === idx));
+      document.getElementById("poster-caption-label").textContent = `0${idx + 1} / 0${total} · ${meta.label}`;
+      document.getElementById("lightbox-counter").textContent = `${idx + 1} / ${total} · ${meta.label} · 轻点任意处退出`;
+
+      const mask = document.getElementById("poster-loading-mask");
+      const imgEl = document.getElementById("poster-preview-img");
+      const lbImg = document.getElementById("lightbox-img");
+
+      if (!posterCache[idx]) mask.classList.remove("hidden");
+      const url = await ensurePoster(idx, token);
+      if (token !== posterRenderToken || !url) return;
+
+      imgEl.src = url;
+      lbImg.src = url;
+      mask.classList.add("hidden");
+    }
+
+    async function preSynthesizeOthers(token) {
+      const total = window.SOUL_POSTERS.META.length;
+      for (let i = 0; i < total; i++) {
         if (token !== posterRenderToken) return;
-        await ensurePosterSynthesized(i, token);
+        if (!posterCache[i]) await ensurePoster(i, token);
       }
     }
 
-    function stepSlide(delta) {
-      if (!activeSlideImages.length) return;
-      const total = activeSlideImages.length;
-      const nextIdx = (currentSlideIndex + delta + total) % total;
-      goToSlide(nextIdx);
+    function selectPoster(idx) {
+      loadAndShowPoster(idx, posterRenderToken);
     }
 
-    async function goToSlide(idx) {
-      if (!currentResultPayload || idx === currentSlideIndex) {
-        syncBgTracksPosition(0);
-        return;
-      }
-      const myToken = posterRenderToken;
-      currentSlideIndex = idx;
-      updateCarouselMeta();
-
-      // 仅移动最底层的 5 图背景轨道，前景 UI 全程纹丝不动
-      syncBgTracksPosition(0);
-
-      if (!posterCache[idx]) {
-        ensurePosterSynthesized(idx, myToken);
-      }
+    function stepPoster(delta) {
+      const total = window.SOUL_POSTERS.META.length;
+      const next = (currentPosterIdx + delta + total) % total;
+      loadAndShowPoster(next, posterRenderToken);
     }
 
-    async function openPosterFullscreen() {
-      if (!currentResultPayload) return;
-      syncLightboxForeground();
-      layoutPosterStages();
-
-      document.getElementById("lightbox-counter").textContent = `${currentSlideIndex + 1} / ${activeSlideImages.length}`;
+    function openLightbox() {
+      const lb = document.getElementById("fullscreen-lightbox");
+      const url = posterCache[currentPosterIdx];
+      if (url) document.getElementById("lightbox-img").src = url;
       isLightboxOpen = true;
       lightboxOpenedAt = Date.now();
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
       document.body.classList.add("lightbox-open");
-      document.getElementById("fullscreen-lightbox").classList.add("open");
     }
 
-    function closePosterFullscreen() {
-      if (!isLightboxOpen) return;
+    function closeLightbox() {
+      const lb = document.getElementById("fullscreen-lightbox");
       isLightboxOpen = false;
-      document.getElementById("fullscreen-lightbox").classList.remove("open");
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
       document.body.classList.remove("lightbox-open");
     }
 
-    async function openSaveImageSheet() {
-      if (!currentResultPayload) return;
-      const myToken = posterRenderToken;
-      const backdrop = document.getElementById("save-sheet-backdrop");
-      const imgEl = document.getElementById("save-sheet-img");
-      const dlBtn = document.getElementById("save-sheet-dl-btn");
-      if (currentResultPayload.data.theme) {
-        dlBtn.style.background = currentResultPayload.data.theme.btnGradient;
-        dlBtn.style.boxShadow = currentResultPayload.data.theme.btnShadow;
-      }
-
-      let url = posterCache[currentSlideIndex];
+    async function openSaveSheet() {
+      const url = await ensurePoster(currentPosterIdx, posterRenderToken);
       if (!url) {
-        showToastMsg("正在生成高清原图…");
-        url = await ensurePosterSynthesized(currentSlideIndex, myToken);
-      }
-      if (!url || myToken !== posterRenderToken) {
-        showToastMsg("海报合成失败，请稍后重试");
+        showToast("海报生成中，请稍候重试");
         return;
       }
-      imgEl.src = url;
-      backdrop.classList.add("open");
+      document.getElementById("save-sheet-img").src = url;
+      document.getElementById("save-sheet-backdrop").classList.add("open");
     }
 
-    function closeSaveImageSheet() {
+    function closeSaveSheet() {
       document.getElementById("save-sheet-backdrop").classList.remove("open");
     }
 
-    /* ========= 统一触摸 & 鼠标左右滑动 + 防误触轻点控制器（仅驱动底层背景轨道） ========= */
-    function bindSwipeAndTap(containerEl, bgTrackEl, { onTap, onPrev, onNext, isIgnoredTarget }) {
-      let startX = 0;
-      let startY = 0;
-      let curX = 0;
-      let curY = 0;
-      let dragging = false;
-      let pointerDown = false;
-      let isHorizontal = null;
-      let lastTouchTime = 0;
-
-      function start(x, y, target) {
-        if (isIgnoredTarget && isIgnoredTarget(target)) return false;
-        startX = curX = x;
-        startY = curY = y;
-        dragging = false;
-        pointerDown = true;
-        isHorizontal = null;
-        return true;
-      }
-
-      function move(x, y, preventScrollFn) {
-        if (!pointerDown) return;
-        curX = x;
-        curY = y;
-        const dx = curX - startX;
-        const dy = curY - startY;
-
-        if (isHorizontal === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
-          isHorizontal = Math.abs(dx) > Math.abs(dy) * 1.15;
-        }
-
-        if (isHorizontal) {
-          dragging = true;
-          if (preventScrollFn) preventScrollFn();
-          bgTrackEl.classList.add("dragging");
-          const total = activeSlideImages.length || 5;
-          const isOverStart = currentSlideIndex === 0 && dx > 0;
-          const isOverEnd = currentSlideIndex === total - 1 && dx < 0;
-          const dampedDx = (isOverStart || isOverEnd) ? dx * 0.3 : dx;
-          syncBgTracksPosition(dampedDx, bgTrackEl);
-        }
-      }
-
-      function end() {
-        if (!pointerDown) return;
-        pointerDown = false;
-        const dx = curX - startX;
-        const dy = curY - startY;
-        const dist = Math.hypot(dx, dy);
-
-        bgTrackEl.classList.remove("dragging");
-
-        if (dragging && Math.abs(dx) >= 42) {
-          if (dx < 0) onNext();
-          else onPrev();
-        } else {
-          syncBgTracksPosition(0);
-          if (!dragging && dist < 24) {
-            onTap();
-          } else if (dragging && dist < 24) {
-            onTap();
-          }
-        }
-        dragging = false;
-        isHorizontal = null;
-      }
-
-      // 触摸事件（移动端丝滑跟手）
-      containerEl.addEventListener("touchstart", e => {
-        if (e.touches.length !== 1) return;
-        lastTouchTime = Date.now();
-        start(e.touches[0].clientX, e.touches[0].clientY, e.target);
-      }, { passive: true });
-
-      containerEl.addEventListener("touchmove", e => {
-        if (!pointerDown || e.touches.length !== 1) return;
-        move(e.touches[0].clientX, e.touches[0].clientY, () => e.preventDefault());
-      }, { passive: false });
-
-      containerEl.addEventListener("touchend", () => { lastTouchTime = Date.now(); end(); }, { passive: true });
-      containerEl.addEventListener("touchcancel", () => {
-        pointerDown = false;
-        dragging = false;
-        bgTrackEl.classList.remove("dragging");
-        syncBgTracksPosition(0);
-      }, { passive: true });
-
-      // 鼠标事件（桌面端拖拽与点击）
-      containerEl.addEventListener("mousedown", e => {
-        if (e.button !== 0) return;
-        if (Date.now() - lastTouchTime < 600) return;
-        if (start(e.clientX, e.clientY, e.target)) {
-          e.preventDefault();
-        }
-      });
-
-      window.addEventListener("mousemove", e => {
-        if (!pointerDown) return;
-        move(e.clientX, e.clientY);
-      });
-
-      window.addEventListener("mouseup", () => {
-        if (!pointerDown) return;
-        end();
-      });
+    function downloadCurrentPoster() {
+      const url = posterCache[currentPosterIdx];
+      if (!url || !currentResult) return;
+      const meta = window.SOUL_POSTERS.META[currentPosterIdx];
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `灵魂城市_${currentResult.primary.name}_${meta.label}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("已开始下载 1080×1920 高清海报");
     }
 
-    function initPosterInteractions() {
-      const posterStage = document.getElementById("result-poster");
-      const posterBgTrack = document.getElementById("poster-bg-track");
-      bindSwipeAndTap(posterStage, posterBgTrack, {
-        onTap: () => openPosterFullscreen(),
-        onPrev: () => stepSlide(-1),
-        onNext: () => stepSlide(1),
-        isIgnoredTarget: target => !!target.closest(".carousel-arrow")
+    function bindSwipeAndTap(el, { onTap, onPrev, onNext, isIgnored }) {
+      let sx = 0, sy = 0, cx = 0, cy = 0, down = false, lastTouch = 0;
+      const start = (x, y, target) => {
+        if (isIgnored && isIgnored(target)) return false;
+        sx = cx = x; sy = cy = y; down = true; return true;
+      };
+      const move = (x, y) => { if (down) { cx = x; cy = y; } };
+      const end = () => {
+        if (!down) return;
+        down = false;
+        const dx = cx - sx, dy = cy - sy;
+        const dist = Math.hypot(dx, dy);
+        if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          if (dx < 0) onNext(); else onPrev();
+        } else if (dist < 24) {
+          onTap();
+        }
+      };
+
+      el.addEventListener("touchstart", e => {
+        if (e.touches.length !== 1) return;
+        lastTouch = Date.now();
+        start(e.touches[0].clientX, e.touches[0].clientY, e.target);
+      }, { passive: true });
+      el.addEventListener("touchmove", e => {
+        if (down && e.touches.length === 1) move(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      el.addEventListener("touchend", () => { lastTouch = Date.now(); end(); }, { passive: true });
+      el.addEventListener("touchcancel", () => { down = false; }, { passive: true });
+
+      el.addEventListener("mousedown", e => {
+        if (e.button !== 0 || Date.now() - lastTouch < 600) return;
+        start(e.clientX, e.clientY, e.target);
+      });
+      window.addEventListener("mousemove", e => { if (down) move(e.clientX, e.clientY); });
+      window.addEventListener("mouseup", () => { if (down) end(); });
+    }
+
+    function initInteractions() {
+      bindSwipeAndTap(document.getElementById("poster-viewport"), {
+        onTap: () => openLightbox(),
+        onPrev: () => stepPoster(-1),
+        onNext: () => stepPoster(1),
+        isIgnored: t => !!t.closest(".poster-arrow")
       });
 
-      const lightbox = document.getElementById("fullscreen-lightbox");
-      const lightboxBgTrack = document.getElementById("lightbox-bg-track");
-      bindSwipeAndTap(lightbox, lightboxBgTrack, {
-        onTap: () => { if (Date.now() - lightboxOpenedAt > 450) closePosterFullscreen(); },
-        onPrev: () => stepSlide(-1),
-        onNext: () => stepSlide(1),
-        isIgnoredTarget: target => !!target.closest(".lightbox-save-btn")
-      });
-
-      window.addEventListener("resize", () => {
-        if (currentResultPayload) layoutPosterStages();
+      bindSwipeAndTap(document.getElementById("fullscreen-lightbox"), {
+        onTap: () => { if (Date.now() - lightboxOpenedAt > 400) closeLightbox(); },
+        onPrev: () => stepPoster(-1),
+        onNext: () => stepPoster(1),
+        isIgnored: t => !!t.closest(".lightbox-save-btn")
       });
 
       document.addEventListener("keydown", e => {
         if (e.key === "Escape") {
-          if (document.getElementById("save-sheet-backdrop").classList.contains("open")) {
-            closeSaveImageSheet();
-          } else if (isLightboxOpen) {
-            closePosterFullscreen();
-          }
-          return;
+          if (document.getElementById("save-sheet-backdrop").classList.contains("open")) closeSaveSheet();
+          else if (isLightboxOpen) closeLightbox();
+        } else if (isLightboxOpen) {
+          if (e.key === "ArrowLeft") stepPoster(-1);
+          else if (e.key === "ArrowRight") stepPoster(1);
         }
-        if (!isLightboxOpen) return;
-        if (e.key === "ArrowLeft") stepSlide(-1);
-        else if (e.key === "ArrowRight") stepSlide(1);
       });
     }
 
-    /* ========= 2.2 原生 Canvas 9:16 高清电影海报自动合成引擎 (750 x 1334 px) ========= */
-    function loadImageSafe(src) {
-      if (preloadedImages[src]) {
-        if (preloadedImages[src].loaded && preloadedImages[src].img) {
-          return Promise.resolve(preloadedImages[src].img);
-        }
-        return preloadedImages[src].promise.then(img => {
-          if (img) return img;
-          throw new Error("图片加载失败: " + src);
-        });
-      }
-      return preloadImageUrl(src).then(img => {
-        if (img) return img;
-        throw new Error("图片加载失败: " + src);
-      });
-    }
-
-    function drawRoundedRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
-    function wrapCanvasText(ctx, text, maxWidth) {
-      const lines = [];
-      let line = "";
-      for (const ch of text) {
-        const test = line + ch;
-        if (ctx.measureText(test).width > maxWidth && line) {
-          lines.push(line);
-          line = ch;
-        } else {
-          line = test;
-        }
-      }
-      if (line) lines.push(line);
-      return lines;
-    }
-
-    async function ensurePosterSynthesized(slideIndex, token) {
-      if (!currentResultPayload) return "";
-      if (posterCache[slideIndex]) return posterCache[slideIndex];
-
-      try {
-        const { data, secData, secPct } = currentResultPayload;
-        const bgSrc = activeSlideImages[slideIndex] || data.bgImages[0];
-        const W = 750;
-        const H = 1334;
-        const canvas = document.createElement("canvas");
-        canvas.width = W;
-        canvas.height = H;
-        const ctx = canvas.getContext("2d");
-
-        // 1. 底层：人景合一电影感背影摄影 (object-fit: cover) + 真实二维码图
-        const bgImg = await loadImageSafe(bgSrc);
-        if (token !== posterRenderToken) return "";
-
-        const bgRatio = bgImg.width / bgImg.height;
-        const targetRatio = W / H;
-        let sx = 0, sy = 0, sw = bgImg.width, sh = bgImg.height;
-        if (bgRatio > targetRatio) {
-          sw = bgImg.height * targetRatio;
-          sx = (bgImg.width - sw) / 2;
-        } else {
-          sh = bgImg.width / targetRatio;
-          sy = (bgImg.height - sh) / 2;
-        }
-        ctx.drawImage(bgImg, sx, sy, sw, sh, 0, 0, W, H);
-
-        // 2. 中段极致通透的专属城市电影暗调渐层蒙版
-        const t = data.theme;
-        const vRgb = t ? t.vignetteRgb : "8, 11, 18";
-        const grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0.0, `rgba(${vRgb}, 0.78)`);
-        grad.addColorStop(0.24, `rgba(${vRgb}, 0.16)`);
-        grad.addColorStop(0.48, `rgba(${vRgb}, 0.04)`);
-        grad.addColorStop(0.69, `rgba(${vRgb}, 0.70)`);
-        grad.addColorStop(1.0, `rgba(${vRgb}, 0.96)`);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
-
-        // 3. 电影海报极细内框线
-        drawRoundedRect(ctx, 22, 22, W - 44, H - 44, 28);
-        ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.18)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // 4. 顶部信息区（干净利落，把中段电影背影画面完整留白）
-        const pad = 48;
-        const fontStack = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
-
-        // 眉标
-        ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
-        ctx.font = `600 21px ${fontStack}`;
-        ctx.fillText(`YOUR SOUL CITY · ${data.codeNo}`, pad, 86);
-
-        // 右上人格原型胶囊徽章
-        const badgeText = `人格原型 · ${data.personaTitle}`;
-        ctx.font = `600 22px ${fontStack}`;
-        const badgeW = ctx.measureText(badgeText).width + 38;
-        const badgeX = W - pad - badgeW;
-        drawRoundedRect(ctx, badgeX, 56, badgeW, 44, 22);
-        ctx.fillStyle = t ? t.badgeBg : "rgba(255, 255, 255, 0.18)";
-        ctx.fill();
-        ctx.strokeStyle = t ? t.badgeBorder : "rgba(255, 255, 255, 0.34)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(badgeText, badgeX + 19, 86);
-
-        // 主城大标题
-        ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,0.48)";
-        ctx.shadowBlur = 22;
-        ctx.fillStyle = "#ffffff";
-        ctx.font = `800 68px ${fontStack}`;
-        ctx.fillText(data.name, pad, 178);
-        ctx.restore();
-
-        // 关键词标签 pills
-        let kx = pad;
-        let ky = 212;
-        ctx.font = `500 22px ${fontStack}`;
-        data.keywords.forEach(kw => {
-          const label = `# ${kw}`;
-          const kwW = ctx.measureText(label).width + 32;
-          if (kx + kwW > W - pad) {
-            kx = pad;
-            ky += 48;
-          }
-          drawRoundedRect(ctx, kx, ky, kwW, 38, 19);
-          ctx.fillStyle = t ? t.pillBg : "rgba(255, 255, 255, 0.17)";
-          ctx.fill();
-          ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.22)";
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(label, kx + 16, ky + 27);
-          kx += kwW + 12;
-        });
-
-        // 5. 底部核心视觉模块：潘通灵魂色票卡 + 金句 + 隐藏底色 + 真实可扫二维码
-        const boxW = W - pad * 2;
-        ctx.font = `500 27px ${fontStack}`;
-        const quoteLines = wrapCanvasText(ctx, data.quote, boxW - 56);
-        const quoteBoxH = quoteLines.length * 40 + 38;
-        const footerTopY = H - 128;
-        const hiddenH = 60;
-        const hiddenY = footerTopY - hiddenH - 20;
-        const quoteY = hiddenY - quoteBoxH - 16;
-        const pantoneH = 152;
-        const pantoneY = quoteY - pantoneH - 16;
-
-        // 潘通灵魂色票卡片底盒
-        drawRoundedRect(ctx, pad, pantoneY, boxW, pantoneH, 20);
-        ctx.fillStyle = t ? t.quoteBg : "rgba(9, 11, 16, 0.68)";
-        ctx.fill();
-        ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.2)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // 色票标题栏
-        ctx.fillStyle = "rgba(255, 255, 255, 0.68)";
-        ctx.font = `700 18px ${fontStack}`;
-        ctx.fillText("SOUL PALETTE · 灵魂色票", pad + 22, pantoneY + 34);
-        ctx.fillStyle = "#ffffff";
-        ctx.font = `600 21px ${fontStack}`;
-        const colorNameW = ctx.measureText(data.colorName).width;
-        ctx.fillText(data.colorName, pad + boxW - 22 - colorNameW, pantoneY + 34);
-
-        // 3 段式实心圆角色谱条（55% / 28% / 17%）
-        const stripX = pad + 22;
-        const stripY = pantoneY + 50;
-        const stripW = boxW - 44;
-        const stripH = 34;
-        ctx.save();
-        drawRoundedRect(ctx, stripX, stripY, stripW, stripH, 10);
-        ctx.clip();
-        const ratios = [0.55, 0.28, 0.17];
-        let segX = stripX;
-        data.pantoneChips.forEach((chip, i) => {
-          const segW = i === 2 ? stripX + stripW - segX : Math.round(stripW * ratios[i]);
-          ctx.fillStyle = chip.hex;
-          ctx.fillRect(segX, stripY, segW, stripH);
-          segX += segW;
-        });
-        ctx.restore();
-        drawRoundedRect(ctx, stripX, stripY, stripW, stripH, 10);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-
-        // 3 组精准 HEX 色号与色名
-        const colW = stripW / 3;
-        data.pantoneChips.forEach((chip, i) => {
-          const cx = stripX + i * colW;
-          const cy = pantoneY + 114;
-          ctx.beginPath();
-          ctx.arc(cx + 8, cy, 7, 0, Math.PI * 2);
-          ctx.fillStyle = chip.hex;
-          ctx.fill();
-          ctx.strokeStyle = "rgba(255,255,255,0.75)";
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-
-          ctx.fillStyle = "rgba(255,255,255,0.94)";
-          ctx.font = `700 18px ${fontStack}`;
-          ctx.fillText(chip.hex, cx + 22, cy - 2);
-          ctx.fillStyle = "rgba(255,255,255,0.64)";
-          ctx.font = `400 17px ${fontStack}`;
-          ctx.fillText(chip.label, cx + 22, cy + 20);
-        });
-
-        // 金句毛玻璃底盒
-        drawRoundedRect(ctx, pad, quoteY, boxW, quoteBoxH, 18);
-        ctx.fillStyle = t ? t.quoteBg : "rgba(9, 11, 16, 0.66)";
-        ctx.fill();
-        ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.16)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        drawRoundedRect(ctx, pad, quoteY + 14, 6, quoteBoxH - 28, 3);
-        ctx.fillStyle = data.accent;
-        ctx.fill();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = `500 27px ${fontStack}`;
-        quoteLines.forEach((line, i) => {
-          ctx.fillText(line, pad + 28, quoteY + 44 + i * 40);
-        });
-
-        // 隐藏底色条
-        drawRoundedRect(ctx, pad, hiddenY, boxW, hiddenH, 15);
-        ctx.fillStyle = t ? t.hiddenBg : "rgba(255, 255, 255, 0.13)";
-        ctx.fill();
-        ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.16)";
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-        ctx.fillStyle = "#ffffff";
-        ctx.font = `600 23px ${fontStack}`;
-        ctx.fillText(`隐藏底色：内心深处还藏着 ${secPct}% 的【${secData.name}】`, pad + 24, hiddenY + 38);
-
-        // 底部分割线
-        ctx.strokeStyle = t ? t.cardBorder : "rgba(255, 255, 255, 0.18)";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(pad, footerTopY);
-        ctx.lineTo(W - pad, footerTopY);
-        ctx.stroke();
-
-        // 底部品牌文案与理论弱化脚注
-        ctx.fillStyle = "#ffffff";
-        ctx.font = `700 25px ${fontStack}`;
-        ctx.fillText("灵魂色彩 · 城市测试", pad, footerTopY + 46);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
-        ctx.font = `400 18px ${fontStack}`;
-        ctx.fillText("SOUL CITY & COLOR TEST · 仅供趣味探索与自我参考", pad, footerTopY + 80);
-
-        const dataUrl = canvas.toDataURL("image/png");
-        if (token === posterRenderToken) {
-          posterCache[slideIndex] = dataUrl;
-        }
-        return dataUrl;
-      } catch (err) {
-        console.error(err);
-        return "";
-      }
-    }
-
-    async function downloadCurrentPoster() {
-      if (!currentResultPayload) return;
-      const myToken = posterRenderToken;
-      let url = posterCache[currentSlideIndex];
-      if (!url) {
-        showToastMsg("正在完成高清海报渲染…");
-        url = await ensurePosterSynthesized(currentSlideIndex, myToken);
-      }
-      if (!url) {
-        showToastMsg("海报合成失败，请稍后重试");
-        return;
-      }
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `灵魂城市海报-${currentResultPayload.data.name.replace(/\s*\/\s*/g, "-")}-${currentSlideIndex + 1}.png`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      showToastMsg("已开始下载高清海报，微信内可直接长按海报保存相册");
-    }
-
-    /* ========= 理论说明底部抽屉 ========= */
-    function openTheorySheet() {
-      document.getElementById("theory-sheet-backdrop").classList.add("open");
-    }
-
-    function closeTheorySheet() {
-      document.getElementById("theory-sheet-backdrop").classList.remove("open");
-    }
-
-    /* ========= 辅助操作 ========= */
-    function restartTest() {
-      closePosterFullscreen();
-      enterIntroView(false);
-    }
-
-    function copyShareText() {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(currentResultSummary).then(() => showToastMsg("已复制分享文案！")).catch(fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-    }
-
-    function fallbackCopy() {
-      const ta = document.createElement("textarea");
-      ta.value = currentResultSummary;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToastMsg("已复制分享文案！");
-    }
-
-    function showToastMsg(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg || "已复制分享文案！";
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2200);
-    }
-
-    // 绑定海报滑动与全屏放大手势，并启动 V2.0 标准开屏流程
-    initPosterInteractions();
+    /* ========= 启动 ========= */
+    initInteractions();
     runLaunchFlow();
   </script>
 </body>
