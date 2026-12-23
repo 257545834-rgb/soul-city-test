@@ -706,19 +706,41 @@
       -webkit-user-select: none;
     }
 
-    .poster-track-inner {
+    /* 底层 5 图水平无缝滑动轨道（只有背景图片滑动，前景信息层全程固定不动） */
+    .bg-slider-viewport {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+      overflow: hidden;
+      z-index: 1;
     }
 
-    .poster-track-inner.dragging {
+    .bg-slider-track {
+      display: flex;
+      width: 500%;
+      height: 100%;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .bg-slider-track.dragging {
       transition: none;
     }
 
-    /* 进结果页后自动随机合成的真实 9:16 高清海报图 */
+    .bg-slide-item {
+      flex: 0 0 20%;
+      width: 20%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    /* 进结果页自动合成的高清 PNG 透明长按层：视觉完全透明不遮挡固定前景与背景滑动，长按可直接保存完整高清合成海报 */
     .live-poster-img {
       position: absolute;
       inset: 0;
@@ -726,13 +748,14 @@
       height: 100%;
       object-fit: cover;
       z-index: 6;
-      opacity: 0;
-      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.001;
+      pointer-events: none;
+      -webkit-user-drag: none;
       -webkit-touch-callout: default;
     }
 
     .live-poster-img.ready {
-      opacity: 1;
+      pointer-events: auto;
     }
 
     /* 轮播左右轻提示箭头 */
@@ -1421,11 +1444,13 @@
 
     .lightbox-stage {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      max-width: 94vw;
-      max-height: 85vh;
+      width: min(92vw, calc(82vh * 9 / 16));
+      aspect-ratio: 9 / 16;
+      border-radius: 24px;
+      overflow: hidden;
+      background-color: #0f172a;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       transform: scale(0.76) translateY(26px);
       opacity: 0;
       transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1),
@@ -1436,23 +1461,6 @@
     .fullscreen-lightbox.open .lightbox-stage {
       transform: scale(1) translateY(0);
       opacity: 1;
-    }
-
-    .lightbox-stage.dragging {
-      transition: none;
-    }
-
-    .lightbox-poster-img {
-      display: block;
-      max-width: 94vw;
-      max-height: 84vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 20px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      -webkit-touch-callout: default;
     }
 
     .lightbox-hud {
@@ -1655,55 +1663,58 @@
     <!-- 5. 结果页（9:16 真实城市摄影 + 虚拟人物立绘三层海报 + 深度解析） -->
     <section id="result-view" class="hidden">
       <div class="result-wrapper">
-        <!-- 9:16 人景合一电影感背影海报（支持5图左右滑动切换 + 进页自动随机生成真实高清图 + 点击缓动全屏放大） -->
+        <!-- 9:16 人景合一电影感背影海报（前景全程固定不动，仅底层 5 张背景图丝滑滑动 + 点击缓动全屏放大） -->
         <div class="poster-stage" id="result-poster">
-          <div class="poster-track-inner" id="poster-track-inner">
-            <img class="poster-bg-img" id="poster-bg-img" src="" alt="灵魂主城电影感氛围摄影" />
-            <div class="poster-vignette" id="poster-vignette"></div>
-            <div class="poster-frame-line" id="poster-frame-line"></div>
+          <!-- 仅背景层滑动的 5 图长轨 -->
+          <div class="bg-slider-viewport">
+            <div class="bg-slider-track" id="poster-bg-track"></div>
+          </div>
 
-            <div class="poster-overlay">
-              <div>
-                <div class="poster-top-meta">
-                  <span class="poster-kicker" id="res-kicker">YOUR SOUL CITY · NO.01</span>
-                  <span class="persona-badge" id="res-persona-title"></span>
+          <!-- 全程固定不动的前景渐层、电影内框与所有信息/色票/金句/二维码 -->
+          <div class="poster-vignette" id="poster-vignette"></div>
+          <div class="poster-frame-line" id="poster-frame-line"></div>
+
+          <div class="poster-overlay" id="poster-fixed-overlay">
+            <div>
+              <div class="poster-top-meta">
+                <span class="poster-kicker" id="res-kicker">YOUR SOUL CITY · NO.01</span>
+                <span class="persona-badge" id="res-persona-title"></span>
+              </div>
+              <div class="poster-city" id="res-city"></div>
+              <div class="poster-keywords" id="res-keywords"></div>
+            </div>
+
+            <div class="poster-bottom-group">
+              <!-- 底部潘通灵魂色票卡（全程固定，毛玻璃实时折射背后滑动风景） -->
+              <div class="pantone-card" id="res-pantone-card">
+                <div class="pantone-head">
+                  <span class="pantone-brand">SOUL PALETTE · 灵魂色票</span>
+                  <span class="pantone-name" id="res-color"></span>
                 </div>
-                <div class="poster-city" id="res-city"></div>
-                <div class="poster-keywords" id="res-keywords"></div>
+                <div class="pantone-strip" id="res-pantone-strip"></div>
+                <div class="pantone-codes" id="res-pantone-codes"></div>
               </div>
 
-              <div class="poster-bottom-group">
-                <!-- 底部潘通灵魂色票卡 -->
-                <div class="pantone-card" id="res-pantone-card">
-                  <div class="pantone-head">
-                    <span class="pantone-brand">SOUL PALETTE · 灵魂色票</span>
-                    <span class="pantone-name" id="res-color"></span>
-                  </div>
-                  <div class="pantone-strip" id="res-pantone-strip"></div>
-                  <div class="pantone-codes" id="res-pantone-codes"></div>
+              <div class="poster-quote" id="res-quote"></div>
+              <div class="poster-hidden-line" id="res-hidden"></div>
+              <div class="poster-footer-bar">
+                <div class="poster-brand-text">
+                  <strong>灵魂色彩 · 城市测试</strong>
+                  <span id="poster-qr-caption">扫码解锁你的灵魂城市与专属海报</span>
                 </div>
-
-                <div class="poster-quote" id="res-quote"></div>
-                <div class="poster-hidden-line" id="res-hidden"></div>
-                <div class="poster-footer-bar">
-                  <div class="poster-brand-text">
-                    <strong>灵魂色彩 · 城市测试</strong>
-                    <span id="poster-qr-caption">扫码解锁你的灵魂城市与专属海报</span>
-                  </div>
-                  <div class="qr-placeholder" aria-label="专属二维码">
-                    <img id="poster-qr-img" src="./assets/qr-code.png" alt="扫码解锁专属海报" />
-                  </div>
+                <div class="qr-placeholder" aria-label="专属二维码">
+                  <img id="poster-qr-img" src="./assets/qr-code.png" alt="扫码解锁专属海报" draggable="false" />
                 </div>
               </div>
             </div>
-
-            <!-- 进结果页自动合成的真实高清 9:16 海报 PNG（就绪后无缝覆盖，支持长按保存与点击全屏） -->
-            <img class="live-poster-img" id="live-poster-img" src="" alt="你的专属灵魂城市海报" />
           </div>
 
-          <button type="button" class="carousel-arrow prev" id="carousel-prev-btn" aria-label="上一张海报" onclick="event.stopPropagation(); stepSlide(-1)">‹</button>
-          <button type="button" class="carousel-arrow next" id="carousel-next-btn" aria-label="下一张海报" onclick="event.stopPropagation(); stepSlide(1)">›</button>
-          <div class="poster-zoom-pill">点击全屏放大 · 左右滑动切换</div>
+          <!-- 后台自动合成的透明高清 PNG 长按保存层（不影响前景固定与背景滑动） -->
+          <img class="live-poster-img" id="live-poster-img" src="" alt="你的专属灵魂城市海报" draggable="false" />
+
+          <button type="button" class="carousel-arrow prev" id="carousel-prev-btn" aria-label="上一张背景" onclick="event.stopPropagation(); stepSlide(-1)">‹</button>
+          <button type="button" class="carousel-arrow next" id="carousel-next-btn" aria-label="下一张背景" onclick="event.stopPropagation(); stepSlide(1)">›</button>
+          <div class="poster-zoom-pill">点击全屏放大 · 左右滑动换背景</div>
         </div>
 
         <!-- 5 张专属海报滑动指示器 -->
@@ -1783,14 +1794,20 @@
     </div>
   </div>
 
-  <!-- 9:16 全屏缓动放大查看层（背景高斯模糊，支持左右滑动切图与再次轻点退出） -->
+  <!-- 9:16 全屏缓动放大查看层（背景高斯模糊，同样前景固定、仅背景图片左右滑动，再次轻点退出） -->
   <div id="fullscreen-lightbox" class="fullscreen-lightbox" role="dialog" aria-modal="true" aria-label="全屏查看专属城市海报">
     <div class="lightbox-stage" id="lightbox-stage">
-      <img id="lightbox-poster-img" class="lightbox-poster-img" src="" alt="全屏专属 9:16 灵魂城市海报" />
+      <div class="bg-slider-viewport">
+        <div class="bg-slider-track" id="lightbox-bg-track"></div>
+      </div>
+      <div class="poster-vignette" id="lightbox-vignette"></div>
+      <div class="poster-frame-line" id="lightbox-frame-line"></div>
+      <div class="poster-overlay" id="lightbox-fixed-overlay"></div>
+      <img id="lightbox-poster-img" class="live-poster-img" src="" alt="全屏专属 9:16 灵魂城市海报" draggable="false" />
     </div>
     <div class="lightbox-hud">
       <span class="lightbox-counter" id="lightbox-counter">1 / 5</span>
-      <span>· 左右滑动切图 · 轻点任意处退出 · 长按保存相册</span>
+      <span>· 左右滑动换背景 · 轻点任意处退出 · 长按保存相册</span>
     </div>
   </div>
 
@@ -2877,8 +2894,10 @@
       // 全页面动态应用与测试结果匹配的主题配色
       applyResultTheme(data);
 
-      // 填充底层 9:16 电影感海报预览 + 底部潘通灵魂色票
-      document.getElementById("poster-bg-img").src = activeSlideImages[0];
+      // 填充底层 5 图无缝背景轨道（全程仅此轨道滑动，前景完全固定不动）
+      renderBgTracks(activeSlideImages);
+      syncBgTracksPosition(0);
+
       document.getElementById("res-kicker").textContent = `YOUR SOUL CITY · ${data.codeNo}`;
       document.getElementById("res-persona-title").textContent = `人格原型 · ${data.personaTitle}`;
       document.getElementById("res-city").textContent = data.name;
@@ -2906,6 +2925,9 @@
       document.getElementById("res-quote").textContent = data.quote;
       document.getElementById("res-hidden").innerHTML =
         `<strong>隐藏底色：</strong>内心深处还藏着 <strong style="color:${t.highlightText};">${secPct}% 的【${secData.name}】</strong>`;
+
+      // 同步克隆固定前景层到全屏放大层（移除所有重复 id）
+      syncLightboxForeground();
 
       // 初始化 5 图圆点指示器
       renderCarouselDots();
@@ -2958,19 +2980,79 @@
       }, 220);
     }
 
-    /* ========= 5 图轮播切换 & 全屏缓动放大（含背景高斯模糊） ========= */
+    /* ========= 5 图背景独立滑动 & 固定前景 & 全屏缓动放大（含背景高斯模糊） ========= */
+    function renderBgTracks(images) {
+      const html = images
+        .map(src => `<img class="bg-slide-item" src="${src}" alt="" draggable="false" />`)
+        .join("");
+      const mainTrack = document.getElementById("poster-bg-track");
+      const lbTrack = document.getElementById("lightbox-bg-track");
+      if (mainTrack) mainTrack.innerHTML = html;
+      if (lbTrack) lbTrack.innerHTML = html;
+    }
+
+    function syncBgTracksPosition(dragOffsetPx = 0, activeTrackEl = null) {
+      const basePct = -(currentSlideIndex * 20);
+      const tracks = [
+        document.getElementById("poster-bg-track"),
+        document.getElementById("lightbox-bg-track")
+      ].filter(Boolean);
+
+      tracks.forEach(tr => {
+        if (activeTrackEl && tr === activeTrackEl && dragOffsetPx !== 0) {
+          tr.style.transform = `translate3d(calc(${basePct}% + ${dragOffsetPx}px), 0, 0)`;
+        } else {
+          tr.style.transform = `translate3d(${basePct}%, 0, 0)`;
+        }
+      });
+    }
+
+    function syncLightboxForeground() {
+      const mainVignette = document.getElementById("poster-vignette");
+      const lbVignette = document.getElementById("lightbox-vignette");
+      if (mainVignette && lbVignette) {
+        lbVignette.style.background = mainVignette.style.background;
+      }
+
+      const mainFrame = document.getElementById("poster-frame-line");
+      const lbFrame = document.getElementById("lightbox-frame-line");
+      if (mainFrame && lbFrame) {
+        lbFrame.style.borderColor = mainFrame.style.borderColor;
+      }
+
+      const mainStage = document.getElementById("result-poster");
+      const lbStage = document.getElementById("lightbox-stage");
+      if (mainStage && lbStage) {
+        lbStage.style.borderColor = mainStage.style.borderColor;
+      }
+
+      const mainOverlay = document.getElementById("poster-fixed-overlay");
+      const lbOverlay = document.getElementById("lightbox-fixed-overlay");
+      if (mainOverlay && lbOverlay) {
+        lbOverlay.innerHTML = "";
+        Array.from(mainOverlay.childNodes).forEach(node => {
+          const clone = node.cloneNode(true);
+          if (clone.nodeType === 1) {
+            clone.removeAttribute("id");
+            clone.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+          }
+          lbOverlay.appendChild(clone);
+        });
+      }
+    }
+
     function renderCarouselDots() {
       const dotsEl = document.getElementById("carousel-dots");
       const accent = currentResultPayload ? currentResultPayload.data.accent : "#ffffff";
       dotsEl.innerHTML = activeSlideImages.map((_, idx) =>
-        `<button type="button" class="carousel-dot ${idx === currentSlideIndex ? "active" : ""}" style="${idx === currentSlideIndex ? "background:" + accent : ""}" aria-label="切换到第 ${idx + 1} 张海报" onclick="goToSlide(${idx})"></button>`
+        `<button type="button" class="carousel-dot ${idx === currentSlideIndex ? "active" : ""}" style="${idx === currentSlideIndex ? "background:" + accent : ""}" aria-label="切换到第 ${idx + 1} 张背景" onclick="goToSlide(${idx})"></button>`
       ).join("");
     }
 
     function updateCarouselMeta() {
       const total = activeSlideImages.length || 5;
       const cur = currentSlideIndex + 1;
-      document.getElementById("carousel-counter").textContent = `${cur} / ${total} · 左右滑动切图 · 点击放大`;
+      document.getElementById("carousel-counter").textContent = `${cur} / ${total} · 左右滑动换背景 · 点击放大`;
       document.getElementById("lightbox-counter").textContent = `${cur} / ${total}`;
       renderCarouselDots();
     }
@@ -2979,8 +3061,10 @@
       const liveImg = document.getElementById("live-poster-img");
       liveImg.src = url;
       liveImg.classList.add("ready");
-      if (isLightboxOpen) {
-        document.getElementById("lightbox-poster-img").src = url;
+      const lbImg = document.getElementById("lightbox-poster-img");
+      if (lbImg) {
+        lbImg.src = url;
+        lbImg.classList.add("ready");
       }
     }
 
@@ -2995,66 +3079,59 @@
       if (!activeSlideImages.length) return;
       const total = activeSlideImages.length;
       const nextIdx = (currentSlideIndex + delta + total) % total;
-      goToSlide(nextIdx, delta > 0 ? 1 : -1);
+      goToSlide(nextIdx);
     }
 
-    async function goToSlide(idx, direction = 0) {
-      if (!currentResultPayload || idx === currentSlideIndex) return;
-      const myToken = posterRenderToken;
-      const track = document.getElementById("poster-track-inner");
-      const lbStage = document.getElementById("lightbox-stage");
-      const shiftOut = direction >= 0 ? -18 : 18;
-
-      if (direction !== 0) {
-        track.style.opacity = "0.45";
-        track.style.transform = `translateX(${shiftOut}px)`;
-        if (isLightboxOpen) {
-          lbStage.style.opacity = "0.55";
-          lbStage.style.transform = `scale(0.97) translateX(${shiftOut}px)`;
-        }
+    async function goToSlide(idx) {
+      if (!currentResultPayload || idx === currentSlideIndex) {
+        syncBgTracksPosition(0);
+        return;
       }
-
+      const myToken = posterRenderToken;
       currentSlideIndex = idx;
       updateCarouselMeta();
 
-      const bgEl = document.getElementById("poster-bg-img");
-      bgEl.src = activeSlideImages[idx];
+      // 仅移动最底层的 5 图背景轨道，前景 UI 全程纹丝不动
+      syncBgTracksPosition(0);
 
       const liveImg = document.getElementById("live-poster-img");
+      const lbImg = document.getElementById("lightbox-poster-img");
       const cached = posterCache[idx];
 
-      setTimeout(async () => {
-        if (myToken !== posterRenderToken) return;
-        if (cached) {
-          applyRenderedPosterToViews(cached);
-        } else {
-          liveImg.classList.remove("ready");
-          const url = await ensurePosterSynthesized(idx, myToken);
-          if (myToken === posterRenderToken && currentSlideIndex === idx && url) {
-            applyRenderedPosterToViews(url);
-          }
+      if (cached) {
+        applyRenderedPosterToViews(cached);
+      } else {
+        liveImg.classList.remove("ready");
+        if (lbImg) lbImg.classList.remove("ready");
+        const url = await ensurePosterSynthesized(idx, myToken);
+        if (myToken === posterRenderToken && currentSlideIndex === idx && url) {
+          applyRenderedPosterToViews(url);
         }
-        track.style.transform = "translateX(0)";
-        track.style.opacity = "1";
-        if (isLightboxOpen) {
-          lbStage.style.transform = "scale(1) translateY(0)";
-          lbStage.style.opacity = "1";
-        }
-      }, direction !== 0 ? 130 : 0);
+      }
     }
 
     async function openPosterFullscreen() {
       if (!currentResultPayload) return;
-      const myToken = posterRenderToken;
-      let url = posterCache[currentSlideIndex];
-      if (!url) {
-        url = await ensurePosterSynthesized(currentSlideIndex, myToken);
-      }
-      if (!url || myToken !== posterRenderToken) return;
+      syncLightboxForeground();
+      syncBgTracksPosition(0);
 
+      const myToken = posterRenderToken;
       const lb = document.getElementById("fullscreen-lightbox");
       const lbImg = document.getElementById("lightbox-poster-img");
-      lbImg.src = url;
+      const cached = posterCache[currentSlideIndex];
+      if (cached) {
+        lbImg.src = cached;
+        lbImg.classList.add("ready");
+      } else {
+        lbImg.classList.remove("ready");
+        ensurePosterSynthesized(currentSlideIndex, myToken).then(url => {
+          if (myToken === posterRenderToken && url && currentSlideIndex >= 0) {
+            lbImg.src = url;
+            lbImg.classList.add("ready");
+          }
+        });
+      }
+
       document.getElementById("lightbox-counter").textContent = `${currentSlideIndex + 1} / ${activeSlideImages.length}`;
       isLightboxOpen = true;
       document.body.classList.add("lightbox-open");
@@ -3065,15 +3142,12 @@
       if (!isLightboxOpen) return;
       isLightboxOpen = false;
       const lb = document.getElementById("fullscreen-lightbox");
-      const lbStage = document.getElementById("lightbox-stage");
-      lbStage.style.transform = "";
-      lbStage.style.opacity = "";
       lb.classList.remove("open");
       document.body.classList.remove("lightbox-open");
     }
 
-    /* ========= 统一触摸 & 鼠标左右滑动 + 防误触轻点控制器 ========= */
-    function bindSwipeAndTap(containerEl, trackEl, { onTap, onPrev, onNext, isIgnoredTarget }) {
+    /* ========= 统一触摸 & 鼠标左右滑动 + 防误触轻点控制器（仅驱动底层背景轨道） ========= */
+    function bindSwipeAndTap(containerEl, bgTrackEl, { onTap, onPrev, onNext, isIgnoredTarget }) {
       let startX = 0;
       let startY = 0;
       let curX = 0;
@@ -3106,9 +3180,12 @@
         if (isHorizontal) {
           dragging = true;
           if (preventScrollFn) preventScrollFn();
-          trackEl.classList.add("dragging");
-          const damp = dx * 0.28;
-          trackEl.style.transform = `translateX(${damp}px)`;
+          bgTrackEl.classList.add("dragging");
+          const total = activeSlideImages.length || 5;
+          const isOverStart = currentSlideIndex === 0 && dx > 0;
+          const isOverEnd = currentSlideIndex === total - 1 && dx < 0;
+          const dampedDx = (isOverStart || isOverEnd) ? dx * 0.3 : dx;
+          syncBgTracksPosition(dampedDx, bgTrackEl);
         }
       }
 
@@ -3119,14 +3196,16 @@
         const dy = curY - startY;
         const dist = Math.hypot(dx, dy);
 
-        trackEl.classList.remove("dragging");
-        trackEl.style.transform = "";
+        bgTrackEl.classList.remove("dragging");
 
         if (dragging && Math.abs(dx) >= 42) {
           if (dx < 0) onNext();
           else onPrev();
-        } else if (dist < 10) {
-          onTap();
+        } else {
+          syncBgTracksPosition(0);
+          if (dist < 10) {
+            onTap();
+          }
         }
         dragging = false;
         isHorizontal = null;
@@ -3147,8 +3226,8 @@
       containerEl.addEventListener("touchcancel", () => {
         pointerDown = false;
         dragging = false;
-        trackEl.classList.remove("dragging");
-        trackEl.style.transform = "";
+        bgTrackEl.classList.remove("dragging");
+        syncBgTracksPosition(0);
       }, { passive: true });
 
       // 鼠标事件（桌面端拖拽与点击）
@@ -3172,8 +3251,8 @@
 
     function initPosterInteractions() {
       const posterStage = document.getElementById("result-poster");
-      const posterTrack = document.getElementById("poster-track-inner");
-      bindSwipeAndTap(posterStage, posterTrack, {
+      const posterBgTrack = document.getElementById("poster-bg-track");
+      bindSwipeAndTap(posterStage, posterBgTrack, {
         onTap: () => openPosterFullscreen(),
         onPrev: () => stepSlide(-1),
         onNext: () => stepSlide(1),
@@ -3181,8 +3260,8 @@
       });
 
       const lightbox = document.getElementById("fullscreen-lightbox");
-      const lbStage = document.getElementById("lightbox-stage");
-      bindSwipeAndTap(lightbox, lbStage, {
+      const lightboxBgTrack = document.getElementById("lightbox-bg-track");
+      bindSwipeAndTap(lightbox, lightboxBgTrack, {
         onTap: () => closePosterFullscreen(),
         onPrev: () => stepSlide(-1),
         onNext: () => stepSlide(1)
