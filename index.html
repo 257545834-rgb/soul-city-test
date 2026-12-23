@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>灵魂色彩/城市测试：你的骨子里住着哪座城市？</title>
+  <meta name="description" content="通过 25 道生活与直觉场景题，测出你的灵魂底色与最契合的精神归处。" />
+  <meta property="og:title" content="灵魂色彩/城市测试：你的骨子里住着哪座城市？" />
+  <meta property="og:description" content="25 道沉浸式场景题 · 5 大心理维度 · 测出你的灵魂主城与隐藏底色。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#090b10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-dark: #090b10;
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f5f7fa;
+      --text-sub: rgba(245, 247, 250, 0.68);
+      --accent-1: #6e8efb;
+      --accent-2: #a777e3;
+      --city-a: #5e8b7e; /* 京都/南京 苔藓绿 */
+      --city-b: #3b82f6; /* 上海/东京 克莱因蓝 */
+      --city-c: #f97316; /* 成都/重庆 暖橘 */
+      --city-d: #38bdf8; /* 雷克雅未克/大理 旷野青 */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* 动态呼吸光球背景 */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.38;
+      animation: float 16s infinite ease-in-out alternate;
+      transition: background 1.2s ease;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #4f46e5;
+      top: -80px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #0ea5e9;
+      bottom: -60px;
+      right: -60px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: #ec4899;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.22;
+      animation-delay: -9s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 45px) scale(1.15); }
+    }
+
+    /* 主容器 */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      padding: 24px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 兑换码入口页（与原界面风格完全统一） */
+    .gate-input-wrap {
+      margin-bottom: 14px;
+    }
+
+    .gate-input {
+      width: 100%;
+      padding: 15px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-align: center;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .gate-input::placeholder {
+      color: rgba(245, 247, 250, 0.36);
+      letter-spacing: 0.5px;
+      font-weight: 400;
+      text-transform: none;
+    }
+
+    .gate-input:focus {
+      border-color: #818cf8;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+    }
+
+    .gate-error {
+      min-height: 20px;
+      font-size: 12.5px;
+      color: #fda4af;
+      margin-bottom: 14px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .gate-hint {
+      margin-top: 16px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: rgba(245, 247, 250, 0.45);
+      text-align: center;
+    }
+
+    .disclaimer-footer {
+      text-align: center;
+      font-size: 11px;
+      color: rgba(245, 247, 250, 0.3);
+      margin-top: 18px;
+      line-height: 1.5;
+    }
+
+    /* 开场页 */
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.38;
+      font-weight: 700;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-sub);
+      margin-bottom: 28px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 16px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .meta-item span {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #0ea5e9 100%);
+      background-size: 200% auto;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* 进度条区域 */
+    .progress-header {
+      margin-bottom: 20px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .progress-percent {
+      font-weight: 700;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 篇章过渡页 */
+    .chapter-card {
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .chapter-num {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+
+    .chapter-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .chapter-sub {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    /* 题目页 */
+    .q-chapter-tag {
+      font-size: 12px;
+      color: #a5b4fc;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .question-text {
+      font-size: 19px;
+      line-height: 1.55;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: #f8fafc;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #e2e8f0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateX(3px);
+    }
+
+    .option-btn.selected {
+      background: rgba(99, 102, 241, 0.28);
+      border-color: #818cf8;
+      transform: scale(0.985);
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-top: 1px;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 13.5px;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      color: #fff;
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    /* 计算动画页 */
+    .loading-card {
+      text-align: center;
+      padding: 56px 24px;
+    }
+
+    .spinner {
+      width: 54px;
+      height: 54px;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      border-top-color: #818cf8;
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* 结果页 */
+    .result-poster {
+      border-radius: 22px;
+      padding: 26px 20px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-tag {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .result-city {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .result-color {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 16px;
+    }
+
+    .result-quote {
+      font-size: 15px;
+      line-height: 1.65;
+      font-weight: 500;
+      color: #fff;
+      padding: 14px 16px;
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 14px;
+      border-left: 3px solid rgba(255, 255, 255, 0.7);
+      margin-bottom: 18px;
+    }
+
+    .keywords-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .kw-pill {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .result-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+    }
+
+    .hidden-side {
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 18px;
+    }
+
+    /* 柱状图 */
+    .chart-box {
+      margin-bottom: 18px;
+    }
+
+    .chart-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 12px;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rx-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .rx-item {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .rx-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-secondary {
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .share-tip {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg">
+    <div class="orb orb-1" id="orb1"></div>
+    <div class="orb orb-2" id="orb2"></div>
+    <div class="orb orb-3" id="orb3"></div>
+  </div>
+
+  <main class="app-container">
+    <!-- 0. 兑换码解锁页 -->
+    <section id="gate-view" class="glass-card">
+      <span class="badge">SOUL CITY · EXCLUSIVE ACCESS</span>
+      <h1 class="hero-title">请输入专属兑换码</h1>
+      <p class="hero-desc" style="margin-bottom:22px;">
+        输入订单中获取的兑换码，即可开启完整的 <strong>灵魂色彩 / 城市测试</strong> 沉浸体验。
+      </p>
+      <div class="gate-input-wrap">
+        <input
+          id="code-input"
+          class="gate-input"
+          type="text"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          placeholder="例如：SC-XXXX-XXXX"
+          onkeydown="if(event.key==='Enter') verifyAndUnlock()"
+        />
+      </div>
+      <div class="gate-error" id="gate-error"></div>
+      <button class="btn-primary" onclick="verifyAndUnlock()">验证并开启测试</button>
+      <p class="gate-hint">
+        兑换码不区分大小写，验证成功后本设备会自动记住状态，刷新无需重复输入。
+      </p>
+    </section>
+
+    <!-- 1. 开场页 -->
+    <section id="intro-view" class="glass-card hidden">
+      <span class="badge">SOUL CITY & COLOR TEST</span>
+      <h1 class="hero-title">你的骨子里，<br/>住着哪座城市？</h1>
+      <p class="hero-desc">
+        每一座城市都有它独特的气温、光影与呼吸频率。通过 25 道生活与直觉场景题，测出你的<strong>灵魂底色</strong>与最契合的<strong>精神归处</strong>。
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <strong>25 题</strong>
+          <span>5大心理维度</span>
+        </div>
+        <div class="meta-item">
+          <strong>~3 分钟</strong>
+          <span>沉浸式体验</span>
+        </div>
+        <div class="meta-item">
+          <strong>4 座城</strong>
+          <span>双维度解析</span>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="startTest()">开启灵魂漫游</button>
+    </section>
+
+    <!-- 2. 篇章过渡页 -->
+    <section id="chapter-view" class="glass-card chapter-card hidden">
+      <div class="chapter-num" id="chapter-num">CHAPTER 01</div>
+      <h2 class="chapter-title" id="chapter-title">感官与审美底色</h2>
+      <p class="chapter-sub" id="chapter-sub">凭第一直觉作答，不要过度思考。</p>
+      <button class="btn-primary" onclick="enterChapter()">继续</button>
+    </section>
+
+    <!-- 3. 答题页 -->
+    <section id="quiz-view" class="glass-card hidden">
+      <div class="progress-header">
+        <div class="progress-info">
+          <span id="q-counter">第 1 / 25 题</span>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <span class="q-chapter-tag" id="q-chapter-tag">第一篇章 · 感官与审美底色</span>
+      <h2 class="question-text" id="question-text"></h2>
+      <div class="options-list" id="options-list"></div>
+
+      <div class="nav-row">
+        <button class="btn-ghost" id="prev-btn" onclick="prevQuestion()">← 上一题</button>
+        <span style="font-size:12px;color:rgba(255,255,255,0.4);">点击选项自动下一题</span>
+      </div>
+    </section>
+
+    <!-- 4. 解析中过渡页 -->
+    <section id="loading-view" class="glass-card loading-card hidden">
+      <div class="spinner"></div>
+      <h2 style="font-size:20px;margin-bottom:10px;">正在读取你的灵魂坐标…</h2>
+      <p style="font-size:14px;color:var(--text-sub);" id="loading-text">汇总 5 个维度的直觉偏好</p>
+    </section>
+
+    <!-- 5. 结果页 -->
+    <section id="result-view" class="glass-card hidden">
+      <div class="result-poster" id="result-poster">
+        <span class="result-tag">YOUR SOUL CITY · 灵魂主城</span>
+        <div class="result-city" id="res-city"></div>
+        <div class="result-color" id="res-color"></div>
+        <div class="result-quote" id="res-quote"></div>
+        <div class="keywords-row" id="res-keywords"></div>
+        <p class="result-desc" id="res-desc"></p>
+        <div class="hidden-side" id="res-hidden"></div>
+
+        <div class="chart-box">
+          <div class="chart-title">灵魂城市成分占比</div>
+          <div id="bars-container"></div>
+        </div>
+
+        <div class="rx-box">
+          <div class="rx-item">
+            <strong>✨ 能量处方 · 宜</strong>
+            <span id="res-good"></span>
+          </div>
+          <div class="rx-item">
+            <strong>🌿 能量处方 · 忌</strong>
+            <span id="res-bad"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="restartTest()">再测一次</button>
+        <button class="btn-primary" style="padding:14px 16px;font-size:14.5px;" onclick="copyShareText()">复制结果去分享</button>
+      </div>
+      <p class="share-tip">直接截图上方海报卡片，发小红书 / 朋友圈寻找你的同城搭子</p>
+    </section>
+
+    <footer class="disclaimer-footer">
+      本测试仅供趣味探索与娱乐参考，不作为专业心理评估或诊断依据
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">已复制分享文案！</div>
+
+  <script src="./codes-hash.js"></script>
+  <script>
+    /* ========= 兑换码单向 SHA-256 离线校验模块（全浏览器/WebView 兼容） ========= */
+    (function initAuthModule() {
+      const STORAGE_KEY = "soul_city_unlocked_hash_v1";
+      let hashSet = null;
+
+      function sha256Hex(ascii) {
+        function rightRotate(value, amount) {
+          return (value >>> amount) | (value << (32 - amount));
+        }
+        const mathPow = Math.pow;
+        const maxWord = mathPow(2, 32);
+        const words = [];
+        const utf8 = unescape(encodeURIComponent(ascii));
+        const asciiBitLength = utf8.length * 8;
+
+        const hash = [];
+        const k = [];
+        let primeCounter = 0;
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (let i = 0; i < 313; i += candidate) {
+              isComposite[i] = candidate;
+            }
+            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+
+        let padded = utf8 + "\x80";
+        while ((padded.length % 64) - 56) padded += "\x00";
+        for (let i = 0; i < padded.length; i++) {
+          const j = padded.charCodeAt(i);
+          words[i >> 2] |= j << (((3 - i) % 4) * 8);
+        }
+        words[words.length] = (asciiBitLength / maxWord) | 0;
+        words[words.length] = asciiBitLength;
+
+        for (let j = 0; j < words.length;) {
+          const w = words.slice(j, (j += 16));
+          const oldHash = hash.slice(0);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = hash[0], e = hash[4];
+            const temp1 =
+              hash[7] +
+              (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+              ((e & hash[5]) ^ (~e & hash[6])) +
+              k[i] +
+              (w[i] =
+                i < 16
+                  ? w[i]
+                  : (w[i - 16] +
+                      (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                      w[i - 7] +
+                      (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                    0);
+            const temp2 =
+              (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+              ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+            hash[7] = hash[6];
+            hash[6] = hash[5];
+            hash[5] = hash[4];
+            hash[4] = (hash[3] + temp1) | 0;
+            hash[3] = hash[2];
+            hash[2] = hash[1];
+            hash[1] = hash[0];
+            hash[0] = (temp1 + temp2) | 0;
+          }
+          for (let i = 0; i < 8; i++) {
+            hash[i] = (hash[i] + oldHash[i]) | 0;
+          }
+        }
+
+        let result = "";
+        for (let i = 0; i < 8; i++) {
+          for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += (b < 16 ? "0" : "") + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      function normalizeCode(raw) {
+        return String(raw || "").replace(/[\s\-_—–]+/g, "").toUpperCase();
+      }
+
+      function getHashSet() {
+        if (hashSet) return hashSet;
+        hashSet = new Set();
+        const cfg = window.__SOUL_CITY_AUTH__;
+        if (cfg && cfg.hashes && cfg.hashLen) {
+          const step = cfg.hashLen;
+          for (let i = 0; i < cfg.hashes.length; i += step) {
+            hashSet.add(cfg.hashes.slice(i, i + step));
+          }
+        }
+        return hashSet;
+      }
+
+      function computeShortHash(rawCode) {
+        const cfg = window.__SOUL_CITY_AUTH__;
+        if (!cfg) return "";
+        const norm = normalizeCode(rawCode);
+        if (!norm) return "";
+        return sha256Hex(cfg.salt + ":" + norm).slice(0, cfg.hashLen || 12);
+      }
+
+      function isValidHash(h) {
+        return !!h && getHashSet().has(h);
+      }
+
+      function saveUnlocked(h) {
+        try {
+          localStorage.setItem(STORAGE_KEY, h);
+        } catch (_) {}
+      }
+
+      function getSavedHash() {
+        try {
+          return localStorage.getItem(STORAGE_KEY) || "";
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function cleanUrlCodeParam() {
+        try {
+          if (window.history && window.history.replaceState) {
+            const url = new URL(window.location.href);
+            if (url.searchParams.has("code")) {
+              url.searchParams.delete("code");
+              window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function unlockAndEnter(showNotice) {
+        document.getElementById("gate-view").classList.add("hidden");
+        document.getElementById("intro-view").classList.remove("hidden");
+        if (showNotice) {
+          showToastMsg("验证成功，欢迎开启灵魂漫游");
+        }
+      }
+
+      window.verifyAndUnlock = function verifyAndUnlock() {
+        const inputEl = document.getElementById("code-input");
+        const errEl = document.getElementById("gate-error");
+        const raw = inputEl.value.trim();
+
+        if (!raw) {
+          errEl.textContent = "请先输入兑换码后再点击验证";
+          inputEl.focus();
+          return;
+        }
+
+        const h = computeShortHash(raw);
+        if (isValidHash(h)) {
+          errEl.textContent = "";
+          saveUnlocked(h);
+          unlockAndEnter(true);
+        } else {
+          errEl.textContent = "兑换码无效或已失效，请核对订单发货信息（不区分大小写）";
+        }
+      };
+
+      window.__bootstrapAuth = function bootstrapAuth() {
+        const cfg = window.__SOUL_CITY_AUTH__;
+        // 如果尚未加载卡密库或哈希表为空，仍停留在拦截页并提示
+        if (!cfg || !cfg.hashes) {
+          document.getElementById("gate-error").textContent = "授权配置加载失败，请刷新页面重试";
+          return;
+        }
+
+        // 1. 优先检查 URL 专属直达链接参数 ?code=...
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const urlCode = params.get("code");
+          if (urlCode) {
+            const h = computeShortHash(urlCode);
+            if (isValidHash(h)) {
+              saveUnlocked(h);
+              cleanUrlCodeParam(); // 擦除地址栏卡密，防止随手复制网址转发
+              unlockAndEnter(false);
+              return;
+            } else {
+              cleanUrlCodeParam();
+              document.getElementById("gate-error").textContent = "链接中的兑换码无效或已失效，请核对后重新输入";
+            }
+          }
+        } catch (_) {}
+
+        // 2. 检查本设备是否已解锁且该卡密仍在有效白名单内
+        const saved = getSavedHash();
+        if (isValidHash(saved)) {
+          unlockAndEnter(false);
+          return;
+        }
+      };
+    })();
+
+    const chapters = [
+      { id: 1, num: "CHAPTER 01", title: "感官与审美底色", sub: "从你偏爱的光影、气味与旋律出发，唤醒直觉。" },
+      { id: 2, num: "CHAPTER 02", title: "情绪与处事节奏", sub: "观察你在压力、独处与深夜里的真实反应。" },
+      { id: 3, num: "CHAPTER 03", title: "社交与边界感", sub: "你在人群中的舒适距离，藏着灵魂的温度。" },
+      { id: 4, num: "CHAPTER 04", title: "旅行与空间偏好", sub: "哪一种风景与天气，最能让你感到“我属于这里”？" },
+      { id: 5, num: "CHAPTER 05", title: "灵魂投射与终极选择", sub: "最后 5 题，听见你内心深处最真实的声音。" }
+    ];
+
+    const rawQuestions = [
+      // 第一篇章 1-5
+      { c: 1, q: "难得的周末下午，外面突然下起大雨，你最想怎么度过？", o: [
+        { k: "A", t: "拉上窗帘开一盏暖灯，窝在沙发里重温老电影或看书，听雨声发呆。" },
+        { k: "B", t: "找一家窗边能看街景的独立咖啡馆，点杯手冲，戴上耳机观察路人。" },
+        { k: "C", t: "约上两三个最铁的朋友吃顿热气腾腾的火锅，吐槽最近发生的破事。" },
+        { k: "D", t: "趁着雨小出去走走，雨后空气清冽街道空旷，这种时候放空最绝。" }
+      ]},
+      { c: 1, q: "如果把你现在的人生比作一种光影，它更接近于？", o: [
+        { k: "A", t: "午后三点，穿过古老梧桐树叶洒在墙上的斑驳碎光。" },
+        { k: "B", t: "凌晨一点，落地窗外永不熄灭、像星河一样流动的霓虹。" },
+        { k: "C", t: "傍晚六点，老街摊位上腾起的、带着饭菜香气的橘色烟火。" },
+        { k: "D", t: "清晨五点，海平面或山巅上那道刚破开云层的冷调微光。" }
+      ]},
+      { c: 1, q: "你的衣柜里，哪一类单品最能代表你的日常舒适区？", o: [
+        { k: "A", t: "垂坠感很好、配色温柔的基础款（如棉麻、羊绒、大地色系）。" },
+        { k: "B", t: "剪裁利落、带点设计感或机能风的黑白灰单品。" },
+        { k: "C", t: "宽松松弛、怎么舒服怎么来的卫衣、牛仔裤或帆布鞋。" },
+        { k: "D", t: "带有复古印花、亮色点缀，或者让人一眼记住的特别配饰。" }
+      ]},
+      { c: 1, q: "哪一种气味最能瞬间击中你的情绪、让你感到安心？", o: [
+        { k: "A", t: "雨后青苔、旧书页、檀香或晾干的棉布味。" },
+        { k: "B", t: "刚磨好的浓缩咖啡、冷冽的木质调香水、新拆封电子产品味。" },
+        { k: "C", t: "街角烤红薯、热腾腾的牛油火锅、刚出炉的面包香气。" },
+        { k: "D", t: "海风里的咸味、雪后松针的清香、旷野里燃烧的篝火味。" }
+      ]},
+      { c: 1, q: "如果让你选一首歌作为你本周生活的背景音乐，你会选？", o: [
+        { k: "A", t: "舒缓的纯音乐、独立民谣或带着岁月感的怀旧老歌。" },
+        { k: "B", t: "节奏利落的都市电子、爵士说唱或高级感满满的 City Pop。" },
+        { k: "C", t: "旋律洗脑的流行金曲、热闹的乐队现场或让人想跟着哼的歌。" },
+        { k: "D", t: "宏大空灵的后摇、冷调的另类摇滚或充满电影感的配乐。" }
+      ]},
+
+      // 第二篇章 6-10
+      { c: 2, q: "面对一件突然打乱你计划的棘手事，你的第一反应是？", o: [
+        { k: "A", t: "先叹口气，找安静角落理清情绪，觉得“慢一点也没关系，总有办法”。" },
+        { k: "B", t: "大脑飞速运转，立刻列出 Plan B 和止损方案，解决完再慢慢焦虑。" },
+        { k: "C", t: "喊一声“烦死了”，转头吃点好的或睡一觉，天塌下来明天再说。" },
+        { k: "D", t: "反而有点兴奋，觉得生活太按部就班了，一点意外正好用来破局。" }
+      ]},
+      { c: 2, q: "当你的手机电量只剩下 5%，且身边没有充电宝时，你会？", o: [
+        { k: "A", t: "瞬间松了一口气，干脆把手机关机，享受一段不被打扰的安静时光。" },
+        { k: "B", t: "立刻开启省电模式、调暗屏幕，精准计算哪几分钟必须回复重要消息。" },
+        { k: "C", t: "赶紧在群里喊一嗓子“我快没电了有事打电话”，然后心安理得去聊天。" },
+        { k: "D", t: "无所谓，反正该去的地方心里有数，没电了正好抬头看看风景。" }
+      ]},
+      { c: 2, q: "经历了一周高强度的工作或学习，你最有效的“回血方式”是？", o: [
+        { k: "A", t: "彻底断联一天，在家点香薰、泡热水澡、整理房间或写日记。" },
+        { k: "B", t: "去健身房挥汗如雨，或者去逛买手店、看一场期待已久的先锋展览。" },
+        { k: "C", t: "拉着朋友去吃顿好的、看场喜剧电影，或者在 KTV 嚎一嗓子。" },
+        { k: "D", t: "买一张说走就走的短途票，去周边没人认识的地方吹吹风。" }
+      ]},
+      { c: 2, q: "当你深夜失眠时，脑海里最常出现的念头是？", o: [
+        { k: "A", t: "回忆过去某个没留住的瞬间，或者幻想一场遥远而浪漫的相遇。" },
+        { k: "B", t: "复盘今天哪里没做好，顺便焦虑一下未来的目标和存款。" },
+        { k: "C", t: "“好饿啊，要不要点个烧烤/煮包泡面？”" },
+        { k: "D", t: "“要不干脆辞职/退学，去一个没人认识的地方重新开始吧？”" }
+      ]},
+      { c: 2, q: "如果你的生活突然被按下了“慢放键”，你最害怕失去什么？", o: [
+        { k: "A", t: "内心的平静，以及那些微小却确切的幸福感。" },
+        { k: "B", t: "对自己人生节奏的掌控感，以及不断向上的可能。" },
+        { k: "C", t: "身边的热闹，和那些随时能约出来吃饭的朋友。" },
+        { k: "D", t: "自由呼吸的空间，以及随时出发去探索未知的勇气。" }
+      ]},
+
+      // 第三篇章 11-15
+      { c: 3, q: "你最受不了哪种社交状态？", o: [
+        { k: "A", t: "所有人都在大声喧哗、强行社交，完全没有可以独处喘息的角落。" },
+        { k: "B", t: "沟通效率极低、一直在绕弯子寒暄，浪费彼此的时间。" },
+        { k: "C", t: "大家端着架子、假装客气，明明不熟却还要互相吹捧。" },
+        { k: "D", t: "圈子一成不变，所有人聊的都是家长里短，没有新鲜的灵魂碰撞。" }
+      ]},
+      { c: 3, q: "在微信群里，你通常扮演什么角色？", o: [
+        { k: "A", t: "偶尔冒泡的“潜水员”，看到戳心的文字会默默点赞或保存。" },
+        { k: "B", t: "关键时刻出来总结、定方案、发链接的“控场大师”。" },
+        { k: "C", t: "表情包输出机、气氛组组长，总能把冷场的话题救回来。" },
+        { k: "D", t: "神秘的“失踪人口”，一旦出现往往是分享了一个奇奇怪怪的新发现。" }
+      ]},
+      { c: 3, q: "朋友临时放了你鸽子，且理由很诚恳，你真实的心理活动是？", o: [
+        { k: "A", t: "“太好了！终于可以安心回家躺着了！”（表面还要客气一下）" },
+        { k: "B", t: "迅速调整日程，把腾出来的 2 小时分配给原本没时间做的事。" },
+        { k: "C", t: "有点小失望，但很快会问“那下次你请我吃好吃的弥补一下！”" },
+        { k: "D", t: "毫无波澜，甚至觉得一个人去逛街/吃饭反而更自由自在。" }
+      ]},
+      { c: 3, q: "你发朋友圈（或小红书）的频率和风格更偏向？", o: [
+        { k: "A", t: "很久发一次，通常是几张极具氛围感的风景/日常碎片，配文很短。" },
+        { k: "B", t: "精挑细选后才发，注重排版、色调和整体质感，像一份生活画报。" },
+        { k: "C", t: "想到什么发什么，日常吐槽、美食打卡、搞笑瞬间都愿意分享。" },
+        { k: "D", t: "经常发一些小众的思考、旅行随拍，或者干脆设置仅三天可见。" }
+      ]},
+      { c: 3, q: "你更愿意和什么样的人成为挚友？", o: [
+        { k: "A", t: "懂我欲言又止的沉默，不需要每天联系也能彼此心照不宣的人。" },
+        { k: "B", t: "势均力敌、逻辑清晰、能互相启发和共同进步的人。" },
+        { k: "C", t: "接地气、护短、能随时陪我大笑大哭、毫不做作的人。" },
+        { k: "D", t: "灵魂有趣、不按常理出牌，能带我看见更大世界的人。" }
+      ]},
+
+      // 第四篇章 16-20
+      { c: 4, q: "旅行时，哪一个瞬间会让你觉得“这趟没白来”？", o: [
+        { k: "A", t: "在一条没有游客的青石板小巷里，偶遇一只晒太阳的猫和斑驳的木门。" },
+        { k: "B", t: "站在城市最高处的观景台，看着脚下车水马龙，突然产生一种掌控感。" },
+        { k: "C", t: "在本地人扎堆的苍蝇馆子里，吃到一口惊为天人的地道小吃。" },
+        { k: "D", t: "在海边或公路尽头吹着猛烈的风，觉得自己和世界都瞬间自由了。" }
+      ]},
+      { c: 4, q: "你心目中理想的居住环境，窗外应该是什么风景？", o: [
+        { k: "A", t: "错落的屋檐、茂密的树荫，偶尔还能听见远处的钟声或鸟叫。" },
+        { k: "B", t: "开阔的天际线、精致的街区，楼下走五分钟就有便利店和地铁。" },
+        { k: "C", t: "充满生活气息的阳台、楼下有热闹的烟火气和香喷喷的早餐摊。" },
+        { k: "D", t: "一望无际的大海、连绵的雪山，或者一推门就能踩到的草地。" }
+      ]},
+      { c: 4, q: "出门旅行做攻略，你属于哪一派？", o: [
+        { k: "A", t: "随缘派，只定好酒店和机票，每天睡到自然醒再决定去哪逛。" },
+        { k: "B", t: "特种兵/精准派，连每个景点的拍照机位、排队时间都规划好了。" },
+        { k: "C", t: "干饭派，行程可以随便改，但攻略里标红的必吃榜绝对不能错过。" },
+        { k: "D", t: "探险派，专挑攻略上没人提过的小众路线、废墟或冷门角落。" }
+      ]},
+      { c: 4, q: "哪一种交通工具最容易让你陷入浪漫的幻想？", o: [
+        { k: "A", t: "晃晃悠悠、能看着窗外风景慢慢倒退的绿皮火车或有轨电车。" },
+        { k: "B", t: "深夜穿梭在城市高架上、放着音乐的网约车或流线型高铁。" },
+        { k: "C", t: "骑在共享单车上吹着晚风，穿梭在烟火气十足的街头巷尾。" },
+        { k: "D", t: "自己握着方向盘，开在没有尽头的沿海公路或无人区上的越野车。" }
+      ]},
+      { c: 4, q: "如果必须在以下四种天气里选一种度过整个秋天，你会选？", o: [
+        { k: "A", t: "绵绵细雨，空气里飘着桂花香，刚好适合穿风衣的日子。" },
+        { k: "B", t: "秋高气爽、阳光明媚，湛蓝的天空下风里带着一点干爽的凉意。" },
+        { k: "C", t: "午后暖阳，晒在身上懒洋洋的，傍晚刚好能喝上一碗热汤。" },
+        { k: "D", t: "凛冽的大风，吹得树叶漫天飞舞，有种万物更迭的酷飒感。" }
+      ]},
+
+      // 第五篇章 21-25
+      { c: 5, q: "如果可以在平行世界拥有一家小店，你会开什么？", o: [
+        { k: "A", t: "一家只卖二手书、黑胶唱片和手写明信片的小杂货铺。" },
+        { k: "B", t: "一家白天卖精品咖啡、晚上变身清吧的都市灵感空间。" },
+        { k: "C", t: "一家只开到凌晨两点、老板心情好还会给熟客加菜的深夜食堂。" },
+        { k: "D", t: "一家开在海边或公路边的流动书店/房车咖啡馆，随时准备出发。" }
+      ]},
+      { c: 5, q: "在一场末日电影里，你觉得自己最有可能以哪种方式活到最后？", o: [
+        { k: "A", t: "躲在一座隐秘的古堡或山谷里，靠种地和储备物资安静地等待黎明。" },
+        { k: "B", t: "凭借冷静的头脑和资源整合能力，成为某个安全基地的核心决策者。" },
+        { k: "C", t: "靠极强的亲和力组建一个小团队，大家互相帮衬着把苦日子过出花。" },
+        { k: "D", t: "不加入任何基地，独自背着装备在荒原上流浪，永远保持移动。" }
+      ]},
+      { c: 5, q: "假如你能带走一件“看不见的东西”作为你一生的底牌，你会选？", o: [
+        { k: "A", t: "永不枯竭的共情力与审美力，总能从平庸的生活里看见美。" },
+        { k: "B", t: "绝对的清醒与理智，永远不会被外界的喧嚣和情绪裹挟。" },
+        { k: "C", t: "极强的钝感力与治愈力，无论摔得多惨都能迅速爬起来笑着活。" },
+        { k: "D", t: "永远年轻的好奇心，永远有勇气推翻重来、奔向未知的远方。" }
+      ]},
+      { c: 5, q: "你觉得“自由”对你来说，最贴切的定义是？", o: [
+        { k: "A", t: "心灵的自由：不必强迫自己合群，可以安心沉浸在自己的小世界里。" },
+        { k: "B", t: "选择的自由：有足够的底气和能力，随时对不喜欢的人和事说“不”。" },
+        { k: "C", t: "松弛的自由：没有那么多焦虑和枷锁，能坦然享受当下的每一顿饭。" },
+        { k: "D", t: "物理的自由：没有固定的坐标和轨道，想走就走，不被任何人定义。" }
+      ]},
+      { c: 5, q: "最后一题：如果有一扇任意门，推开后能听到一个声音，你最希望听到什么？", o: [
+        { k: "A", t: "“别急，雨马上就要停了，我给你留了一盏灯。”" },
+        { k: "B", t: "“恭喜你，你一直坚持的那件事，终于有结果了。”" },
+        { k: "C", t: "“走啊，今天心情好，我请你吃顿好的！”" },
+        { k: "D", t: "“机票订好了，风正好，我们现在就出发吧。”" }
+      ]}
+    ];
+
+    const cityData = {
+      A: {
+        name: "京都 / 南京",
+        colorName: "灵魂底色：苔藓绿与落日茶",
+        bg: "linear-gradient(145deg, rgba(45, 74, 67, 0.85) 0%, rgba(28, 38, 35, 0.92) 100%)",
+        orb1: "#5e8b7e",
+        orb2: "#a7795e",
+        barColor: "#6fb39f",
+        quote: "“你是喧嚣世界里的旧梦收集家，骨子里藏着不动声色的温柔与浪漫。”",
+        keywords: ["细腻", "慢热", "念旧", "审美在线"],
+        desc: "你的内心像一座带着雨气的老城，表面看起来安静、有距离感，甚至有点“佛系”，其实内里住着一个极其丰富的精神世界。你对细微的美感有极强的捕捉能力，别人匆匆路过的晚霞与树影，都能让你停留很久。比起赶路，感受风吹过耳边的声音更重要。",
+        good: "独处听雨、整理旧物、去有树荫的地方散步",
+        bad: "被迫卷入无意义的社交局、长时间熬夜内耗"
+      },
+      B: {
+        name: "上海 / 东京",
+        colorName: "灵魂底色：克莱因蓝与银灰",
+        bg: "linear-gradient(145deg, rgba(30, 58, 138, 0.82) 0%, rgba(15, 23, 42, 0.92) 100%)",
+        orb1: "#3b82f6",
+        orb2: "#6366f1",
+        barColor: "#60a5fa",
+        quote: "“你是清醒的秩序感玩家，习惯在霓虹之间，悄悄掌控自己的节奏。”",
+        keywords: ["独立", "体面", "效率", "间歇性高冷"],
+        desc: "你的骨子里住着一座永不落幕的摩登都市。你极其看重“边界感”和“质感”，无论生活有多兵荒马乱，你都习惯把体面留给别人、把崩溃调成静音。你擅长解决问题，对未来有隐秘的野心，但也常常因为对自己要求太高，在深夜突然感到一阵巨大的悬浮感。",
+        good: "一个人看展、换一套新床品、列一份能划掉的清单",
+        bad: "低效沟通、过度复盘已经过去的决定"
+      },
+      C: {
+        name: "成都 / 重庆",
+        colorName: "灵魂底色：暖橘与热红",
+        bg: "linear-gradient(145deg, rgba(154, 52, 18, 0.82) 0%, rgba(67, 20, 7, 0.92) 100%)",
+        orb1: "#f97316",
+        orb2: "#ef4444",
+        barColor: "#fb923c",
+        quote: "“你是人间烟火的头号信徒，哪怕生活偶尔苦涩，也能被你过得热气腾腾。”",
+        keywords: ["松弛", "仗义", "生命力", "治愈系"],
+        desc: "你的灵魂自带“暖光滤镜”。在这个动不动就焦虑、内耗的时代，你身上有一种极其稀缺的钝感力与松弛感。你重感情、讨厌虚伪，比起宏大叙事，你更相信一顿好吃的饭、一次痛快的吐槽能解决 90% 的烦恼。和你相处的人总会不自觉卸下防备。",
+        good: "约饭八卦、晒太阳发呆、买一束带回家就会开心的花",
+        bad: "独自憋着委屈、在压抑的环境里勉强自己"
+      },
+      D: {
+        name: "雷克雅未克 / 大理",
+        colorName: "灵魂底色：冰川白与旷野青",
+        bg: "linear-gradient(145deg, rgba(12, 74, 110, 0.85) 0%, rgba(15, 23, 42, 0.92) 100%)",
+        orb1: "#0ea5e9",
+        orb2: "#2dd4bf",
+        barColor: "#38bdf8",
+        quote: "“你是永远在路上的风，任何既定的轨道，都关不住你向往自由的灵魂。”",
+        keywords: ["反叛", "清醒", "好奇心", "不设限"],
+        desc: "你的骨子里住着一片旷野或一座被海风包围的孤岛。你天生对“一成不变”和“理所应当”保持警惕，别人眼中安稳的标准答案，对你来说往往意味着无聊。你看似随性洒脱，其实心里有一套非常坚定的价值观——宁愿在风里跌倒，也不愿在温室里枯萎。",
+        good: "临时起意的短途出走、尝试一件从未做过的小事",
+        bad: "被别人定义“你该怎么做”、困在重复的日常里"
+      }
+    };
+
+    // 状态
+    let currentIndex = 0;
+    let answers = new Array(rawQuestions.length).fill(null);
+    let lastChapterShown = 0;
+    let shuffledQuestions = [];
+    let currentResultSummary = "";
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initQuestions() {
+      shuffledQuestions = rawQuestions.map(item => ({
+        c: item.c,
+        q: item.q,
+        o: shuffle(item.o)
+      }));
+    }
+
+    function showView(id) {
+      ["gate-view", "intro-view", "chapter-view", "quiz-view", "loading-view", "result-view"].forEach(v => {
+        document.getElementById(v).classList.add("hidden");
+      });
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1)";
+    }
+
+    function startTest() {
+      initQuestions();
+      currentIndex = 0;
+      answers = new Array(rawQuestions.length).fill(null);
+      lastChapterShown = 0;
+      checkChapterAndRender();
+    }
+
+    function checkChapterAndRender() {
+      const q = shuffledQuestions[currentIndex];
+      if (q.c > lastChapterShown) {
+        lastChapterShown = q.c;
+        const ch = chapters.find(item => item.id === q.c);
+        document.getElementById("chapter-num").textContent = ch.num;
+        document.getElementById("chapter-title").textContent = ch.title;
+        document.getElementById("chapter-sub").textContent = ch.sub;
+        showView("chapter-view");
+      } else {
+        renderQuestion();
+        showView("quiz-view");
+      }
+    }
+
+    function enterChapter() {
+      renderQuestion();
+      showView("quiz-view");
+    }
+
+    function renderQuestion() {
+      const q = shuffledQuestions[currentIndex];
+      const total = shuffledQuestions.length;
+      const pct = Math.round((currentIndex / total) * 100);
+
+      document.getElementById("q-counter").textContent = `第 ${currentIndex + 1} / ${total} 题`;
+      document.getElementById("progress-percent").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      const ch = chapters.find(item => item.id === q.c);
+      document.getElementById("q-chapter-tag").textContent = `${ch.num} · ${ch.title}`;
+      document.getElementById("question-text").textContent = q.q;
+
+      const list = document.getElementById("options-list");
+      list.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+
+      q.o.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (answers[currentIndex] === opt.k) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="opt-letter">${labels[idx]}</span><span>${opt.t}</span>`;
+        btn.onclick = () => selectOption(opt.k, btn);
+        list.appendChild(btn);
+      });
+
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+    }
+
+    function selectOption(key, btnEl) {
+      answers[currentIndex] = key;
+      document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+
+      // 短暂延迟让用户看到选中反馈动画
+      setTimeout(() => {
+        if (currentIndex < shuffledQuestions.length - 1) {
+          currentIndex++;
+          checkChapterAndRender();
+        } else {
+          document.getElementById("progress-percent").textContent = "100%";
+          document.getElementById("progress-fill").style.width = "100%";
+          showLoadingAndResult();
+        }
+      }, 220);
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function showLoadingAndResult() {
+      showView("loading-view");
+      const texts = [
+        "汇总 5 个维度的直觉偏好…",
+        "匹配你的灵魂色彩与气温…",
+        "正在生成专属城市海报…"
+      ];
+      let step = 0;
+      const timer = setInterval(() => {
+        step++;
+        if (step < texts.length) {
+          document.getElementById("loading-text").textContent = texts[step];
+        } else {
+          clearInterval(timer);
+          renderResult();
+        }
+      }, 550);
+    }
+
+    function renderResult() {
+      const scores = { A: 0, B: 0, C: 0, D: 0 };
+      answers.forEach(k => { if (k) scores[k]++; });
+
+      // 排序并应用平分兜底（优先第21题 index 20 和 第25题 index 24）
+      const tieBreakA = answers[24]; // 第25题
+      const tieBreakB = answers[20]; // 第21题
+
+      const sorted = Object.keys(scores).sort((x, y) => {
+        if (scores[y] !== scores[x]) return scores[y] - scores[x];
+        if (x === tieBreakA) return -1;
+        if (y === tieBreakA) return 1;
+        if (x === tieBreakB) return -1;
+        if (y === tieBreakB) return 1;
+        return 0;
+      });
+
+      const primaryKey = sorted[0];
+      const secondaryKey = sorted[1];
+      const data = cityData[primaryKey];
+      const secData = cityData[secondaryKey];
+      const total = rawQuestions.length;
+      const secPct = Math.round((scores[secondaryKey] / total) * 100);
+
+      // 切换背景光球色调
+      document.getElementById("orb1").style.background = data.orb1;
+      document.getElementById("orb2").style.background = data.orb2;
+
+      // 填充海报
+      const poster = document.getElementById("result-poster");
+      poster.style.background = data.bg;
+      document.getElementById("res-city").textContent = data.name;
+      document.getElementById("res-color").textContent = data.colorName;
+      document.getElementById("res-quote").textContent = data.quote;
+
+      const kwContainer = document.getElementById("res-keywords");
+      kwContainer.innerHTML = data.keywords.map(k => `<span class="kw-pill"># ${k}</span>`).join("");
+
+      document.getElementById("res-desc").textContent = data.desc;
+      document.getElementById("res-hidden").innerHTML =
+        `<strong>隐藏底色：</strong>你的内心深处还藏着 <strong>${secPct}% 的【${secData.name}】</strong>——两种气质交织在一起，构成了独一无二的你。`;
+      document.getElementById("res-good").textContent = data.good;
+      document.getElementById("res-bad").textContent = data.bad;
+
+      // 渲染动态柱状图
+      const barsContainer = document.getElementById("bars-container");
+      barsContainer.innerHTML = "";
+      sorted.forEach(k => {
+        const pct = Math.round((scores[k] / total) * 100);
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML = `
+          <div class="bar-label-row">
+            <span>${cityData[k].name}</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" data-pct="${pct}" style="background:${cityData[k].barColor};"></div>
+          </div>
+        `;
+        barsContainer.appendChild(row);
+      });
+
+      currentResultSummary = `我刚测出骨子里住着【${data.name}】（隐藏底色：${secPct}% 的【${secData.name}】）——${data.quote} 你也来测测看？`;
+
+      showView("result-view");
+
+      // 触发柱状图增长动画
+      setTimeout(() => {
+        document.querySelectorAll(".bar-fill").forEach(el => {
+          el.style.width = el.getAttribute("data-pct") + "%";
+        });
+      }, 150);
+    }
+
+    function restartTest() {
+      document.getElementById("orb1").style.background = "#4f46e5";
+      document.getElementById("orb2").style.background = "#0ea5e9";
+      showView("intro-view");
+    }
+
+    function copyShareText() {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(currentResultSummary).then(() => showToastMsg("已复制分享文案！")).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const ta = document.createElement("textarea");
+      ta.value = currentResultSummary;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToastMsg("已复制分享文案！");
+    }
+
+    function showToastMsg(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg || "已复制分享文案！";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    // 页面初始化执行授权检测
+    window.__bootstrapAuth();
+  </script>
+</body>
+</html>
