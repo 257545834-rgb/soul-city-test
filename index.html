@@ -2184,10 +2184,15 @@
         entry.img = img;
         const done = ok => {
           entry.loaded = ok;
-          if (ok && typeof img.decode === "function") {
+          if (!ok) {
+            delete preloadedImages[src];
+            resolve(null);
+            return;
+          }
+          if (typeof img.decode === "function") {
             img.decode().catch(() => {}).finally(() => resolve(img));
           } else {
-            resolve(ok ? img : null);
+            resolve(img);
           }
         };
         img.onload = () => done(true);
