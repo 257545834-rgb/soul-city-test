@@ -45,6 +45,7 @@
       justify-content: center;
       align-items: center;
       position: relative;
+      transition: background-color 1.2s ease;
     }
 
     /* ========= 1. 开屏启动动画层 (Launch Flow) ========= */
@@ -392,9 +393,10 @@
 
     .meta-item strong {
       display: block;
-      font-size: 16px;
+      font-size: 15px;
       color: #fff;
       margin-bottom: 4px;
+      white-space: nowrap;
     }
 
     .meta-item span {
@@ -883,20 +885,31 @@
     }
 
     .qr-placeholder {
-      width: 44px;
-      height: 44px;
+      width: 52px;
+      height: 52px;
       flex-shrink: 0;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.92);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.96);
       padding: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
     }
 
-    /* 详细解析毛玻璃卡片（海报下方） */
+    .qr-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 5px;
+    }
+
+    /* 详细解析毛玻璃卡片（海报下方，随结果主题色动态呼应） */
     .detail-card {
       padding: 24px 20px;
+      transition: background 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
     }
 
     .detail-section-title {
@@ -1315,12 +1328,12 @@
             <span>5大心理维度</span>
           </div>
           <div class="meta-item">
-            <strong>~3 分钟</strong>
+            <strong>1–3 分钟</strong>
             <span>沉浸式体验</span>
           </div>
           <div class="meta-item">
-            <strong>7 座城</strong>
-            <span>城市×人格立绘</span>
+            <strong>专属城市海报</strong>
+            <span>7 座城×人格立绘</span>
           </div>
         </div>
         <button class="btn-primary btn-sheen" onclick="startTest()">开启灵魂漫游</button>
@@ -1378,7 +1391,7 @@
         <!-- 9:16 视觉海报卡片 -->
         <div class="poster-stage" id="result-poster">
           <img class="poster-bg-img" id="poster-bg-img" src="" alt="灵魂主城氛围摄影" />
-          <div class="poster-vignette"></div>
+          <div class="poster-vignette" id="poster-vignette"></div>
           <img class="poster-persona-img" id="poster-persona-img" src="" alt="专属虚拟人物立绘" />
 
           <div class="poster-overlay">
@@ -1388,7 +1401,7 @@
                 <span class="persona-badge" id="res-persona-title"></span>
               </div>
               <div class="poster-city" id="res-city"></div>
-              <div class="palette-bar">
+              <div class="palette-bar" id="res-palette-bar">
                 <div class="palette-swatches" id="res-swatches"></div>
                 <span class="palette-label" id="res-color"></span>
               </div>
@@ -1401,29 +1414,10 @@
               <div class="poster-footer-bar">
                 <div class="poster-brand-text">
                   <strong>灵魂色彩 · 城市测试</strong>
-                  <span>测测你骨子里住着哪座城市与虚拟人格</span>
+                  <span id="poster-qr-caption">扫码解锁你的灵魂城市与专属海报</span>
                 </div>
-                <div class="qr-placeholder" aria-label="分享二维码占位区">
-                  <svg viewBox="0 0 36 36" width="36" height="36" fill="#0f172a">
-                    <rect x="2" y="2" width="10" height="10" rx="1.5" fill="none" stroke="#0f172a" stroke-width="2.4"/>
-                    <rect x="5" y="5" width="4" height="4" rx="0.5"/>
-                    <rect x="24" y="2" width="10" height="10" rx="1.5" fill="none" stroke="#0f172a" stroke-width="2.4"/>
-                    <rect x="27" y="5" width="4" height="4" rx="0.5"/>
-                    <rect x="2" y="24" width="10" height="10" rx="1.5" fill="none" stroke="#0f172a" stroke-width="2.4"/>
-                    <rect x="5" y="27" width="4" height="4" rx="0.5"/>
-                    <rect x="15" y="3" width="3" height="3"/>
-                    <rect x="19" y="7" width="3" height="3"/>
-                    <rect x="15" y="13" width="5" height="5" rx="1"/>
-                    <rect x="3" y="15" width="3" height="3"/>
-                    <rect x="8" y="18" width="4" height="3"/>
-                    <rect x="23" y="16" width="4" height="4"/>
-                    <rect x="30" y="15" width="3" height="5"/>
-                    <rect x="16" y="22" width="3" height="5"/>
-                    <rect x="21" y="24" width="5" height="3"/>
-                    <rect x="28" y="24" width="5" height="3"/>
-                    <rect x="22" y="30" width="4" height="3"/>
-                    <rect x="29" y="29" width="4" height="4"/>
-                  </svg>
+                <div class="qr-placeholder" aria-label="专属二维码">
+                  <img id="poster-qr-img" src="./assets/qr-code.png" alt="扫码解锁专属海报" />
                 </div>
               </div>
             </div>
@@ -1431,21 +1425,21 @@
         </div>
 
         <!-- 深度解析与操作卡片 -->
-        <div class="glass-card detail-card">
-          <div class="detail-section-title">灵魂侧写 · DEEP PROFILE</div>
+        <div class="glass-card detail-card" id="result-detail-card">
+          <div class="detail-section-title" id="detail-title-profile">灵魂侧写 · DEEP PROFILE</div>
           <p class="result-desc" id="res-desc"></p>
 
           <div class="chart-box">
-            <div class="detail-section-title">灵魂城市成分占比</div>
+            <div class="detail-section-title" id="detail-title-chart">灵魂城市成分占比</div>
             <div id="bars-container"></div>
           </div>
 
           <div class="rx-box">
-            <div class="rx-item">
+            <div class="rx-item" id="rx-good-card">
               <strong>✨ 能量处方 · 宜</strong>
               <span id="res-good"></span>
             </div>
-            <div class="rx-item">
+            <div class="rx-item" id="rx-bad-card">
               <strong>🌿 能量处方 · 忌</strong>
               <span id="res-bad"></span>
             </div>
@@ -1456,8 +1450,8 @@
           </button>
 
           <div class="btn-row">
-            <button class="btn-secondary" onclick="copyShareText()">复制结果文案</button>
-            <button class="btn-secondary" onclick="restartTest()">再测一次</button>
+            <button class="btn-secondary" id="copy-share-btn" onclick="copyShareText()">复制结果文案</button>
+            <button class="btn-secondary" id="restart-test-btn" onclick="restartTest()">再测一次</button>
           </div>
           <p class="share-tip">点击上方按钮一键合成 9:16 高清海报，长按保存发小红书 / 朋友圈</p>
         </div>
@@ -1507,7 +1501,7 @@
       <img id="poster-preview-img" class="poster-preview-img" src="" alt="你的专属 9:16 灵魂城市海报" />
       <p class="poster-modal-tip">手机端可直接<strong>长按上方图片</strong>保存到相册，或点击下方按钮下载</p>
       <div class="poster-modal-actions">
-        <button class="btn-primary" style="padding:12px 14px;font-size:14px;" onclick="downloadGeneratedPoster()">下载高清原图</button>
+        <button class="btn-primary" id="download-poster-btn" style="padding:12px 14px;font-size:14px;" onclick="downloadGeneratedPoster()">下载高清原图</button>
         <button class="btn-secondary" style="padding:12px 14px;font-size:14px;" onclick="closePosterModal()">返回结果页</button>
       </div>
     </div>
@@ -1898,10 +1892,26 @@
         swatches: ["#5e8b7e", "#b98b63", "#2b3a36"],
         bgImage: "./assets/city-a.webp",
         personaImage: "./assets/persona-a.png",
-        accent: "#6fb39f",
+        accent: "#7ec4ad",
         orb1: "#5e8b7e",
-        orb2: "#a7795e",
-        orb3: "#35584c",
+        orb2: "#b98b63",
+        orb3: "#2f574b",
+        theme: {
+          bodyBg: "#0b1411",
+          vignetteRgb: "16, 29, 25",
+          cardBg: "rgba(38, 63, 55, 0.28)",
+          cardBorder: "rgba(126, 196, 173, 0.28)",
+          badgeBg: "rgba(94, 139, 126, 0.36)",
+          badgeBorder: "rgba(167, 224, 206, 0.45)",
+          pillBg: "rgba(94, 139, 126, 0.28)",
+          pillBorder: "rgba(167, 224, 206, 0.32)",
+          quoteBg: "rgba(18, 32, 27, 0.72)",
+          hiddenBg: "rgba(94, 139, 126, 0.22)",
+          rxBg: "rgba(20, 38, 32, 0.52)",
+          btnGradient: "linear-gradient(135deg, #4b806f 0%, #6fa893 52%, #b98b63 100%)",
+          btnShadow: "0 10px 28px rgba(94, 139, 126, 0.42)",
+          highlightText: "#9ee2cb"
+        },
         quote: "“你是喧嚣世界里的旧梦收集家，骨子里藏着不动声色的温柔与浪漫。”",
         keywords: ["细腻", "慢热", "念旧", "审美在线"],
         desc: "你的内心像一座带着雨气的老城，表面看起来安静、有距离感，甚至有点“佛系”，其实内里住着一个极其丰富的精神世界。你对细微的美感有极强的捕捉能力，别人匆匆路过的晚霞与树影，都能让你停留很久。比起赶路，感受风吹过耳边的声音更重要。",
@@ -1916,9 +1926,25 @@
         bgImage: "./assets/city-b.webp",
         personaImage: "./assets/persona-b.png",
         accent: "#60a5fa",
-        orb1: "#3b82f6",
-        orb2: "#6366f1",
+        orb1: "#2563eb",
+        orb2: "#4f46e5",
         orb3: "#1d4ed8",
+        theme: {
+          bodyBg: "#080e1d",
+          vignetteRgb: "11, 22, 48",
+          cardBg: "rgba(30, 58, 138, 0.24)",
+          cardBorder: "rgba(96, 165, 250, 0.3)",
+          badgeBg: "rgba(37, 99, 235, 0.36)",
+          badgeBorder: "rgba(147, 197, 253, 0.48)",
+          pillBg: "rgba(37, 99, 235, 0.26)",
+          pillBorder: "rgba(147, 197, 253, 0.34)",
+          quoteBg: "rgba(12, 23, 48, 0.74)",
+          hiddenBg: "rgba(59, 130, 246, 0.22)",
+          rxBg: "rgba(15, 28, 58, 0.56)",
+          btnGradient: "linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #6366f1 100%)",
+          btnShadow: "0 10px 28px rgba(37, 99, 235, 0.44)",
+          highlightText: "#93c5fd"
+        },
         quote: "“你是清醒的秩序感玩家，习惯在霓虹之间，悄悄掌控自己的节奏。”",
         keywords: ["独立", "体面", "效率", "间歇性高冷"],
         desc: "你的骨子里住着一座永不落幕的摩登都市。你极其看重“边界感”和“质感”，无论生活有多兵荒马乱，你都习惯把体面留给别人、把崩溃调成静音。你擅长解决问题，对未来有隐秘的野心，但也常常因为对自己要求太高，在深夜突然感到一阵巨大的悬浮感。",
@@ -1934,8 +1960,24 @@
         personaImage: "./assets/persona-c.png",
         accent: "#fb923c",
         orb1: "#f97316",
-        orb2: "#ef4444",
-        orb3: "#d97706",
+        orb2: "#dc2626",
+        orb3: "#b45309",
+        theme: {
+          bodyBg: "#170c08",
+          vignetteRgb: "40, 18, 10",
+          cardBg: "rgba(154, 52, 18, 0.24)",
+          cardBorder: "rgba(251, 146, 60, 0.32)",
+          badgeBg: "rgba(234, 88, 12, 0.38)",
+          badgeBorder: "rgba(253, 186, 116, 0.48)",
+          pillBg: "rgba(234, 88, 12, 0.28)",
+          pillBorder: "rgba(253, 186, 116, 0.34)",
+          quoteBg: "rgba(44, 18, 9, 0.74)",
+          hiddenBg: "rgba(249, 115, 22, 0.22)",
+          rxBg: "rgba(56, 22, 10, 0.52)",
+          btnGradient: "linear-gradient(135deg, #c2410c 0%, #f97316 55%, #ef4444 100%)",
+          btnShadow: "0 10px 28px rgba(249, 115, 22, 0.42)",
+          highlightText: "#fdba74"
+        },
         quote: "“你是人间烟火的头号信徒，哪怕生活偶尔苦涩，也能被你过得热气腾腾。”",
         keywords: ["松弛", "仗义", "生命力", "治愈系"],
         desc: "你的灵魂自带“暖光滤镜”。在这个动不动就焦虑、内耗的时代，你身上有一种极其稀缺的钝感力与松弛感。你重感情、讨厌虚伪，比起宏大叙事，你更相信一顿好吃的饭、一次痛快的吐槽能解决 90% 的烦恼。和你相处的人总会不自觉卸下防备。",
@@ -1950,9 +1992,25 @@
         bgImage: "./assets/city-d.webp",
         personaImage: "./assets/persona-d.png",
         accent: "#38bdf8",
-        orb1: "#0ea5e9",
+        orb1: "#0284c7",
         orb2: "#2dd4bf",
-        orb3: "#0369a1",
+        orb3: "#0c4a6e",
+        theme: {
+          bodyBg: "#08141c",
+          vignetteRgb: "10, 30, 44",
+          cardBg: "rgba(14, 116, 144, 0.24)",
+          cardBorder: "rgba(56, 189, 248, 0.3)",
+          badgeBg: "rgba(14, 165, 233, 0.34)",
+          badgeBorder: "rgba(186, 230, 253, 0.48)",
+          pillBg: "rgba(14, 116, 144, 0.3)",
+          pillBorder: "rgba(125, 211, 252, 0.36)",
+          quoteBg: "rgba(10, 31, 46, 0.72)",
+          hiddenBg: "rgba(56, 189, 248, 0.2)",
+          rxBg: "rgba(12, 42, 60, 0.52)",
+          btnGradient: "linear-gradient(135deg, #0369a1 0%, #0ea5e9 52%, #2dd4bf 100%)",
+          btnShadow: "0 10px 28px rgba(14, 165, 233, 0.4)",
+          highlightText: "#7dd3fc"
+        },
         quote: "“你是永远在路上的风，任何既定的轨道，都关不住你向往自由的灵魂。”",
         keywords: ["反叛", "清醒", "好奇心", "不设限"],
         desc: "你的骨子里住着一片旷野或一座被海风包围的孤岛。你天生对“一成不变”和“理所应当”保持警惕，别人眼中安稳的标准答案，对你来说往往意味着无聊。你看似随性洒脱，其实心里有一套非常坚定的价值观——宁愿在风里跌倒，也不愿在温室里枯萎。",
@@ -1968,8 +2026,24 @@
         personaImage: "./assets/persona-f.png",
         accent: "#f472b6",
         orb1: "#db2777",
-        orb2: "#3b82f6",
-        orb3: "#4f46e5",
+        orb2: "#4f46e5",
+        orb3: "#2563eb",
+        theme: {
+          bodyBg: "#12091c",
+          vignetteRgb: "26, 13, 44",
+          cardBg: "rgba(131, 24, 67, 0.22)",
+          cardBorder: "rgba(244, 114, 182, 0.32)",
+          badgeBg: "rgba(219, 39, 119, 0.36)",
+          badgeBorder: "rgba(249, 168, 212, 0.48)",
+          pillBg: "rgba(190, 24, 93, 0.28)",
+          pillBorder: "rgba(244, 114, 182, 0.36)",
+          quoteBg: "rgba(28, 13, 46, 0.76)",
+          hiddenBg: "rgba(219, 39, 119, 0.22)",
+          rxBg: "rgba(38, 16, 56, 0.54)",
+          btnGradient: "linear-gradient(135deg, #be185d 0%, #db2777 48%, #4f46e5 100%)",
+          btnShadow: "0 10px 28px rgba(219, 39, 119, 0.44)",
+          highlightText: "#f9a8d4"
+        },
         quote: "“你自带王家卫电影般的午夜滤镜，越是喧嚣的霓虹深处，灵魂越滚烫清醒。”",
         keywords: ["锋芒", "热烈", "电影感", "外冷内燃"],
         desc: "你的骨子里同时住着极致的都市效率与压不住的浪漫野性。白天你能雷厉风行搞定一切，夜晚却渴望在微醺的街角和流动的霓虹里释放真实自我。你不甘心过平淡无奇的复刻人生，你的魅力恰恰来自那份既有秩序感、又敢随时打破常规的酷飒张力。",
@@ -1984,9 +2058,25 @@
         bgImage: "./assets/city-g.webp",
         personaImage: "./assets/persona-g.png",
         accent: "#fbbf24",
-        orb1: "#f97316",
+        orb1: "#f59e0b",
         orb2: "#0ea5e9",
-        orb3: "#fbbf24",
+        orb3: "#ea580c",
+        theme: {
+          bodyBg: "#14100d",
+          vignetteRgb: "34, 24, 19",
+          cardBg: "rgba(180, 83, 9, 0.22)",
+          cardBorder: "rgba(251, 191, 36, 0.32)",
+          badgeBg: "rgba(217, 119, 6, 0.38)",
+          badgeBorder: "rgba(253, 230, 138, 0.5)",
+          pillBg: "rgba(217, 119, 6, 0.28)",
+          pillBorder: "rgba(252, 211, 77, 0.36)",
+          quoteBg: "rgba(38, 24, 16, 0.72)",
+          hiddenBg: "rgba(245, 158, 11, 0.22)",
+          rxBg: "rgba(44, 29, 20, 0.52)",
+          btnGradient: "linear-gradient(135deg, #ea580c 0%, #f59e0b 52%, #0ea5e9 100%)",
+          btnShadow: "0 10px 28px rgba(245, 158, 11, 0.42)",
+          highlightText: "#fde68a"
+        },
         quote: "“你把自由和温柔缝进了每一次海边日落，自带让人瞬间卸下防备的夏日微风。”",
         keywords: ["浪漫", "元气", "海风感", "生活家"],
         desc: "你既有滚烫的人间烟火气，又保留着随时面朝大海的轻盈自由。你最擅长把普通的一天过出度假的质感——一杯冰饮、一段斜坡夕阳、一束随手买下的小花都能点亮你的情绪。你不会为了远方透支当下，因为你本身就是能创造松弛与好运的小太阳。",
@@ -2002,8 +2092,24 @@
         personaImage: "./assets/persona-h.png",
         accent: "#6ee7b7",
         orb1: "#059669",
-        orb2: "#5e8b7e",
-        orb3: "#0d9488",
+        orb2: "#4d7c66",
+        orb3: "#14b8a6",
+        theme: {
+          bodyBg: "#091510",
+          vignetteRgb: "12, 31, 23",
+          cardBg: "rgba(22, 101, 52, 0.22)",
+          cardBorder: "rgba(110, 231, 183, 0.3)",
+          badgeBg: "rgba(16, 185, 129, 0.34)",
+          badgeBorder: "rgba(167, 243, 208, 0.46)",
+          pillBg: "rgba(16, 185, 129, 0.24)",
+          pillBorder: "rgba(167, 243, 208, 0.34)",
+          quoteBg: "rgba(11, 32, 24, 0.72)",
+          hiddenBg: "rgba(16, 185, 129, 0.2)",
+          rxBg: "rgba(14, 40, 30, 0.54)",
+          btnGradient: "linear-gradient(135deg, #047857 0%, #10b981 55%, #34d399 100%)",
+          btnShadow: "0 10px 28px rgba(16, 185, 129, 0.4)",
+          highlightText: "#a7f3d0"
+        },
         quote: "“你不追逐任何人的时钟，只在晨雾、绿植与微风里，慢悠悠种出自己的小宇宙。”",
         keywords: ["森系", "自洽", "低耗能", "隐世感"],
         desc: "你融合了旧城般的细腻精神世界与旷野般的抽离自由。比起挤在人群中心证明自己，你更享受站在热闹边缘安静观察。你拥有极高的精神自洽力——一扇看得见绿树的窗、一杯慢慢喝完的冰抹茶、一段不被消息打扰的午后，就是你最高级的奢侈品。",
@@ -2055,6 +2161,9 @@
 
     /* ========= 2.1 标准启动流程与后台素材静默预加载 ========= */
     function preloadAssetsSilently() {
+      const qrImg = new Image();
+      qrImg.src = "./assets/qr-code.png";
+      preloadedImages["./assets/qr-code.png"] = qrImg;
       Object.keys(cityData).forEach(k => {
         [cityData[k].bgImage, cityData[k].personaImage].forEach(src => {
           const img = new Image();
@@ -2131,12 +2240,64 @@
     }
 
     function enterIntroView(showNotice) {
+      document.body.style.backgroundColor = "#090b10";
       setAmbientOrbs("#4f46e5", "#0ea5e9", "#ec4899");
       showView("intro-view");
       animateHeroTitle();
       if (showNotice) {
         showToastMsg("验证成功，欢迎开启灵魂漫游");
       }
+    }
+
+    function applyResultTheme(data) {
+      const t = data.theme;
+      if (!t) return;
+      document.body.style.backgroundColor = t.bodyBg;
+      setAmbientOrbs(data.orb1, data.orb2, data.orb3);
+
+      const posterEl = document.getElementById("result-poster");
+      posterEl.style.borderColor = t.cardBorder;
+      posterEl.style.boxShadow = `0 24px 64px rgba(${t.vignetteRgb}, 0.72), 0 0 0 1px ${t.cardBorder}`;
+
+      const vignette = document.getElementById("poster-vignette");
+      vignette.style.background = `linear-gradient(180deg, rgba(${t.vignetteRgb}, 0.76) 0%, rgba(${t.vignetteRgb}, 0.28) 28%, rgba(${t.vignetteRgb}, 0.16) 48%, rgba(${t.vignetteRgb}, 0.74) 74%, rgba(${t.vignetteRgb}, 0.96) 100%)`;
+
+      const badge = document.getElementById("res-persona-title");
+      badge.style.background = t.badgeBg;
+      badge.style.borderColor = t.badgeBorder;
+
+      const palBar = document.getElementById("res-palette-bar");
+      palBar.style.borderColor = t.pillBorder;
+
+      const quoteEl = document.getElementById("res-quote");
+      quoteEl.style.background = t.quoteBg;
+      quoteEl.style.borderLeftColor = data.accent;
+
+      const hiddenEl = document.getElementById("res-hidden");
+      hiddenEl.style.background = t.hiddenBg;
+      hiddenEl.style.borderColor = t.pillBorder;
+
+      const detailCard = document.getElementById("result-detail-card");
+      detailCard.style.background = t.cardBg;
+      detailCard.style.borderColor = t.cardBorder;
+      detailCard.style.boxShadow = `0 20px 50px rgba(${t.vignetteRgb}, 0.55)`;
+
+      document.getElementById("detail-title-profile").style.color = t.highlightText;
+      document.getElementById("detail-title-chart").style.color = t.highlightText;
+
+      ["rx-good-card", "rx-bad-card"].forEach(id => {
+        const el = document.getElementById(id);
+        el.style.background = t.rxBg;
+        el.style.borderColor = t.pillBorder;
+      });
+
+      ["save-poster-btn", "download-poster-btn"].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.style.background = t.btnGradient;
+          btn.style.boxShadow = t.btnShadow;
+        }
+      });
     }
 
     function setAmbientOrbs(c1, c2, c3) {
@@ -2342,8 +2503,8 @@
       currentResultPayload = { primaryId, secondaryId, data, secData, secPct, scores, sorted };
       generatedPosterDataUrl = "";
 
-      // 背景光球切换为主城主题色
-      setAmbientOrbs(data.orb1, data.orb2, data.orb3);
+      // 全页面动态应用与测试结果匹配的主题配色
+      applyResultTheme(data);
 
       // 填充三层 9:16 视觉海报
       document.getElementById("poster-bg-img").src = data.bgImage;
@@ -2355,12 +2516,13 @@
         .map(c => `<span class="palette-swatch" style="background:${c};"></span>`)
         .join("");
 
+      const t = data.theme;
       document.getElementById("res-keywords").innerHTML = data.keywords
-        .map(k => `<span class="kw-pill"># ${k}</span>`)
+        .map(k => `<span class="kw-pill" style="background:${t.pillBg};border-color:${t.pillBorder};"># ${k}</span>`)
         .join("");
       document.getElementById("res-quote").textContent = data.quote;
       document.getElementById("res-hidden").innerHTML =
-        `<strong>隐藏底色：</strong>内心深处还藏着 <strong>${secPct}% 的【${secData.name}】</strong>`;
+        `<strong>隐藏底色：</strong>内心深处还藏着 <strong style="color:${t.highlightText};">${secPct}% 的【${secData.name}】</strong>`;
 
       // 填充深度解析
       document.getElementById("res-desc").textContent = data.desc;
@@ -2449,10 +2611,11 @@
         canvas.height = H;
         const ctx = canvas.getContext("2d");
 
-        // 1. 底层：真实城市摄影图 (object-fit: cover)
-        const [bgImg, personaImg] = await Promise.all([
+        // 1. 底层：真实城市摄影图 (object-fit: cover) + 人物立绘 + 真实二维码图
+        const [bgImg, personaImg, qrImg] = await Promise.all([
           loadImageSafe(data.bgImage),
-          loadImageSafe(data.personaImage)
+          loadImageSafe(data.personaImage),
+          loadImageSafe("./assets/qr-code.png").catch(() => null)
         ]);
 
         const bgRatio = bgImg.width / bgImg.height;
@@ -2467,13 +2630,15 @@
         }
         ctx.drawImage(bgImg, sx, sy, sw, sh, 0, 0, W, H);
 
-        // 2. 顶部与底部暗色氛围渐层蒙版（保证高对比文字可读性）
+        // 2. 顶部与底部专属城市主题色暗调渐层蒙版
+        const t = data.theme;
+        const vRgb = t ? t.vignetteRgb : "8, 11, 18";
         const grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0.0, "rgba(8, 11, 18, 0.78)");
-        grad.addColorStop(0.28, "rgba(8, 11, 18, 0.30)");
-        grad.addColorStop(0.48, "rgba(8, 11, 18, 0.16)");
-        grad.addColorStop(0.73, "rgba(8, 11, 18, 0.76)");
-        grad.addColorStop(1.0, "rgba(8, 11, 18, 0.96)");
+        grad.addColorStop(0.0, `rgba(${vRgb}, 0.80)`);
+        grad.addColorStop(0.28, `rgba(${vRgb}, 0.30)`);
+        grad.addColorStop(0.48, `rgba(${vRgb}, 0.16)`);
+        grad.addColorStop(0.73, `rgba(${vRgb}, 0.78)`);
+        grad.addColorStop(1.0, `rgba(${vRgb}, 0.96)`);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
@@ -2512,15 +2677,15 @@
         ctx.font = `600 21px ${fontStack}`;
         ctx.fillText("YOUR SOUL CITY · 灵魂主城", pad, 86);
 
-        // 右上人设胶囊徽章
+        // 右上人设胶囊徽章（同步专属主题色）
         const badgeText = `虚拟人格 · ${data.personaTitle}`;
         ctx.font = `600 22px ${fontStack}`;
         const badgeW = ctx.measureText(badgeText).width + 38;
         const badgeX = W - pad - badgeW;
         drawRoundedRect(ctx, badgeX, 56, badgeW, 44, 22);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.18)";
+        ctx.fillStyle = t ? t.badgeBg : "rgba(255, 255, 255, 0.18)";
         ctx.fill();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
+        ctx.strokeStyle = t ? t.badgeBorder : "rgba(255, 255, 255, 0.34)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.fillStyle = "#ffffff";
@@ -2572,9 +2737,9 @@
             ky += 48;
           }
           drawRoundedRect(ctx, kx, ky, kwW, 38, 19);
-          ctx.fillStyle = "rgba(255, 255, 255, 0.17)";
+          ctx.fillStyle = t ? t.pillBg : "rgba(255, 255, 255, 0.17)";
           ctx.fill();
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+          ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.22)";
           ctx.lineWidth = 1.2;
           ctx.stroke();
           ctx.fillStyle = "#ffffff";
@@ -2582,21 +2747,21 @@
           kx += kwW + 12;
         });
 
-        // 5. 底部金句卡片 + 隐藏底色 + 二维码占位区
+        // 5. 底部金句卡片 + 隐藏底色 + 真实可扫二维码区
         const quoteBoxW = W - pad * 2;
         ctx.font = `500 28px ${fontStack}`;
         const quoteLines = wrapCanvasText(ctx, data.quote, quoteBoxW - 56);
         const quoteBoxH = quoteLines.length * 42 + 40;
-        const footerTopY = H - 154;
+        const footerTopY = H - 166;
         const hiddenH = 62;
         const hiddenY = footerTopY - hiddenH - 22;
         const quoteY = hiddenY - quoteBoxH - 18;
 
-        // 金句毛玻璃底盒
+        // 金句毛玻璃底盒（专属主题色）
         drawRoundedRect(ctx, pad, quoteY, quoteBoxW, quoteBoxH, 20);
-        ctx.fillStyle = "rgba(9, 11, 16, 0.66)";
+        ctx.fillStyle = t ? t.quoteBg : "rgba(9, 11, 16, 0.66)";
         ctx.fill();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.16)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
@@ -2610,11 +2775,11 @@
           ctx.fillText(line, pad + 28, quoteY + 46 + i * 42);
         });
 
-        // 隐藏底色条
+        // 隐藏底色条（专属主题色）
         drawRoundedRect(ctx, pad, hiddenY, quoteBoxW, hiddenH, 16);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.13)";
+        ctx.fillStyle = t ? t.hiddenBg : "rgba(255, 255, 255, 0.13)";
         ctx.fill();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.strokeStyle = t ? t.pillBorder : "rgba(255, 255, 255, 0.16)";
         ctx.lineWidth = 1.2;
         ctx.stroke();
         ctx.fillStyle = "#ffffff";
@@ -2622,7 +2787,7 @@
         ctx.fillText(`隐藏底色：内心深处还藏着 ${secPct}% 的【${secData.name}】`, pad + 24, hiddenY + 39);
 
         // 底部分割线
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+        ctx.strokeStyle = t ? t.cardBorder : "rgba(255, 255, 255, 0.18)";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(pad, footerTopY);
@@ -2633,40 +2798,37 @@
         ctx.fillStyle = "#ffffff";
         ctx.font = `700 25px ${fontStack}`;
         ctx.fillText("灵魂色彩 · 城市测试", pad, footerTopY + 46);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
         ctx.font = `400 20px ${fontStack}`;
-        ctx.fillText("测测你骨子里住着哪座城市与虚拟人格", pad, footerTopY + 80);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.36)";
+        ctx.fillText("扫码解锁你的灵魂城市与专属海报", pad, footerTopY + 80);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.38)";
         ctx.font = `400 16px ${fontStack}`;
-        ctx.fillText("SOUL CITY & COLOR TEST · 仅供趣味探索与自我参考", pad, footerTopY + 112);
+        ctx.fillText("SOUL CITY & COLOR TEST · 仅供趣味探索与自我参考", pad, footerTopY + 114);
 
-        // 右下角精致二维码占位区
-        const qrSize = 96;
+        // 右下角真实可扫二维码区（支持自定义替换 ./assets/qr-code.png）
+        const qrSize = 112;
         const qrX = W - pad - qrSize;
-        const qrY = footerTopY + 22;
+        const qrY = footerTopY + 18;
         drawRoundedRect(ctx, qrX, qrY, qrSize, qrSize, 14);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
         ctx.fill();
 
-        // 绘制清晰定位码与点阵图案
-        const drawFinder = (fx, fy) => {
-          ctx.fillStyle = "#0f172a";
-          ctx.fillRect(fx, fy, 24, 24);
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(fx + 4, fy + 4, 16, 16);
-          ctx.fillStyle = "#0f172a";
-          ctx.fillRect(fx + 8, fy + 8, 8, 8);
-        };
-        drawFinder(qrX + 10, qrY + 10);
-        drawFinder(qrX + 62, qrY + 10);
-        drawFinder(qrX + 10, qrY + 62);
-        ctx.fillStyle = "#0f172a";
-        const dots = [
-          [40, 12], [48, 20], [40, 34], [50, 34], [14, 42], [24, 46],
-          [38, 46], [52, 46], [66, 42], [78, 44], [40, 58], [56, 58],
-          [66, 62], [76, 62], [44, 72], [58, 76], [70, 76], [78, 78]
-        ];
-        dots.forEach(([dx, dy]) => ctx.fillRect(qrX + dx, qrY + dy, 8, 8));
+        if (qrImg) {
+          const qrPad = 8;
+          ctx.drawImage(qrImg, qrX + qrPad, qrY + qrPad, qrSize - qrPad * 2, qrSize - qrPad * 2);
+        } else {
+          const drawFinder = (fx, fy) => {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(fx, fy, 24, 24);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(fx + 4, fy + 4, 16, 16);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(fx + 8, fy + 8, 8, 8);
+          };
+          drawFinder(qrX + 12, qrY + 12);
+          drawFinder(qrX + 76, qrY + 12);
+          drawFinder(qrX + 12, qrY + 76);
+        }
 
         generatedPosterDataUrl = canvas.toDataURL("image/png");
         document.getElementById("poster-preview-img").src = generatedPosterDataUrl;
