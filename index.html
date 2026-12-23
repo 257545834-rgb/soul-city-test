@@ -9,6 +9,7 @@
   <meta property="og:description" content="它会在哪里，又是什么颜色？25 道沉浸式场景题，开启你的私人城市档案。" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#090b10" />
+  <link rel="preload" as="image" href="./assets/city-a.webp" fetchpriority="high" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237eb09f'/%3E%3Cstop offset='100%25' stop-color='%2360a5fa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23fff'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -2134,6 +2135,7 @@
     let currentResult = null;
     let currentPosterIdx = 0;
     let posterCache = {};
+    let posterCacheKey = "";
     let posterRenderToken = 0;
     let currentShareStyle = "poetic";
 
@@ -2206,7 +2208,36 @@
     function preloadCityImages(cityId) {
       if (!cityId || !cities[cityId] || preloadedCities.has(cityId)) return;
       preloadedCities.add(cityId);
-      cities[cityId].gallery.forEach(src => preloadImageUrl(src));
+      const c = cities[cityId];
+      // 优先预载该城市海报实际使用的主图与明信片图，再预载其余图
+      const ordered = [c.heroImg, c.gallery[c.gallery.length - 1], ...c.gallery];
+      Array.from(new Set(ordered)).forEach(src => preloadImageUrl(src));
+    }
+
+    /* 后台低并发静默预载队列：首页 6 张背景 + 12 城海报必需图，3 并发不阻塞交互 */
+    let bgPreloadStarted = false;
+    function startBackgroundImagePreload() {
+      if (bgPreloadStarted) return;
+      bgPreloadStarted = true;
+      const queue = [];
+      const add = src => { if (src && !queue.includes(src)) queue.push(src); };
+
+      // 1. 首页 6 张电影背景优先
+      ["./assets/city-a.webp", "./assets/city-b.webp", "./assets/city-g.webp", "./assets/city-d.webp", "./assets/city-f.webp", "./assets/city-h.webp"].forEach(add);
+      // 2. 12 座城市海报必需主图 + 明信片图
+      Object.values(cities).forEach(c => {
+        add(c.heroImg);
+        add(c.gallery[c.gallery.length - 1]);
+      });
+
+      let cursor = 0;
+      const concurrency = 3;
+      function worker() {
+        if (cursor >= queue.length) return;
+        const src = queue[cursor++];
+        preloadImageUrl(src).finally(() => worker());
+      }
+      for (let i = 0; i < concurrency; i++) worker();
     }
 
     function preloadPredictedCities() {
@@ -2273,9 +2304,10 @@
 
     function runLaunchFlow() {
       window.__prepareAuthState();
-      // 仅预载首页首图，避免首页首屏抢带宽
+      // 立即预载首屏核心图并启动后台低并发预载队列
       preloadImageUrl("./assets/city-a.webp");
       preloadImageUrl("./assets/city-b.webp");
+      setTimeout(startBackgroundImagePreload, 350);
 
       const fill = document.getElementById("splash-fill");
       const status = document.getElementById("splash-status");
@@ -2516,11 +2548,13 @@
 
       applyCityTheme(primary);
       preloadCityImages(primary.id);
-      // 仪式期间顺手提前合成第 1 张海报
+      // 3.5 秒仪式期间提前把 4 款高清海报全部预合成好，进报告页直接秒开
+      const newKey = `${primary.id}|${currentResult.hidden.id}|${currentResult.dualShare.primaryShare}|${currentResult.nickname || ""}`;
       posterCache = {};
+      posterCacheKey = newKey;
       posterRenderToken++;
       const tok = posterRenderToken;
-      ensurePoster(0, tok);
+      ensurePoster(0, tok).then(() => preSynthesizeOthers(tok));
 
       const bgBlur = document.getElementById("reveal-bg-blur");
       bgBlur.style.backgroundImage = `url('${primary.heroImg}')`;
@@ -2590,11 +2624,15 @@
       ).join("");
 
       currentPosterIdx = 0;
-      posterCache = {};
-      posterRenderToken++;
+      const desiredKey = `${p.id}|${h.id}|${res.dualShare.primaryShare}|${res.nickname || ""}`;
+      if (posterCacheKey !== desiredKey) {
+        posterCache = {};
+        posterCacheKey = desiredKey;
+        posterRenderToken++;
+      }
       const myToken = posterRenderToken;
       loadAndShowPoster(0, myToken).then(() => {
-        // 首张海报显示后，后台顺序预合成其余 4 张
+        // 复用仪式期已预合成的缓存，仅补全尚未合成的海报
         preSynthesizeOthers(myToken);
       });
 
@@ -2720,6 +2758,7 @@
       renderLetterModule();
       selectShareStyle(currentShareStyle);
       posterCache = {};
+      posterCacheKey = `${currentResult.primary.id}|${currentResult.hidden.id}|${currentResult.dualShare.primaryShare}|${val}`;
       posterRenderToken++;
       const tok = posterRenderToken;
       loadAndShowPoster(currentPosterIdx, tok).then(() => preSynthesizeOthers(tok));
