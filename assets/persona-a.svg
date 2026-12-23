@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" fill="none">
+  <defs>
+    <!-- 环境柔光 -->
+    <radialGradient id="auraA" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#8ec5b2" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#d4a373" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#5e8b7e" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 肤色渐变 -->
+    <linearGradient id="skinA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdece0"/>
+      <stop offset="100%" stop-color="#e8c3ad"/>
+    </linearGradient>
+    <!-- 发色渐变（深茶棕） -->
+    <linearGradient id="hairA" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#3c2f2f"/>
+      <stop offset="55%" stop-color="#261d1e"/>
+      <stop offset="100%" stop-color="#191314"/>
+    </linearGradient>
+    <!-- 燕麦棉麻风衣 -->
+    <linearGradient id="coatA" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#e9dfd0"/>
+      <stop offset="55%" stop-color="#d4c3aa"/>
+      <stop offset="100%" stop-color="#a8947a"/>
+    </linearGradient>
+    <linearGradient id="coatShadowA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bda98e"/>
+      <stop offset="100%" stop-color="#8b765c"/>
+    </linearGradient>
+    <!-- 苔藓绿围巾 -->
+    <linearGradient id="scarfA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6fa08e"/>
+      <stop offset="60%" stop-color="#4e7a6b"/>
+      <stop offset="100%" stop-color="#35584c"/>
+    </linearGradient>
+    <!-- 针织内搭 -->
+    <linearGradient id="knitA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f2ea"/>
+      <stop offset="100%" stop-color="#dcd2c4"/>
+    </linearGradient>
+    <!-- 金属相机 -->
+    <linearGradient id="metalA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <!-- 底部柔和融合遮罩 -->
+    <linearGradient id="fadeBottomA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="82%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="bottomMaskA">
+      <rect x="0" y="0" width="600" height="800" fill="url(#fadeBottomA)"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#bottomMaskA)">
+    <!-- 柔和苔藓绿落日氛围光晕 -->
+    <ellipse cx="310" cy="340" rx="230" ry="270" fill="url(#auraA)"/>
+
+    <!-- 漂浮梧桐碎叶与微光 -->
+    <g opacity="0.72">
+      <path d="M118 220 C128 206 146 208 152 222 C142 232 124 231 118 220 Z" fill="#d4a373"/>
+      <path d="M118 220 L150 222" stroke="#9c6644" stroke-width="1.2" opacity="0.6"/>
+      <path d="M472 175 C484 166 498 173 499 187 C486 194 474 188 472 175 Z" fill="#8ec5b2" opacity="0.75"/>
+      <circle cx="156" cy="158" r="3.5" fill="#fde68a" opacity="0.65"/>
+      <circle cx="458" cy="272" r="2.5" fill="#a7f3d0" opacity="0.55"/>
+      <circle cx="132" cy="368" r="2" fill="#fed7aa" opacity="0.5"/>
+    </g>
+
+    <!-- 后层飘逸长发 -->
+    <path d="M238 148 C210 185 198 258 206 332 C210 365 224 390 238 402 L372 396 C386 368 394 316 388 252 C382 192 365 148 338 128 Z" fill="url(#hairA)"/>
+    <!-- 低马尾/垂落发束 -->
+    <path d="M214 268 C196 318 192 372 204 422 C214 405 222 376 226 332 Z" fill="#231a1b"/>
+
+    <!-- 长款棉麻风衣后摆/轮廓 -->
+    <path d="M206 338 C178 398 156 545 144 778 L462 778 C452 550 434 404 404 340 C384 304 358 292 310 292 C258 292 228 302 206 338 Z" fill="url(#coatA)"/>
+
+    <!-- 柔和针织内搭与深色长裙 -->
+    <path d="M268 302 L344 302 L352 528 L254 528 Z" fill="url(#knitA)"/>
+    <path d="M254 524 L354 524 L372 780 L238 780 Z" fill="#3a4440"/>
+
+    <!-- 风衣前襟左片（带柔和褶皱与驳领） -->
+    <path d="M250 294 L274 304 L268 528 L252 778 L146 778 C158 552 178 408 206 338 C218 312 232 299 250 294 Z" fill="url(#coatA)"/>
+    <path d="M274 304 L268 528 L252 778 L236 778 L250 518 L258 312 Z" fill="url(#coatShadowA)" opacity="0.45"/>
+    <!-- 左侧大翻领 -->
+    <path d="M258 298 L212 346 L246 392 L272 344 Z" fill="#f0e7da" stroke="#bda98e" stroke-width="1.5"/>
+
+    <!-- 风衣前襟右片 -->
+    <path d="M362 294 L336 306 L342 528 L360 778 L462 778 C452 552 432 408 404 338 C392 312 378 299 362 294 Z" fill="url(#coatA)"/>
+    <path d="M336 306 L342 528 L360 778 L378 778 L362 518 L352 316 Z" fill="url(#coatShadowA)" opacity="0.38"/>
+    <!-- 右侧大翻领 -->
+    <path d="M352 298 L398 346 L364 392 L338 344 Z" fill="#e5d9c7" stroke="#bda98e" stroke-width="1.5"/>
+
+    <!-- 柔和腰带与垂带 -->
+    <path d="M188 494 C248 510 356 510 422 492 L424 514 C356 530 248 530 186 512 Z" fill="#cbb69a" stroke="#a69074" stroke-width="1.2"/>
+    <path d="M226 514 L212 636 L236 644 L248 518 Z" fill="#d8c6ae"/>
+    <!-- 琥珀色风衣扣 -->
+    <circle cx="236" cy="436" r="6" fill="#6b4f3b"/>
+    <circle cx="232" cy="566" r="6" fill="#6b4f3b"/>
+    <circle cx="378" cy="436" r="6" fill="#6b4f3b"/>
+
+    <!-- 苔藓绿羊绒围巾 -->
+    <path d="M244 282 C264 268 344 268 368 286 C378 308 368 338 340 348 C306 356 264 352 246 336 C234 322 234 294 244 282 Z" fill="url(#scarfA)"/>
+    <path d="M254 332 C248 378 242 426 248 468 L286 462 C282 420 286 376 292 342 Z" fill="#598a79"/>
+    <path d="M258 308 C292 322 336 320 364 306" stroke="#8ec5b2" stroke-width="2" opacity="0.45" stroke-linecap="round"/>
+
+    <!-- 颈部与锁骨光影 -->
+    <path d="M286 242 L326 242 L328 292 C314 302 296 302 284 290 Z" fill="url(#skinA)"/>
+    <path d="M288 258 C302 268 318 266 326 256 L326 242 L286 242 Z" fill="#cfa38a" opacity="0.45"/>
+
+    <!-- 精致面部轮廓 -->
+    <path d="M252 162 C250 208 264 252 298 262 C332 262 356 226 358 176 C360 128 338 104 302 104 C266 104 252 126 252 162 Z" fill="url(#skinA)"/>
+    <!-- 耳朵与极细耳饰 -->
+    <path d="M252 178 C242 180 242 204 255 208" fill="#f3d6c4" stroke="#d5ab92" stroke-width="1.2"/>
+    <circle cx="249" cy="210" r="3" fill="#e9d5a1"/>
+
+    <!-- 温柔沉静五官 -->
+    <!-- 淡淡腮红 -->
+    <ellipse cx="276" cy="204" rx="13" ry="6" fill="#e5989b" opacity="0.24"/>
+    <ellipse cx="332" cy="204" rx="13" ry="6" fill="#e5989b" opacity="0.24"/>
+    <!-- 眉毛 -->
+    <path d="M267 166 C276 161 286 162 293 166" stroke="#4a3836" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M317 166 C326 162 336 161 344 166" stroke="#4a3836" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- 柔和微垂双眼（细腻沉静神态） -->
+    <path d="M269 182 C276 177 286 178 292 183" stroke="#2c2020" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="281" cy="184" r="4.2" fill="#2c2020"/>
+    <circle cx="282.5" cy="182.5" r="1.4" fill="#ffffff"/>
+    <path d="M318 183 C324 178 334 177 341 182" stroke="#2c2020" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="329" cy="184" r="4.2" fill="#2c2020"/>
+    <circle cx="330.5" cy="182.5" r="1.4" fill="#ffffff"/>
+    <!-- 轻巧鼻影与微微笑意 -->
+    <path d="M304 188 L302 205 L307 207" stroke="#cfa38a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M292 224 C300 230 311 230 318 224" stroke="#b9756d" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- 前发与空气感碎刘海 -->
+    <path d="M236 178 C236 116 266 86 308 86 C354 86 382 122 378 186 C370 156 356 134 336 126 C326 144 316 156 302 162 C308 144 308 130 302 122 C284 134 268 152 258 172 C254 156 252 146 252 138 C244 150 240 164 236 178 Z" fill="url(#hairA)"/>
+    <!-- 额前细碎发丝与光泽弧线 -->
+    <path d="M276 118 C294 106 322 106 342 118" stroke="#6c5858" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+    <path d="M358 148 C368 188 366 238 354 276" stroke="#261d1e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M244 166 C236 206 238 250 248 286" stroke="#261d1e" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- 左侧精装旧书（轻抱在臂弯） -->
+    <g transform="translate(184 410) rotate(-14)">
+      <rect x="0" y="0" width="76" height="104" rx="5" fill="#7f5539" stroke="#583925" stroke-width="2"/>
+      <rect x="6" y="6" width="64" height="92" rx="3" fill="none" stroke="#ddb892" stroke-width="1.2" opacity="0.6"/>
+      <rect x="70" y="5" width="8" height="94" rx="2" fill="#f3ead8"/>
+      <line x1="18" y1="30" x2="54" y2="30" stroke="#e6ccb2" stroke-width="2" opacity="0.7"/>
+      <line x1="22" y1="42" x2="50" y2="42" stroke="#e6ccb2" stroke-width="1.4" opacity="0.5"/>
+    </g>
+
+    <!-- 双臂袖子与捧起复古胶片相机的手部 -->
+    <!-- 左臂 -->
+    <path d="M204 342 C180 398 182 456 218 480 L272 470 L264 432 L226 426 L236 368 Z" fill="#dfd2bf" stroke="#bca88e" stroke-width="1.4"/>
+    <!-- 右臂 -->
+    <path d="M406 342 C432 396 424 456 382 478 L334 468 L342 430 L380 424 L372 368 Z" fill="#d5c5af" stroke="#b49e83" stroke-width="1.4"/>
+
+    <!-- 复古银黑旁轴胶片相机（挂带+机身+大镜头高光） -->
+    <path d="M268 344 C264 388 268 416 274 426" stroke="#3c2f2f" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M342 344 C346 388 342 416 336 426" stroke="#3c2f2f" stroke-width="3.2" stroke-linecap="round"/>
+    <g transform="translate(256 416)">
+      <!-- 相机顶盖 -->
+      <rect x="0" y="0" width="98" height="18" rx="4" fill="url(#metalA)"/>
+      <rect x="14" y="-6" width="16" height="6" rx="2" fill="#cbd5e1"/>
+      <rect x="68" y="-5" width="12" height="5" rx="1.5" fill="#94a3b8"/>
+      <!-- 相机皮革机身 -->
+      <rect x="0" y="16" width="98" height="44" rx="5" fill="#23272e"/>
+      <rect x="6" y="21" width="18" height="10" rx="2" fill="#475569"/>
+      <circle cx="84" cy="26" r="3" fill="#ef4444"/>
+      <!-- 镜头 -->
+      <circle cx="52" cy="39" r="21" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+      <circle cx="52" cy="39" r="16" fill="#0f172a"/>
+      <circle cx="52" cy="39" r="10" fill="#1e3a5f"/>
+      <circle cx="47" cy="34" r="3.5" fill="#7dd3fc" opacity="0.75"/>
+      <circle cx="56" cy="43" r="1.8" fill="#ffffff" opacity="0.6"/>
+    </g>
+
+    <!-- 轻扶相机的双手 -->
+    <ellipse cx="262" cy="452" rx="13" ry="15" fill="url(#skinA)"/>
+    <ellipse cx="348" cy="452" rx="13" ry="15" fill="url(#skinA)"/>
+  </g>
+</svg>

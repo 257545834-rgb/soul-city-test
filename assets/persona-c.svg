@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" fill="none">
+  <defs>
+    <radialGradient id="auraC" cx="50%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.34"/>
+      <stop offset="58%" stop-color="#f97316" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#9a3412" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skinC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffefe2"/>
+      <stop offset="100%" stop-color="#ecc2a7"/>
+    </linearGradient>
+    <linearGradient id="hairC" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#4a2c22"/>
+      <stop offset="60%" stop-color="#2e1a14"/>
+      <stop offset="100%" stop-color="#1f110d"/>
+    </linearGradient>
+    <linearGradient id="hoodieC" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="55%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#b43c0c"/>
+    </linearGradient>
+    <linearGradient id="denimC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4b6b8a"/>
+      <stop offset="100%" stop-color="#2c4359"/>
+    </linearGradient>
+    <linearGradient id="catC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="65%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="fadeBottomC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="82%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="bottomMaskC">
+      <rect x="0" y="0" width="600" height="800" fill="url(#fadeBottomC)"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#bottomMaskC)">
+    <!-- 暖橘烟火氛围光晕 -->
+    <ellipse cx="302" cy="350" rx="235" ry="270" fill="url(#auraC)"/>
+
+    <!-- 柔和暖光灯火光斑 -->
+    <g opacity="0.65">
+      <circle cx="132" cy="212" r="10" fill="#fed7aa" opacity="0.35"/>
+      <circle cx="476" cy="236" r="14" fill="#fdba74" opacity="0.3"/>
+      <circle cx="148" cy="342" r="5" fill="#fde68a" opacity="0.5"/>
+      <circle cx="462" cy="176" r="4" fill="#fb923c" opacity="0.6"/>
+    </g>
+
+    <!-- 蓬松微卷后发 -->
+    <path d="M236 144 C216 184 212 246 228 292 L378 288 C394 242 390 180 368 140 Z" fill="url(#hairC)"/>
+
+    <!-- 宽松牛仔裤下半身 -->
+    <path d="M214 574 L394 574 L412 778 L196 778 Z" fill="url(#denimC)"/>
+    <line x1="304" y1="590" x2="304" y2="778" stroke="#1e3144" stroke-width="2.5"/>
+
+    <!-- 宽松复古暖橘卫衣主体 -->
+    <path d="M190 332 C164 398 168 518 192 586 C256 600 354 600 416 584 C438 518 442 398 414 332 C394 294 360 284 302 284 C244 284 210 294 190 332 Z" fill="url(#hoodieC)"/>
+    <!-- 卫衣下摆罗纹与柔和褶皱 -->
+    <path d="M192 560 C256 574 354 574 416 558 L412 586 C352 600 256 600 196 586 Z" fill="#c2410c"/>
+    <!-- 白色内搭 T 恤微露下摆与圆领 -->
+    <path d="M210 588 C264 598 344 598 398 588 L396 604 C344 614 264 614 212 604 Z" fill="#fff7ed"/>
+    <!-- 卫衣帽兜垂叠在肩颈后 -->
+    <path d="M236 286 C256 322 348 322 370 286 C354 274 252 274 236 286 Z" fill="#c2410c"/>
+    <path d="M276 288 L272 346" stroke="#ffedd5" stroke-width="3" stroke-linecap="round"/>
+    <path d="M328 288 L332 346" stroke="#ffedd5" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- 颈部 -->
+    <path d="M284 242 L322 242 L324 286 C310 294 296 294 282 286 Z" fill="url(#skinC)"/>
+
+    <!-- 温柔圆润面部 -->
+    <path d="M250 160 C250 208 268 252 302 258 C336 252 354 208 354 160 C354 118 336 98 302 98 C268 98 250 118 250 160 Z" fill="url(#skinC)"/>
+    <!-- 元气暖橘腮红 -->
+    <ellipse cx="274" cy="202" rx="14" ry="7" fill="#fb7185" opacity="0.28"/>
+    <ellipse cx="330" cy="202" rx="14" ry="7" fill="#fb7185" opacity="0.28"/>
+
+    <!-- 治愈感弯眼笑颜 -->
+    <path d="M266 164 C274 158 286 158 292 163" stroke="#4a2c22" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M312 163 C318 158 330 158 338 164" stroke="#4a2c22" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- 弯弯笑眼 -->
+    <path d="M268 184 C275 174 286 174 293 184" stroke="#2e1a14" stroke-width="3" stroke-linecap="round"/>
+    <path d="M311 184 C318 174 329 174 336 184" stroke="#2e1a14" stroke-width="3" stroke-linecap="round"/>
+    <!-- 鼻尖与灿烂松弛微笑 -->
+    <path d="M302 188 L300 202 L305 204" stroke="#d5a388" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M286 218 C295 232 311 232 320 218 Z" fill="#f43f5e" opacity="0.72"/>
+    <path d="M286 218 C295 224 311 224 320 218" stroke="#9f1239" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- 蓬松空气感中短发前层 -->
+    <path d="M234 176 C234 110 264 80 304 80 C346 80 374 112 370 180 C362 150 348 130 330 124 C322 142 312 154 298 158 C304 140 302 126 294 118 C278 130 264 148 254 166 C250 150 248 140 246 134 C240 146 236 160 234 176 Z" fill="url(#hairC)"/>
+    <path d="M268 112 C290 98 320 98 342 114" stroke="#9a6b55" stroke-width="2" opacity="0.5" stroke-linecap="round"/>
+
+    <!-- 怀里依偎的软萌圆滚滚小橘猫 -->
+    <g transform="translate(198 398)">
+      <!-- 翘起的橘猫尾巴 -->
+      <path d="M12 72 C-18 62 -24 32 -6 22 C4 16 14 26 8 36" stroke="#f59e0b" stroke-width="14" stroke-linecap="round"/>
+      <!-- 胖乎乎猫身 -->
+      <ellipse cx="64" cy="76" rx="54" ry="44" fill="url(#catC)"/>
+      <!-- 奶白小肚皮 -->
+      <ellipse cx="68" cy="86" rx="32" ry="26" fill="#fff7ed"/>
+      <!-- 猫耳朵 -->
+      <path d="M32 30 L24 4 L52 18 Z" fill="#f59e0b"/>
+      <path d="M32 24 L29 12 L44 19 Z" fill="#fecdd3"/>
+      <path d="M76 18 L102 4 L96 32 Z" fill="#f59e0b"/>
+      <path d="M84 19 L97 12 L94 25 Z" fill="#fecdd3"/>
+      <!-- 圆圆猫头 -->
+      <ellipse cx="64" cy="40" rx="38" ry="30" fill="url(#catC)"/>
+      <!-- 额头橘猫条纹 -->
+      <path d="M56 14 L58 24 M64 12 L64 24 M72 14 L70 24" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- 惬意眯眼与粉色小鼻 -->
+      <path d="M46 40 C50 36 55 36 58 40" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M70 40 C73 36 78 36 82 40" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="64" cy="46" rx="3.5" ry="2.5" fill="#fb7185"/>
+      <path d="M58 51 C61 54 64 52 64 49 C64 52 67 54 70 51" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- 小肉垫爪子 -->
+      <ellipse cx="44" cy="84" rx="11" ry="8" fill="#fff7ed"/>
+      <ellipse cx="88" cy="84" rx="11" ry="8" fill="#fff7ed"/>
+    </g>
+
+    <!-- 托住橘猫的左臂 -->
+    <path d="M188 338 C160 404 166 474 218 504 L306 508 L306 476 L224 468 L216 392 Z" fill="#ea580c" stroke="#c2410c" stroke-width="1.4"/>
+    <ellipse cx="308" cy="492" rx="14" ry="12" fill="url(#skinC)"/>
+
+    <!-- 右手端着冒热气的陶瓷热饮杯 -->
+    <path d="M416 338 C446 396 444 452 406 480 L360 468 L366 438 L398 442 L386 382 Z" fill="#ea580c" stroke="#c2410c" stroke-width="1.4"/>
+    <g transform="translate(352 404)">
+      <!-- 袅袅热气 -->
+      <path d="M16 -6 C12 -18 22 -24 18 -36" stroke="#fff7ed" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+      <path d="M30 -4 C26 -16 36 -22 32 -32" stroke="#fff7ed" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>
+      <!-- 暖白陶瓷杯 -->
+      <rect x="4" y="6" width="40" height="44" rx="8" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.8"/>
+      <path d="M44 16 C56 16 56 38 44 38" stroke="#fff7ed" stroke-width="5" stroke-linecap="round"/>
+      <!-- 杯身小橘色条纹 -->
+      <rect x="4" y="24" width="40" height="8" fill="#fb923c" opacity="0.8"/>
+    </g>
+    <ellipse cx="372" cy="456" rx="13" ry="11" fill="url(#skinC)"/>
+  </g>
+</svg>
